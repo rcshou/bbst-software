@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Similar Photos — Bluebonnet Studios</title>
+  <meta name="description" content="A Lightroom Classic plugin that groups visually similar photographs in a selection into collections, comparing colour histograms checked against coarse image structure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Apply the stored theme before first paint so the page never flashes. */
+    (function(){try{var t=localStorage.getItem("bbst-theme");
+    if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Primary">
+          <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About</a>
+          <a href="index.html#access">Access</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="lightroom-plugins.html">Lightroom Plugins</a></p>
+        <h1>Find Similar Photos</h1>
+        <p class="subtitle">The photographs you already have twice</p>
+        <div class="head-meta">
+          <span class="chip is-private">Private release</span>
+          <span class="ver">Version 2.0.0 &middot; Plugin · macOS</span>
+        </div>
+        <p>Finds the photographs you already have twice — the burst frames, the re-export at a different size, the re-edit — by comparing what the images look like rather than the bytes they contain, and gathers each group into a collection.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Categories">
+      <h2>Categories</h2>
+      <a href="index.html">All tools <em>16</em></a>
+      <a href="business-tools.html">Business <em>5</em></a>
+      <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
+      <a href="lightroom-plugins.html" class="is-active">Lightroom <em>6</em></a>
+      <a href="geoscience-tools.html">Geoscience <em>3</em></a>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>What it does</h2>
+<p>Select photographs in the Library and run <strong>Library &gt; Plug-in Extras &gt; Find Similar
+   photos (histograms)</strong>. Enter a similarity threshold — 0.7 to 0.9 suits most catalogs, and
+   1.0 finds near-exact duplicates — and each group of similar photographs is placed in its own
+   collection inside a <strong>Similars</strong> collection set. Files in a format the comparison
+   cannot read are listed first, and you decide whether to continue without them.</p>
+<p>Every pair of photographs inside a group meets the threshold. Two pictures are not grouped just
+   because each resembles a third one in a different way, which is how similarity grouping
+   usually drifts into nonsense on a large selection.</p>
+
+<h2>Similar, not identical</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Matching checksums and calling it duplicate detection.</strong> A checksum finds byte-identical files, which is the easy half of the problem and rarely the half you have. Two exports at different sizes, a re-edit, the same frame from a burst — none of those match on bytes, and all of them are what you actually want grouped. Comparing colour histograms, then rejecting pairs whose coarse structure does not agree, finds them without grouping every photograph that merely shares a colour cast.</p>
+</div>
+
+<h2>What it changes</h2>
+<p>Collections, and nothing else. It never writes photo metadata and never modifies an image file.
+   Running it again offers to replace the previous <strong>Similars</strong> set.</p>
+
+<h2>Status, stated plainly</h2>
+<p>The comparison runs in a native helper bundled inside the plugin, built from C++ against
+   OpenCV, libheif and LibRaw, because pixel comparison across a large selection is not work for
+   Lightroom&rsquo;s scripting runtime. That helper is currently built for <strong>Apple Silicon
+   Macs only</strong>, and it still loads part of its image-library stack from Homebrew at run
+   time: it works on a Mac with Homebrew&rsquo;s <code>opencv</code>, <code>libheif</code> and
+   <code>libraw</code> installed, and is expected to fail on one without them.</p>
+<p>Tested in Lightroom Classic on a Mac. The progress bar is an estimate, and cancelling does not
+   stop a comparison already under way.</p>
+
+<h2>Licensing</h2>
+<p>The plugin&rsquo;s own code is licensed under Apache&nbsp;2.0. For HEIC and RAW support it bundles
+   libheif and libde265, which are LGPL, LibRaw, which is LGPL or CDDL, and the x265 encoder, which is
+   <strong>GPL&nbsp;2.0</strong>. The GPL is not compatible with Apache&nbsp;2.0 for redistribution as
+   one combined work, and each bundled library keeps its own licence in any copy you receive.</p>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Version</dt><dd>2.0.0</dd></div>
+            <div><dt>Status</dt><dd>Private release</dd></div>
+            <div><dt>Platform</dt><dd>Plugin · macOS</dd></div>
+            <div><dt>Category</dt><dd><a href="lightroom-plugins.html">Lightroom</a></dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index.html#access">Request</a>
+            <p>Built and versioned, distributed on request rather than published.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Find%20Similar%20Photos">Ask about Find Similar Photos</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <p class="section-label">More in Lightroom Plugins</p>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Version</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Availability</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="find-similar-photos.html">Find Similar Photos</a><small>Groups visually similar photos in a selection into collections</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics.html">Photo Statistics</a><small>Counts the file types in a selection and flags broken HEIC files</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check.html">Check Capture Year vs Folder</a><small>Flags photos whose capture year does not match their year folder</small></td>
+              <td class="num" data-label="Version">2.1.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="restore-missing-photos.html">Restore Missing Photos</a><small>Puts files that Lightroom reports as missing back where the catalog expects them</small></td>
+              <td class="num" data-label="Version">1.23.3</td>
+              <td class="num" data-label="Platform">Plugin</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant.html">Face Assistant</a><small>Offline face recognition that applies your own person keywords</small></td>
+              <td class="num" data-label="Version">0.3.7</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-beta">Beta</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="location-caption.html">Location Caption Assistant</a><small>Suggests the landmark a GPS-tagged photo was actually taken at</small></td>
+              <td class="num" data-label="Version">0.1.10</td>
+              <td class="num" data-label="Platform">Plugin</td>
+              <td data-label="Status"><span class="chip is-beta">Beta</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

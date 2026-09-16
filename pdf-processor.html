@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Processor for Embeddings — Bluebonnet Studios</title>
+  <meta name="description" content="A Windows desktop application that uses PDF Classifier&rsquo;s page-by-page routing to send only the pages that need it to Chandra OCR 2, and merges the result into embedding-ready canonical JSON." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Apply the stored theme before first paint so the page never flashes. */
+    (function(){try{var t=localStorage.getItem("bbst-theme");
+    if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Primary">
+          <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About</a>
+          <a href="index.html#access">Access</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="business-tools.html">Business Tools</a></p>
+        <h1>PDF Processor for Embeddings</h1>
+        <p class="subtitle">OCR only the pages that need it</p>
+        <div class="head-meta">
+          <span class="chip is-dev">In development</span>
+          <span class="ver">Version — &middot; Windows · GPU</span>
+        </div>
+        <p>Most pages in most PDFs do not need a vision model to read them. This asks PDF Classifier which ones do, sends only those to Chandra OCR 2, extracts the rest natively, and assembles every page into one clean document for a retrieval pipeline.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Categories">
+      <h2>Categories</h2>
+      <a href="index.html">All tools <em>16</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>5</em></a>
+      <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
+      <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools.html">Geoscience <em>3</em></a>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>Why selective OCR</h2>
+<p>OCR is the slowest, most expensive and most error-prone step in a document pipeline. Running it
+   on every page means paying for — and risking invented text on — pages whose text layer was
+   already fine. <a href="pdf-classifier.html">PDF Classifier</a> decides page by page; Chandra OCR 2
+   only ever sees the pages it is told to read, and every page still ends up in the output, read by
+   one route or the other.</p>
+
+<h2>What it does</h2>
+<ul>
+  <li><strong>Batch in, decisions first.</strong> Add PDFs and images, preview each routing decision before anything runs, then watch per-page progress.</li>
+  <li><strong>Originals are left alone.</strong> A PDF with no classification yet is classified on a temporary copy.</li>
+  <li><strong>Doubt stops the line.</strong> A document the classifier marks for manual review is held back rather than read end to end by OCR. A manual page range, and a launcher for PDF Classifier&rsquo;s own page review, are there when you need them.</li>
+  <li><strong>Choice of engine.</strong> Chandra runs on a local GPU or through a vLLM server; MinerU and a native-text-only mode that needs no GPU are alternatives.</li>
+  <li><strong>Output for retrieval.</strong> Canonical JSON, embedding-ready JSONL and a QC report per document, optionally Markdown and HTML, in a folder tree that mirrors the input.</li>
+  <li><strong>Language per element.</strong> English, Russian and Azerbaijani are detected paragraph by paragraph, not once per document.</li>
+</ul>
+
+<h2>Nothing is overwritten</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Replacing the last run&rsquo;s output with this one&rsquo;s.</strong> Every processing pass is written as a new revision, staged and moved into place only when complete. Earlier revisions are kept up to a retention count you set, and removing a document from the list never removes it from disk.</p>
+</div>
+
+<h2>Status, stated plainly</h2>
+<p>Under active development and run from source on Windows; the installer has not been built yet,
+   and macOS is unverified. Chandra OCR needs an NVIDIA GPU with at least 12&nbsp;GiB of free
+   memory, and the application refuses to start it — and says why — when that is not available.
+   Reading order on multi-column native pages is not yet reliable.</p>
+<p>The vLLM server address can be changed: pointed at a machine other than your own, page images
+   are sent to it.</p>
+
+<h2>Licensing</h2>
+<p>The application is licensed under Apache&nbsp;2.0 and includes the Chandra inference code,
+   also Apache&nbsp;2.0, unchanged. The Chandra OCR 2 <strong>model weights are not included</strong>
+   and carry their own licence, a modified OpenRAIL-M. It <strong>does not permit use</strong> by an
+   organisation with more than US$2&nbsp;million in annual revenue or in funding raised, or by one
+   offering a product that competes with the model&rsquo;s publisher, Datalab; personal and research
+   use are exempt. It also asks for attribution and extends its terms to the model&rsquo;s output.
+   Check those terms before using the model for work.</p>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Version</dt><dd>—</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Platform</dt><dd>Windows · GPU</dd></div>
+            <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+          </dl>
+          <div class="aside-act">
+            <span class="btn" aria-disabled="true">Unreleased</span>
+            <p>Still being built. Nothing to download yet.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20PDF%20Processor%20for%20Embeddings">Ask about PDF Processor for Embeddings</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-left.png" width="380" height="824" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <p class="section-label">More in Business Tools</p>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Version</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Availability</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
+              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-classifier.html">PDF Classifier</a><small>Routes PDFs by text-layer quality before anyone pays for OCR</small></td>
+              <td class="num" data-label="Version">1.0.9</td>
+              <td class="num" data-label="Platform">Windows</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="markdown-renderer.html">Markdown Renderer</a><small>Markdown preview, linting and export with real tables and math</small></td>
+              <td class="num" data-label="Version">1.9.6</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
+              <td class="num" data-label="Version">—</td>
+              <td class="num" data-label="Platform">Windows · GPU</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
+              <td class="num" data-label="Version">—</td>
+              <td class="num" data-label="Platform">macOS</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

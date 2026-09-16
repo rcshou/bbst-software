@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vCard Cleaner — Bluebonnet Studios</title>
+  <meta name="description" content="A small desktop tool that searches vCard contact files and strips Outlook junk fields, embedded photos and unwanted values while leaving names and phone numbers alone." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Apply the stored theme before first paint so the page never flashes. */
+    (function(){try{var t=localStorage.getItem("bbst-theme");
+    if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Primary">
+          <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About</a>
+          <a href="index.html#access">Access</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="business-tools.html">Business Tools</a></p>
+        <h1>vCard Cleaner</h1>
+        <p class="subtitle">Contacts without the Outlook clutter</p>
+        <div class="head-meta">
+          <span class="chip is-dev">In development</span>
+          <span class="ver">Version — &middot; macOS</span>
+        </div>
+        <p>Contacts exported from Outlook arrive carrying Exchange links, Microsoft-only fields and read-only notes that no other address book wants. This opens the <code>.vcf</code>, shows you what is in it, and removes the clutter while leaving names and phone numbers alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Categories">
+      <h2>Categories</h2>
+      <a href="index.html">All tools <em>16</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>5</em></a>
+      <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
+      <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools.html">Geoscience <em>3</em></a>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>What it does</h2>
+<ul>
+  <li><strong>Search</strong> every field of every contact in a <code>.vcf</code> file, case-insensitively, with match counts.</li>
+  <li><strong>Clean Outlook Junk</strong> removes Microsoft- and Exchange-specific fields, Outlook links and read-only notes, and keeps Apple address-book fields by default.</li>
+  <li><strong>Remove Photos</strong> strips embedded contact pictures, which are often most of the size of a large export.</li>
+  <li><strong>Remove Lines With Term</strong> deletes matching values, but never touches names or phone numbers.</li>
+  <li><strong>Dry run and undo</strong> — preview a change before applying it, and step back through several.</li>
+</ul>
+
+<h2>Your original stays put</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Saving over the file you opened.</strong> Save proposes a new, timestamped file name and refuses to write over the original. Choose some other existing file instead, and a backup copy of it is saved first.</p>
+</div>
+
+<h2>Status, stated plainly</h2>
+<p>An early utility written in Python with wxPython and used on macOS; Windows and Linux are
+   untested. It is licensed under Apache&nbsp;2.0 and has no version number yet. Actions apply straight away rather
+   than asking for confirmation, so use the dry run or undo. A contact that cannot be written back
+   is currently skipped without a warning, so compare contact counts before replacing an address
+   book with the result.</p>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Version</dt><dd>—</dd></div>
+            <div><dt>Status</dt><dd>In development</dd></div>
+            <div><dt>Platform</dt><dd>macOS</dd></div>
+            <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+          </dl>
+          <div class="aside-act">
+            <span class="btn" aria-disabled="true">Unreleased</span>
+            <p>Still being built. Nothing to download yet.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20vCard%20Cleaner">Ask about vCard Cleaner</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <p class="section-label">More in Business Tools</p>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Version</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Availability</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
+              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-classifier.html">PDF Classifier</a><small>Routes PDFs by text-layer quality before anyone pays for OCR</small></td>
+              <td class="num" data-label="Version">1.0.9</td>
+              <td class="num" data-label="Platform">Windows</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="markdown-renderer.html">Markdown Renderer</a><small>Markdown preview, linting and export with real tables and math</small></td>
+              <td class="num" data-label="Version">1.9.6</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
+              <td class="num" data-label="Version">—</td>
+              <td class="num" data-label="Platform">Windows · GPU</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
+              <td class="num" data-label="Version">—</td>
+              <td class="num" data-label="Platform">macOS</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

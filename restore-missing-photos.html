@@ -32,6 +32,7 @@
       <div class="topbar-right">
         <nav class="mainnav" aria-label="Primary">
           <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
           <a href="about.html">About</a>
           <a href="index.html#access">Access</a>
         </nav>
@@ -52,7 +53,7 @@
         <p class="subtitle">Put the files Lightroom lost back where the catalog expects them</p>
         <div class="head-meta">
           <span class="chip is-private">Private release</span>
-          <span class="ver">Version 1.22.0 &middot; Plugin</span>
+          <span class="ver">Version 1.23.3 &middot; Plugin</span>
         </div>
         <p>Lightroom marks a photo as missing when the file moves out from under it. This searches the folders you point it at for files matching those photos and puts them back at the paths the catalog still expects.</p>
       </div>
@@ -62,12 +63,12 @@
   <div class="layout">
     <nav class="rail" aria-label="Categories">
       <h2>Categories</h2>
-      <a href="index.html">All tools <em>11</em></a>
-      <a href="business-tools.html">Business <em>3</em></a>
+      <a href="index.html">All tools <em>16</em></a>
+      <a href="business-tools.html">Business <em>5</em></a>
       <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
-      <a href="lightroom-plugins.html" class="is-active">Lightroom <em>3</em></a>
+      <a href="lightroom-plugins.html" class="is-active">Lightroom <em>6</em></a>
       <a href="geoscience-tools.html">Geoscience <em>3</em></a>
-      <p class="rail-note">Binaries are distributed privately. This catalog publishes version and availability only.</p>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
     </nav>
     <main class="content" id="main">
       <div class="tool-body">
@@ -105,13 +106,13 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>1.22.0</dd></div>
+            <div><dt>Version</dt><dd>1.23.3</dd></div>
             <div><dt>Status</dt><dd>Private release</dd></div>
             <div><dt>Platform</dt><dd>Plugin</dd></div>
             <div><dt>Category</dt><dd><a href="lightroom-plugins.html">Lightroom</a></dd></div>
-            <div><dt>License</dt><dd>Not stated</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-08-29</dd></div>
+            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
           </dl>
           <div class="aside-act">
             <a class="btn" href="index.html#access">Request</a>
@@ -120,11 +121,12 @@
           </div>
         </aside>
         <aside class="release-box" aria-labelledby="rel-restore-missing-photos">
-          <p class="release-kicker" id="rel-restore-missing-photos">New in 1.22.0</p>
+          <p class="release-kicker" id="rel-restore-missing-photos">New in 1.23.3</p>
           <ul>
-            <li><b>Scanning the same folder twice is now instant.</b> Each source folder&rsquo;s index is kept for the rest of the Lightroom session, so a second pass over a large NAS share reuses it instead of walking the whole tree again.</li>
-            <li><b>Every match is re-checked before it is offered.</b> A cached index can describe a folder as it was earlier, so a file that has since moved is verified on disk first, dropped from the index if gone, and counted in the results.</li>
-            <li><b>A failed scan is now reported as a failure.</b> A disconnected disk or NAS share during indexing raises an explicit error instead of quietly producing &ldquo;not found&rdquo; results.</li>
+            <li><b>Virtual copies are handled once.</b> Selected virtual copies that share one file are processed together, so nothing is restored twice and the totals are right.</li>
+            <li><b>Windows network paths are recognised consistently</b>, including network paths written with forward slashes.</li>
+            <li><b>A failed copy names every file it affected</b>, with a clear next step when an incomplete destination blocks a retry.</li>
+            <li><b>Reports never replace an existing file silently</b>, and folders skipped by the depth safety limit are listed.</li>
           </ul>
         </aside>
         </div>
@@ -148,17 +150,38 @@
           </thead>
           <tbody>
             <tr>
-              <td class="tool"><a href="similars-and-statistics.html">Similars and Photo Statistics</a><small>Groups visually similar photos, reports file-type statistics, and repairs wrong capture dates</small></td>
-              <td class="num" data-label="Version">1.8.1</td>
+              <td class="tool"><a href="find-similar-photos.html">Find Similar Photos</a><small>Groups visually similar photos in a selection into collections</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics.html">Photo Statistics</a><small>Counts the file types in a selection and flags broken HEIC files</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check.html">Check Capture Year vs Folder</a><small>Flags photos whose capture year does not match their year folder</small></td>
+              <td class="num" data-label="Version">2.1.0</td>
               <td class="num" data-label="Platform">Plugin · macOS</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="restore-missing-photos.html">Restore Missing Photos</a><small>Puts files that Lightroom reports as missing back where the catalog expects them</small></td>
-              <td class="num" data-label="Version">1.22.0</td>
+              <td class="num" data-label="Version">1.23.3</td>
               <td class="num" data-label="Platform">Plugin</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant.html">Face Assistant</a><small>Offline face recognition that applies your own person keywords</small></td>
+              <td class="num" data-label="Version">0.3.7</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-beta">Beta</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
@@ -166,7 +189,7 @@
               <td class="num" data-label="Version">0.1.10</td>
               <td class="num" data-label="Platform">Plugin</td>
               <td data-label="Status"><span class="chip is-beta">Beta</span></td>
-              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Download</a></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
           </tbody>
         </table>
@@ -177,7 +200,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-08-29 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

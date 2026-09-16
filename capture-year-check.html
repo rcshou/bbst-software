@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Capture Year vs Folder — Bluebonnet Studios</title>
+  <meta name="description" content="A Lightroom Classic plugin that checks capture dates against the year or decade folders photographs are filed in, and collects every mismatch for review without changing a date." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Apply the stored theme before first paint so the page never flashes. */
+    (function(){try{var t=localStorage.getItem("bbst-theme");
+    if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Primary">
+          <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About</a>
+          <a href="index.html#access">Access</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="lightroom-plugins.html">Lightroom Plugins</a></p>
+        <h1>Check Capture Year vs Folder</h1>
+        <p class="subtitle">When the folder and the capture date disagree</p>
+        <div class="head-meta">
+          <span class="chip is-private">Private release</span>
+          <span class="ver">Version 2.1.0 &middot; Plugin · macOS</span>
+        </div>
+        <p>If your photographs live in folders named by year, the folder is a second opinion on when each one was taken. This compares the two and gathers every disagreement into collections, without changing a single capture date.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Categories">
+      <h2>Categories</h2>
+      <a href="index.html">All tools <em>16</em></a>
+      <a href="business-tools.html">Business <em>5</em></a>
+      <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
+      <a href="lightroom-plugins.html" class="is-active">Lightroom <em>6</em></a>
+      <a href="geoscience-tools.html">Geoscience <em>3</em></a>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>What it checks</h2>
+<p>Select photographs and run <strong>Library &gt; Plug-in Extras &gt; Check Capture Year vs
+   Folder</strong>. Each photograph&rsquo;s capture year is compared with the folder it sits in,
+   below a root you choose: a folder named <code>Photos</code> by default, or an exact path.
+   <code>Photos/1993</code>, <code>Photos/1990s</code> and <code>Photos/1990s/1993</code> are all
+   recognised, and optionally folders such as <code>1993 Vacation</code>. A month check for
+   <code>YYYY-MM</code> folders and a tolerance of up to a week around New Year are both
+   available.</p>
+<p>Results go into one collection set the plugin owns: a collection for each kind of mismatch,
+   such as <em>Folder 1993 – Metadata 1995</em>, and others for photographs with no capture date,
+   outside the root, or in a folder it could not interpret.</p>
+
+<h2>Careful about scope</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Treating no selection as the whole catalog.</strong> When nothing is selected, Lightroom hands a plugin every photograph in the filmstrip. This one notices and stops, and it asks you to confirm the count before it starts.</p>
+  <p><strong>Updating results as it goes.</strong> Results change only after a complete scan, in one catalog operation; cancel, or hit an error, and they stay exactly as they were. Photographs from earlier scans keep their results, so a large library can be worked through a folder at a time.</p>
+</div>
+
+<h2>What it never changes</h2>
+<p>Capture dates, or any other metadata. Dates are read from the raw metadata fields, never parsed
+   from locale-formatted display strings, and the only things written are the plugin&rsquo;s own
+   collections. A collection set with the same name that the plugin did not create is left
+   alone.</p>
+
+<h2>Status, stated plainly</h2>
+<p>Pure Lua with no native helper, written for Lightroom Classic on both macOS and Windows against
+   SDK 12 with a minimum of SDK 10. It has been tested in Lightroom Classic on a Mac, and its logic
+   is also covered by automated tests that run outside Lightroom. It has <strong>not yet been
+   tested on Windows</strong>.</p>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Version</dt><dd>2.1.0</dd></div>
+            <div><dt>Status</dt><dd>Private release</dd></div>
+            <div><dt>Platform</dt><dd>Plugin · macOS</dd></div>
+            <div><dt>Category</dt><dd><a href="lightroom-plugins.html">Lightroom</a></dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index.html#access">Request</a>
+            <p>Built and versioned, distributed on request rather than published.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Check%20Capture%20Year%20vs%20Folder">Ask about Check Capture Year vs Folder</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <p class="section-label">More in Lightroom Plugins</p>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Version</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Availability</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="find-similar-photos.html">Find Similar Photos</a><small>Groups visually similar photos in a selection into collections</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics.html">Photo Statistics</a><small>Counts the file types in a selection and flags broken HEIC files</small></td>
+              <td class="num" data-label="Version">2.0.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check.html">Check Capture Year vs Folder</a><small>Flags photos whose capture year does not match their year folder</small></td>
+              <td class="num" data-label="Version">2.1.0</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="restore-missing-photos.html">Restore Missing Photos</a><small>Puts files that Lightroom reports as missing back where the catalog expects them</small></td>
+              <td class="num" data-label="Version">1.23.3</td>
+              <td class="num" data-label="Platform">Plugin</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant.html">Face Assistant</a><small>Offline face recognition that applies your own person keywords</small></td>
+              <td class="num" data-label="Version">0.3.7</td>
+              <td class="num" data-label="Platform">Plugin · macOS</td>
+              <td data-label="Status"><span class="chip is-beta">Beta</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="location-caption.html">Location Caption Assistant</a><small>Suggests the landmark a GPS-tagged photo was actually taken at</small></td>
+              <td class="num" data-label="Version">0.1.10</td>
+              <td class="num" data-label="Platform">Plugin</td>
+              <td data-label="Status"><span class="chip is-beta">Beta</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

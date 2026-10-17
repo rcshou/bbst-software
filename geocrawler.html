@@ -47,7 +47,7 @@
         <p class="subtitle">Find out what is actually in your data repository</p>
         <div class="head-meta">
           <span class="chip is-private">Private release</span>
-          <span class="ver">Version 2.19.6 &middot; Windows</span>
+          <span class="ver">Version 2.20.9 &middot; Windows</span>
         </div>
         <p>Crawls a folder tree of subsurface data and tells you what is in it: which files are seismic, which are well logs, what their headers claim, which are duplicates, and which claims should not be trusted.</p>
       </div>
@@ -101,7 +101,7 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>2.19.6</dd></div>
+            <div><dt>Version</dt><dd>2.20.9</dd></div>
             <div><dt>Status</dt><dd>Private release</dd></div>
             <div><dt>Platform</dt><dd>Windows</dd></div>
             <div><dt>Category</dt><dd><a href="geoscience-tools.html">Geoscience</a></dd></div>
@@ -118,8 +118,10 @@
         <aside class="release-box" aria-labelledby="rel-geocrawler">
           <p class="release-kicker" id="rel-geocrawler">What&rsquo;s new</p>
           <ul>
-            <li><b>Clearer labels for well-log formats.</b> A LIS file that cannot be read now reads as <em>read failed</em> rather than &ldquo;unsupported&rdquo; &mdash; LIS is a format Geocrawler supports and attempts, so a failure there is about that file, not the format.</li>
-            <li><b>The LAS tab has Format and Status columns</b>, so a LAS 3.0 file shows as unsupported at a glance instead of looking like an ordinary well with missing data.</li>
+            <li><b>Deleting duplicates is much safer.</b> Geocrawler plans a deletion as a whole before it removes anything, so at least one verified copy of every file or folder always remains. Each item is checked against the scan again just before it is removed, and anything that changed since is skipped and reported.</li>
+            <li><b>Dry-run is on by default</b>, including for existing installs. Nothing is ticked for deletion when results load, and the Duplicates tab shows whether dry-run is on or off.</li>
+            <li><b>Each group shows which copy is kept</b>, chosen by a fixed rule rather than whichever folder was read first, and you can change it with &ldquo;Keep this copy instead&rdquo;.</li>
+            <li><b>Fewer wrong duplicates.</b> Folders are offered only if everything in them was compared, hard links are no longer counted, and Wasted Space counts verified duplicates only.</li>
           </ul>
         </aside>
         </div>
@@ -144,7 +146,7 @@
           <tbody>
             <tr>
               <td class="tool"><a href="geocrawler.html">Geocrawler</a><small>Audits a subsurface data repository and tells you what is in it</small></td>
-              <td class="num" data-label="Version">2.19.6</td>
+              <td class="num" data-label="Version">2.20.9</td>
               <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>

@@ -577,8 +577,10 @@ HTML
     ;;
     geocrawler) cat <<'HTML'
           <ul>
-            <li><b>Clearer labels for well-log formats.</b> A LIS file that cannot be read now reads as <em>read failed</em> rather than &ldquo;unsupported&rdquo; &mdash; LIS is a format Geocrawler supports and attempts, so a failure there is about that file, not the format.</li>
-            <li><b>The LAS tab has Format and Status columns</b>, so a LAS 3.0 file shows as unsupported at a glance instead of looking like an ordinary well with missing data.</li>
+            <li><b>Deleting duplicates is much safer.</b> Geocrawler plans a deletion as a whole before it removes anything, so at least one verified copy of every file or folder always remains. Each item is checked against the scan again just before it is removed, and anything that changed since is skipped and reported.</li>
+            <li><b>Dry-run is on by default</b>, including for existing installs. Nothing is ticked for deletion when results load, and the Duplicates tab shows whether dry-run is on or off.</li>
+            <li><b>Each group shows which copy is kept</b>, chosen by a fixed rule rather than whichever folder was read first, and you can change it with &ldquo;Keep this copy instead&rdquo;.</li>
+            <li><b>Fewer wrong duplicates.</b> Folders are offered only if everything in them was compared, hard links are no longer counted, and Wasted Space counts verified duplicates only.</li>
           </ul>
 HTML
     ;;

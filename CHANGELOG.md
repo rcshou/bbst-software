@@ -18,6 +18,13 @@ All notable changes to the public catalog site are recorded here.
   nothing published to the downloads repository and no download link on the page.
 - **APK Finder 0.22.0 replaces 0.21.5 as the public download** (released 2026-09-23), with
   its new file, checksum, release notes, README and user guide; the catalog lists 0.22.0.
+- **APK Finder 0.24.1 replaces 0.22.0 as the public download** (released 2026-09-25): the
+  catalog and downloads caches, the download page, and the tool page, README, user guide and
+  release notes were refreshed to match.
+- **Handoff `2026-09-16_downloads_and_lightroom_split.md` brought up to date** with the
+  owner's 2026-09-17 decisions: the statuses of the new entries are confirmed, the dark-theme
+  and macOS reviews are recorded, and the Windows test of Check Capture Year vs Folder is
+  noted as the one open item.
 
 ### Added
 - **A Content-Security-Policy on every page**, as a `<meta>` tag since GitHub Pages cannot

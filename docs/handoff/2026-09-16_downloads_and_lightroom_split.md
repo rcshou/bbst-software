@@ -56,24 +56,32 @@ A second pass, on the owner's decisions, closed several items here and in item G
   only in the local reflog until it expires.
 - Tests: `tests/build.test.sh` added. All three suites pass.
 
+## Since this pass
+
+Catalog refreshes only, recorded in `CHANGELOG.md`: the release box heading now reads
+"What's new" instead of naming a version, PDF Classifier lists 1.2.3 (still `private`), and
+APK Finder's public download moved from 0.21.5 to 0.22.0 and then 0.24.1. On 2026-10-17 the
+three test suites passed and an offline `bash build.sh` produced no diff.
+
 ## Open items
 
 1. ~~**Narrow screens.**~~ Resolved later the same day; see above.
-2. **Status of the new entries is an editorial call** made in this pass: the three split
-   plugins are `private`, Face Assistant `beta` (it has a published GitHub prerelease),
-   PDF Processor and vCard Cleaner `dev`. Change them in `CATALOG.txt` if they are wrong.
+2. ~~**Status of the new entries is an editorial call**~~ Confirmed by the owner on
+   2026-09-17: the three split plugins `private`, Face Assistant `beta`, PDF Processor and
+   vCard Cleaner `dev` stand as listed.
 3. ~~**Versions for PDF Processor, vCard Cleaner and Bakmil Metro show "—"**~~ Resolved
    later the same day for the first two; vCard Cleaner has no version to show.
 4. **Check Capture Year vs Folder is written for Windows too**, but has only been tested on a
    Mac, so the catalog lists macOS only. Add Windows to its platform once it is tested there.
+   Owner action: the owner is testing it on Windows (2026-09-17). This is the only open
+   item left in this handoff.
 
 ## Unverified
 
 - Real phone rendering on a device. Layout was measured in Edge at phone widths, not on a
   phone.
-- Dark theme appearance. The dark theme was applied in the later measurement, but no dark
-  screenshot was reviewed.
-- macOS rendering of the site.
+- ~~Dark theme appearance.~~ Reviewed by the owner on 2026-09-17: good.
+- ~~macOS rendering of the site.~~ Reviewed by the owner on 2026-09-17: good.
 
 ## Decisions
 
@@ -89,5 +97,6 @@ A second pass, on the owner's decisions, closed several items here and in item G
 
 ## Next steps
 
-1. Review the statuses in open item 2.
+1. Owner: test Check Capture Year vs Folder on Windows (open item 4), then add Windows to
+   its platform in `CATALOG.txt` if it passes.
 2. The remaining parts of item G of the 2026-08-31 handoff.

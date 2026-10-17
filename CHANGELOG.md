@@ -21,6 +21,10 @@ All notable changes to the public catalog site are recorded here.
 - **APK Finder 0.24.1 replaces 0.22.0 as the public download** (released 2026-09-25): the
   catalog and downloads caches, the download page, and the tool page, README, user guide and
   release notes were refreshed to match.
+- **Geocrawler now lists 2.20.9** (was 2.19.6; released 2026-10-16), with its "What's new" box
+  rewritten for that release: safer duplicate deletion, dry-run on by default, the kept copy
+  shown per group, and fewer wrongly reported duplicates. One release is announced; 2.20.8's
+  installer fix is not listed. It stays `private`, so there is no download page.
 - **Handoff `2026-09-16_downloads_and_lightroom_split.md` brought up to date** with the
   owner's 2026-09-17 decisions: the statuses of the new entries are confirmed, the dark-theme
   and macOS reviews are recorded, and the Windows test of Check Capture Year vs Folder is

@@ -280,7 +280,7 @@ Tool pages state each application's licence, as declared by its repository. Copy
 Bluebonnet Studios throughout. Tools whose repositories carry no LICENSE file currently show
 "Not stated" rather than an assumed licence; the fetch picks up a LICENSE once one is added.
 Where a bundled component or a separately downloaded model carries terms that restrict use or
-redistribution — GPL codecs in two Lightroom plugins, the Chandra OCR 2 model licence, a
+redistribution — GPL codecs in two Lightroom plugins, the OCR model licences, a
 non-commercial face-recognition backend — the tool page says so in a Licensing section.
 
 ## Page art

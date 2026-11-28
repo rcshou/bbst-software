@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF Processor for Embeddings — Bluebonnet Studios</title>
-  <meta name="description" content="A Windows desktop application that uses PDF Classifier&rsquo;s page-by-page routing to send only the pages that need it to Chandra OCR 2, and merges the result into embedding-ready canonical JSON." />
+  <title>Scientific OCR Bench — Bluebonnet Studios</title>
+  <meta name="description" content="Read scientific PDFs in English, Russian and Azerbaijani with a choice of OCR engines, check and correct the result, and export structured text." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme-init.js"></script>
@@ -43,13 +43,13 @@
     <div class="page-head-inner">
       <div>
         <p class="eyebrow"><a href="business-tools.html">Business Tools</a></p>
-        <h1>PDF Processor for Embeddings</h1>
-        <p class="subtitle">OCR only the pages that need it</p>
+        <h1>Scientific OCR Bench</h1>
+        <p class="subtitle">Scientific PDFs into text you can check</p>
         <div class="head-meta">
           <span class="chip is-dev">In development</span>
-          <span class="ver">Version 1.57.20 &middot; Windows · GPU</span>
+          <span class="ver">Version 0.4.491 &middot; Windows · GPU</span>
         </div>
-        <p>Most pages in most PDFs do not need a vision model to read them. This asks PDF Classifier which ones do, sends only those to Chandra OCR 2, extracts the rest natively, and assembles every page into one clean document for a retrieval pipeline.</p>
+        <p>Reads scientific PDFs in English, Russian and Azerbaijani with the engine you choose — the text layer, MinerU, Surya 2 or Chandra 2 — checks what came out, lets you correct it, and exports structured text for a retrieval library.</p>
       </div>
     </div>
   </div>
@@ -57,8 +57,8 @@
   <div class="layout">
     <nav class="rail" aria-label="Categories">
       <h2>Categories</h2>
-      <a href="index.html">All tools <em>16</em></a>
-      <a href="business-tools.html" class="is-active">Business <em>5</em></a>
+      <a href="index.html">All tools <em>17</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>6</em></a>
       <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
       <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
       <a href="geoscience-tools.html">Geoscience <em>3</em></a>
@@ -67,45 +67,38 @@
     <main class="content" id="main">
       <div class="tool-body">
         <div class="prose">
-<h2>Why selective OCR</h2>
-<p>OCR is the slowest, most expensive and most error-prone step in a document pipeline. Running it
-   on every page means paying for — and risking invented text on — pages whose text layer was
-   already fine. <a href="pdf-classifier.html">PDF Classifier</a> decides page by page; Chandra OCR 2
-   only ever sees the pages it is told to read, and every page still ends up in the output, read by
-   one route or the other.</p>
+<h2>What it is for</h2>
+<p>Scientific papers rarely give up their text cleanly. Columns interleave, tables collapse, formulas turn to noise and scanned pages have no text at all. A retrieval library built on that output inherits every mistake.</p>
+<p>Scientific OCR Bench reads each PDF with the engine you choose, checks the result, lets you correct it against the page, and exports what is ready.</p>
 
 <h2>What it does</h2>
 <ul>
-  <li><strong>Batch in, decisions first.</strong> Add PDFs and images, preview each routing decision before anything runs, then watch per-page progress.</li>
-  <li><strong>Originals are left alone.</strong> A PDF with no classification yet is classified on a temporary copy.</li>
-  <li><strong>Doubt stops the line.</strong> A document the classifier marks for manual review is held back rather than read end to end by OCR. A manual page range, and a launcher for PDF Classifier&rsquo;s own page review, are there when you need them.</li>
-  <li><strong>Choice of engine.</strong> Chandra runs on a local GPU or through a vLLM server; MinerU and a native-text-only mode that needs no GPU are alternatives.</li>
-  <li><strong>Output for retrieval.</strong> Canonical JSON, embedding-ready JSONL and a QC report per document, optionally Markdown and HTML, in a folder tree that mirrors the input.</li>
-  <li><strong>Language per element.</strong> English, Russian and Azerbaijani are detected paragraph by paragraph, not once per document.</li>
+  <li><strong>Four ways to read.</strong> The PDF&rsquo;s own text layer, MinerU, Surya 2 or Chandra 2. You choose for each run; no engine is picked for you.</li>
+  <li><strong>A plan before the run.</strong> Each document&rsquo;s pages, which of them are scans, duplicates on request, and where the results will go.</li>
+  <li><strong>Structured output.</strong> Canonical JSON, Markdown, figure and table crops and a quality report for each document, with embedding-ready records for those that pass the checks.</li>
+  <li><strong>Review against the page.</strong> Every text block is boxed and quality problems are listed, blocking ones first. Text, boxes and captions can be corrected.</li>
+  <li><strong>Careful export.</strong> Only documents marked ready are copied unless you say otherwise, and each is checked again first.</li>
+  <li><strong>A command line too.</strong> What the application runs can be repeated as a command.</li>
 </ul>
 
-<h2>Nothing is overwritten</h2>
+<h2>What gets written</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Replacing the last run&rsquo;s output with this one&rsquo;s.</strong> Every processing pass is written as a new revision, staged and moved into place only when complete. Earlier revisions are kept up to a retention count you set, and removing a document from the list never removes it from disk.</p>
+  <p><strong>Editing the last result.</strong> Every run, update and correction writes a new version and leaves earlier ones unedited. The three newest are kept unless you change that.</p>
 </div>
+<p><strong>A run writes into your source PDFs by default</strong>: it saves its page check inside each file. Turn that off for a read-only or shared folder.</p>
 
 <h2>Status, stated plainly</h2>
-<p>Under active development and run from source on Windows; the installer has not been built yet,
-   and macOS is unverified. Chandra OCR needs an NVIDIA GPU with at least 12&nbsp;GiB of free
-   memory, and the application refuses to start it — and says why — when that is not available.
-   Reading order on multi-column native pages is not yet reliable.</p>
-<p>The vLLM server address can be changed: pointed at a machine other than your own, page images
-   are sent to it.</p>
+<p>Under active development and run from source; there is no installer. The OCR engines are set up for Windows. MinerU and Surya 2 can run without a usable GPU, very slowly. Chandra 2 needs an NVIDIA GPU with about 12&nbsp;GiB free, and Docker Desktop. macOS support is experimental: the other engines are not qualified there, and a fault in the Qt framework can crash the application while a screen reader is reading one of its tables.</p>
+<p>Check the tables that matter. Surya 2 can run together the two values of a stacked table cell into a number that is not in the document. Pages with several columns read from the PDF&rsquo;s text layer can come out in the wrong order without the quality check noticing.</p>
 
 <h2>Licensing</h2>
-<p>The application is licensed under Apache&nbsp;2.0 and includes the Chandra inference code,
-   also Apache&nbsp;2.0, unchanged. The Chandra OCR 2 <strong>model weights are not included</strong>
-   and carry their own licence, a modified OpenRAIL-M. It <strong>does not permit use</strong> by an
-   organisation with more than US$2&nbsp;million in annual revenue or in funding raised, or by one
-   offering a product that competes with the model&rsquo;s publisher, Datalab; personal and research
-   use are exempt. It also asks for attribution and extends its terms to the model&rsquo;s output.
-   Check those terms before using the model for work.</p>
+<p>The application is licensed under Apache&nbsp;2.0 and includes the Chandra inference code, also Apache&nbsp;2.0, unchanged. Model weights are not included and carry their own terms:</p>
+<ul>
+  <li><strong>Chandra 2 and Surya 2</strong> use modified OpenRAIL-M licences. Apart from personal or research use, they <strong>do not permit use</strong> by an organisation above a revenue or funding figure &mdash; US$2&nbsp;million for Chandra, US$5&nbsp;million for Surya &mdash; and they bar anyone competing with the models&rsquo; publisher, Datalab. They also ask for attribution and extend their terms to the models&rsquo; output.</li>
+  <li><strong>MinerU</strong> has its own licence: Apache&nbsp;2.0 with added terms, including a separate commercial licence for very large businesses.</li>
+</ul>
+<p>The application asks you to accept the Chandra or Surya licence before the first run with that engine; the command line does not ask. Check the terms before using a model for work.</p>
         </div>
 
         <div class="tool-side">
@@ -114,18 +107,18 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>1.57.20<small class="ver-note">no published release</small></dd></div>
+            <div><dt>Version</dt><dd>0.4.491<small class="ver-note">no published release</small></dd></div>
             <div><dt>Status</dt><dd>In development</dd></div>
             <div><dt>Platform</dt><dd>Windows · GPU</dd></div>
             <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+            <div><dt>Updated</dt><dd>2026-11-28</dd></div>
           </dl>
           <div class="aside-act">
             <span class="btn" aria-disabled="true">Unreleased</span>
             <p>Still being built. Nothing to download yet.</p>
-            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20PDF%20Processor%20for%20Embeddings">Ask about PDF Processor for Embeddings</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Scientific%20OCR%20Bench">Ask about Scientific OCR Bench</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
 
@@ -151,8 +144,15 @@
           <tbody>
             <tr>
               <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
-              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Version">1.1.17</td>
               <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
+              <td class="num" data-label="Version">0.9.22</td>
+              <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
@@ -171,16 +171,16 @@
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
-              <td class="num" data-label="Version">1.57.20</td>
+              <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
+              <td class="num" data-label="Version">0.4.491</td>
               <td class="num" data-label="Platform">Windows · GPU</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
             <tr>
-              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
-              <td class="num" data-label="Version">—</td>
-              <td class="num" data-label="Platform">macOS</td>
+              <td class="tool"><a href="vcf-duplicates.html">VCF Duplicates</a><small>Finds and merges duplicate contacts in .vcf files, and tidies the rest</small></td>
+              <td class="num" data-label="Version">0.6.3</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
@@ -193,7 +193,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

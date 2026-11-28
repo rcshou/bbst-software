@@ -63,6 +63,26 @@ Catalog refreshes only, recorded in `CHANGELOG.md`: the release box heading now 
 APK Finder's public download moved from 0.21.5 to 0.22.0 and then 0.24.1. On 2026-10-17 the
 three test suites passed and an offline `bash build.sh` produced no diff.
 
+On 2026-11-28 Excel2Project was added as `private`, and Project2Excel (1.1.17) and
+Geocrawler (2.20.12) refreshed.
+
+The same day, on the owner's decisions, Scientific OCR Bench (`ocr-bench`) replaced PDF
+Processor for Embeddings (`pdf-processor`) and VCF Duplicates (`vcf-duplicates`) replaced
+vCard Cleaner (`vcard-cleaner`). Both are `dev`, and the two old pages were deleted. This
+supersedes the `dev` statuses recorded for the old entries in open item 2. Points to revisit:
+
+- OCR Bench has no release, so its version (0.4.491) is the hand-kept ninth column of
+  `CATALOG.txt` and will go stale. Take it from `ocr_bench/version.py` when refreshing.
+- VCF Duplicates lists "Windows · macOS" by the owner's choice; its 0.6.3 release notes say
+  it has never been run on Windows, and the page says so. Revisit once it is tested there.
+- Both pages and privacy entries were written from the source, without running either app.
+- Resolved: Location Caption now lists MIT and 0.3.3. In its repository the holder became
+  Bluebonnet Studios and the third-party data notice moved from `LICENSE` to `NOTICE`
+  (commit `1c43e53`, pushed). Its Lua unit suite was not run, because the vendored
+  interpreter is macOS only: run `bash tools/run_checks.sh` there on a Mac.
+- Privacy page: "Information the publisher receives: None" has not been checked against what
+  the web server at bbst.us logs for the Bakmil web app.
+
 ## Open items
 
 1. ~~**Narrow screens.**~~ Resolved later the same day; see above.

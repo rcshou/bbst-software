@@ -3,7 +3,7 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-09-16"
+UPDATED="2026-11-28"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
@@ -253,7 +253,7 @@ art_file () {  # page key -> path|width|height
                                 printf 'assets/bluebonnet-footer.png|860|391' ;;
     business-tools|lightroom-plugins|web-apps)
                                 printf 'assets/bluebonnet-header.png|1280|435' ;;
-    project2excel|pdf-processor|markdown-renderer|bakmil-metro|photo-statistics|restore-missing-photos|geocrawler|cassandra-risking)
+    project2excel|ocr-bench|markdown-renderer|bakmil-metro|photo-statistics|restore-missing-photos|geocrawler|cassandra-risking)
                                 printf 'assets/bluebonnet-side-left.png|380|824' ;;
     *)                          printf 'assets/bluebonnet-side-right.png|380|950' ;;
   esac
@@ -530,12 +530,13 @@ access_note () {  # status | slug
 tool_subtitle () {
   case "$1" in
     project2excel)            printf 'Read a Microsoft Project schedule without Microsoft Project' ;;
+    excel2project)            printf 'A spreadsheet plan, back in Microsoft Project' ;;
     pdf-classifier)           printf 'Know which pages need OCR before you pay for it' ;;
     markdown-renderer)        printf 'See what your Markdown will look like everywhere else' ;;
     bakmil-metro)             printf 'When the next Bakmil shuttle leaves' ;;
     apk-finder)               printf 'Android apps for the devices Google left out' ;;
-    pdf-processor)            printf 'OCR only the pages that need it' ;;
-    vcard-cleaner)            printf 'Contacts without the Outlook clutter' ;;
+    ocr-bench)                printf 'Scientific PDFs into text you can check' ;;
+    vcf-duplicates)           printf 'The same person, saved three times' ;;
     find-similar-photos)      printf 'The photographs you already have twice' ;;
     photo-statistics)         printf 'What your selection actually holds' ;;
     capture-year-check)       printf 'When the folder and the capture date disagree' ;;
@@ -577,10 +578,17 @@ HTML
     ;;
     geocrawler) cat <<'HTML'
           <ul>
-            <li><b>Deleting duplicates is much safer.</b> Geocrawler plans a deletion as a whole before it removes anything, so at least one verified copy of every file or folder always remains. Each item is checked against the scan again just before it is removed, and anything that changed since is skipped and reported.</li>
-            <li><b>Dry-run is on by default</b>, including for existing installs. Nothing is ticked for deletion when results load, and the Duplicates tab shows whether dry-run is on or off.</li>
-            <li><b>Each group shows which copy is kept</b>, chosen by a fixed rule rather than whichever folder was read first, and you can change it with &ldquo;Keep this copy instead&rdquo;.</li>
-            <li><b>Fewer wrong duplicates.</b> Folders are offered only if everything in them was compared, hard links are no longer counted, and Wasted Space counts verified duplicates only.</li>
+            <li><b>The built-in User Guide is up to date.</b> It now describes the DLIS / LIS tab, the <b>View &gt; Show Debug Console</b> panel, the Logging level preference and the DLIS sheet in exported workbooks.</li>
+            <li><b>Newer components.</b> The bundled Qt user-interface library and other components were updated.</li>
+          </ul>
+HTML
+    ;;
+    excel2project) cat <<'HTML'
+          <ul>
+            <li><b>Dependency lags arrive correctly.</b> Every lag used to reach Project ten times too short, and percentage lags such as <code>2SS+50%</code> were misread. Resource rates and cost per use are now written correctly too.</li>
+            <li><b>Problems are listed, not passed on.</b> Values Project would reject are corrected and reported, as are dependency loops, text in a date cell and formulas with no saved result.</li>
+            <li><b>Safer files.</b> The app asks before replacing an output file, and an interrupted conversion no longer leaves half a file behind.</li>
+            <li><b>Marked charts end on the right day.</b> A task marked with a lower-case &ldquo;x&rdquo; used to end a day early.</li>
           </ul>
 HTML
     ;;
@@ -609,6 +617,7 @@ tool_meta_desc () {
   case "$1" in
     project2excel) printf 'Convert Microsoft Project .mpp files into editable Excel workbooks — drawn Gantt chart, task data, resources, assignments and relations — on a machine that has never had Project installed.' ;;
     pdf-classifier) printf 'Classify PDFs by the real quality of their text layer and get a per-page OCR routing decision, before spending anything on OCR.' ;;
+    excel2project) printf 'Convert project plans kept in Excel — Project2Excel exports, drawn or colour-shaded Gantt charts, marked grids — into files Microsoft Project can open.' ;;
     markdown-renderer) printf 'A desktop Markdown viewer with accurate tables, KaTeX maths, a full portability check, non-destructive cleanup and self-contained HTML export.' ;;
     bakmil-metro) printf 'Next-departure times for the Bakmil to Nərimanov metro shuttle in Baku, in a web app that opens instantly and needs no account.' ;;
     apk-finder) printf 'Find, compatibility-check and install Android apps on devices with no Google Play Services — built for Chinese-market car head units, degoogled phones and custom ROMs.' ;;
@@ -616,8 +625,8 @@ tool_meta_desc () {
     photo-statistics) printf 'A Lightroom Classic plugin that counts the file types in a selection and can flag HEIC files that no longer open as valid HEIC containers.' ;;
     capture-year-check) printf 'A Lightroom Classic plugin that checks capture dates against the year or decade folders photographs are filed in, and collects every mismatch for review without changing a date.' ;;
     face-assistant) printf 'An offline face-recognition plugin for Lightroom Classic on Apple Silicon Macs that learns people from faces you confirm and applies your existing person keywords only when you say so.' ;;
-    pdf-processor) printf 'A Windows desktop application that uses PDF Classifier&rsquo;s page-by-page routing to send only the pages that need it to Chandra OCR 2, and merges the result into embedding-ready canonical JSON.' ;;
-    vcard-cleaner) printf 'A small desktop tool that searches vCard contact files and strips Outlook junk fields, embedded photos and unwanted values while leaving names and phone numbers alone.' ;;
+    ocr-bench) printf 'Read scientific PDFs in English, Russian and Azerbaijani with a choice of OCR engines, check and correct the result, and export structured text.' ;;
+    vcf-duplicates) printf 'Find and merge duplicate contacts in .vcf files, clear out export clutter by rule, and leave the cards you did not touch as they were.' ;;
     restore-missing-photos) printf 'A Lightroom Classic plugin that finds files matching photos the catalog reports as missing and puts them back where the catalog expects them.' ;;
     location-caption) printf 'A Lightroom Classic plugin that suggests the actual landmark a GPS-tagged photo was taken at, from OpenStreetMap data, and writes nothing until you approve it.' ;;
     geocrawler) printf 'Audit a subsurface data repository: catalog SEG-Y and LAS files, read their headers, detect coordinate systems, find duplicates, and export the result to Excel.' ;;
@@ -631,14 +640,15 @@ tool_lede () {
     project2excel) printf 'Opens a Microsoft Project <code>.mpp</code> file and writes a real Excel workbook — a drawn Gantt chart, the task data behind it, resources, assignments and relationships — on a machine that has never had Project installed.' ;;
     pdf-classifier) printf 'Looks at what is actually in a PDF&rsquo;s text layer, page by page, and tells you which pages need OCR and which do not. It performs no OCR itself, and it has no opinion about which OCR engine you use next.' ;;
     markdown-renderer) printf 'A Markdown viewer that renders what you will actually publish — real tables, KaTeX maths, GFM alerts — and then tells you which parts of your document are likely to break somewhere else.' ;;
+    excel2project) printf 'Reads a project plan kept in Excel — a Project2Excel export, a drawn or colour-shaded Gantt chart, or a grid marked with X — and writes a file Microsoft Project can open, without needing Project or Excel installed to do it.' ;;
     bakmil-metro) printf 'Tells you when the next shuttle leaves, and nothing else. No account, no install, no tracking — open it at the platform and the answer is already on screen.' ;;
     apk-finder) printf 'Most APK finders assume Google Play Services exist. This one assumes nothing: it detects what your device actually has, then tells you honestly whether an app will work on it and what you would lose if it does not.' ;;
     find-similar-photos) printf 'Finds the photographs you already have twice — the burst frames, the re-export at a different size, the re-edit — by comparing what the images look like rather than the bytes they contain, and gathers each group into a collection.' ;;
     photo-statistics) printf 'Tells you what a selection actually holds — how many RAW files, how many HEIC, how many in formats the rest of your workflow cannot read — and can check the HEIC files among them for ones that no longer open as HEIC at all.' ;;
     capture-year-check) printf 'If your photographs live in folders named by year, the folder is a second opinion on when each one was taken. This compares the two and gathers every disagreement into collections, without changing a single capture date.' ;;
     face-assistant) printf 'Finds faces in the photographs you select, learns who people are only from the faces you confirm, and applies the person keywords you already use — on your own Mac, with no cloud service, and nothing written until you press apply.' ;;
-    pdf-processor) printf 'Most pages in most PDFs do not need a vision model to read them. This asks PDF Classifier which ones do, sends only those to Chandra OCR 2, extracts the rest natively, and assembles every page into one clean document for a retrieval pipeline.' ;;
-    vcard-cleaner) printf 'Contacts exported from Outlook arrive carrying Exchange links, Microsoft-only fields and read-only notes that no other address book wants. This opens the <code>.vcf</code>, shows you what is in it, and removes the clutter while leaving names and phone numbers alone.' ;;
+    ocr-bench) printf 'Reads scientific PDFs in English, Russian and Azerbaijani with the engine you choose — the text layer, MinerU, Surya 2 or Chandra 2 — checks what came out, lets you correct it, and exports structured text for a retrieval library.' ;;
+    vcf-duplicates) printf 'Opens a <code>.vcf</code> contact file, finds the cards that belong to the same person, merges them field by field after showing you the result, and clears out the clutter that exports leave behind.' ;;
     restore-missing-photos) printf 'Lightroom marks a photo as missing when the file moves out from under it. This searches the folders you point it at for files matching those photos and puts them back at the paths the catalog still expects.' ;;
     location-caption) printf 'City names are rarely the answer. This reads a photograph&rsquo;s GPS position, asks OpenStreetMap what is actually there, and proposes the specific landmark — the temple, not the province — for you to approve before anything is written.' ;;
     geocrawler) printf 'Crawls a folder tree of subsurface data and tells you what is in it: which files are seismic, which are well logs, what their headers claim, which are duplicates, and which claims should not be trusted.' ;;
@@ -659,7 +669,7 @@ project2excel) cat <<'HTML'
 <ul>
   <li><strong>Gantt View</strong> — task hierarchy, durations, dates, progress and resources, with calendar-aware shading for nonworking days, milestone markers, critical-task highlighting, and thin FS/SS/FF/SF dependency connectors drawn behind the bars.</li>
   <li><strong>Task Data</strong> — the filterable source data, with real task IDs, readable dependency notation, and baseline, actual, constraint and calendar fields.</li>
-  <li><strong>Resources</strong> — the project&rsquo;s resource catalog, with rate, calendar and contact fields.</li>
+  <li><strong>Resources</strong> — the project&rsquo;s resources laid out like Microsoft Project&rsquo;s Resource Sheet, with units, rates and base calendars.</li>
   <li><strong>Assignments</strong> — task-to-resource assignments with resolved names, units, work and cost.</li>
   <li><strong>Relations</strong> — one row per relationship, with endpoint IDs and names, type, lag and lag units.</li>
 </ul>
@@ -672,13 +682,50 @@ project2excel) cat <<'HTML'
 <p>A desktop application for Windows and macOS covers the ordinary case: pick a file, choose a timescale, write the workbook. A command-line interface covers the rest — batch conversion, scheduled jobs, or a pipeline step — with switches for output path, timescale and overwrite behaviour.</p>
 
 <h2>Installing it</h2>
-<p>The Windows installer defaults to a per-user install that needs no administrator rights, which matters on a locked-down corporate machine; an administrator can still choose an all-users install, and both modes can be driven unattended. On macOS the app is dragged out of its disk image in the usual way. The macOS build is checked at package time to confirm nothing in it links outside the bundle or the system frameworks.</p>
+<p>The Windows installer asks whether to install for you only, which needs no administrator rights and matters on a locked-down corporate machine, or for all users. On macOS the app is dragged out of its disk image in the usual way; it needs an Apple silicon Mac with macOS 15 or later. Neither build is signed by a commercial certificate or notarized, so Windows or macOS asks you to approve it the first time. The macOS build is checked at package time to confirm nothing in it links outside the bundle or the system frameworks.</p>
 
 <h2>What it does not do</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Being a Project editor.</strong> The conversion runs one way. Nothing you change in the workbook travels back to the <code>.mpp</code>, and the tool never modifies the file it read.</p>
+  <p><strong>Being a Project editor.</strong> The conversion runs one way. Nothing you change in the workbook travels back to the <code>.mpp</code>, and the tool never modifies the file it read. Turning a workbook into a new Project file is the job of a separate tool, <a href="excel2project.html">Excel2Project</a>.</p>
   <p><strong>Uploading your schedule to convert it.</strong> Everything happens on your machine, with a bundled reader and a bundled runtime. Project plans carry budgets, staffing and delivery dates; none of that needs to leave the desktop to become a spreadsheet.</p>
+</div>
+HTML
+;;
+excel2project) cat <<'HTML'
+<h2>What it is for</h2>
+<p>Plenty of schedules live in Excel: an export someone has edited, a Gantt chart drawn with shapes, a grid of shaded cells. Sooner or later the plan has to go into Microsoft Project, and retyping it is slow and error-prone.</p>
+<p>Excel2Project reads the workbook and writes a Project XML file that Project opens directly. Conversion needs neither Excel nor Project on the machine.</p>
+
+<h2>Five ways of reading a plan</h2>
+<ul>
+  <li><strong>A <a href="project2excel.html">Project2Excel</a> export</strong> — read from its data sheets, and the only layout that carries task dependencies.</li>
+  <li><strong>A drawn Gantt chart</strong> — bars made of rectangles or arrows over a month, quarter or week grid, with diamonds as milestones.</li>
+  <li><strong>A colour-shaded chart</strong> — you pick which colour means &ldquo;scheduled&rdquo;, from the colours actually found in the sheet.</li>
+  <li><strong>A marked grid</strong> — an <code>X</code> in each cell a task is active, under real dates, read to the day.</li>
+  <li><strong>Manual mapping</strong> — for any other layout, point at the task, resource and date columns on a preview of the sheet, and save the mapping as a template.</li>
+</ul>
+<p>Only modern Excel files are read (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>, <code>.xltm</code>). Legacy <code>.xls</code> and password-protected workbooks have to be re-saved first.</p>
+
+<h2>What it writes</h2>
+<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a machine with Microsoft Project the plan can be built straight into it.</p>
+
+<h2>What a spreadsheet cannot tell it</h2>
+<ul>
+  <li><strong>No working calendar.</strong> Tasks arrive manually scheduled, so Project keeps the recovered dates instead of recalculating them.</li>
+  <li><strong>No dependencies from a drawn chart.</strong> A grid has nowhere to record that one task follows another.</li>
+  <li><strong>Only the precision of the grid.</strong> A monthly, quarterly or weekly chart cannot give day-accurate dates.</li>
+</ul>
+<p>Rows it could not date and values it had to correct are listed after conversion. Read that list before trusting the result.</p>
+
+<h2>Installing it</h2>
+<p>The Windows download is a zip: unzip it and run the program, with nothing to install. It is not code-signed, so Windows SmartScreen warns on the first run.</p>
+
+<h2>What it does not do</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Guessing silently.</strong> Column and layout detection is heuristic. Where it reads a sheet wrongly, switch to manual mapping and say what each column means.</p>
+  <p><strong>Uploading your plan.</strong> Everything happens on your machine, with no network requests.</p>
 </div>
 HTML
 ;;
@@ -952,71 +999,65 @@ face-assistant) cat <<'HTML'
 HTML
 ;;
 
-pdf-processor) cat <<'HTML'
-<h2>Why selective OCR</h2>
-<p>OCR is the slowest, most expensive and most error-prone step in a document pipeline. Running it
-   on every page means paying for — and risking invented text on — pages whose text layer was
-   already fine. <a href="pdf-classifier.html">PDF Classifier</a> decides page by page; Chandra OCR 2
-   only ever sees the pages it is told to read, and every page still ends up in the output, read by
-   one route or the other.</p>
+ocr-bench) cat <<'HTML'
+<h2>What it is for</h2>
+<p>Scientific papers rarely give up their text cleanly. Columns interleave, tables collapse, formulas turn to noise and scanned pages have no text at all. A retrieval library built on that output inherits every mistake.</p>
+<p>Scientific OCR Bench reads each PDF with the engine you choose, checks the result, lets you correct it against the page, and exports what is ready.</p>
 
 <h2>What it does</h2>
 <ul>
-  <li><strong>Batch in, decisions first.</strong> Add PDFs and images, preview each routing decision before anything runs, then watch per-page progress.</li>
-  <li><strong>Originals are left alone.</strong> A PDF with no classification yet is classified on a temporary copy.</li>
-  <li><strong>Doubt stops the line.</strong> A document the classifier marks for manual review is held back rather than read end to end by OCR. A manual page range, and a launcher for PDF Classifier&rsquo;s own page review, are there when you need them.</li>
-  <li><strong>Choice of engine.</strong> Chandra runs on a local GPU or through a vLLM server; MinerU and a native-text-only mode that needs no GPU are alternatives.</li>
-  <li><strong>Output for retrieval.</strong> Canonical JSON, embedding-ready JSONL and a QC report per document, optionally Markdown and HTML, in a folder tree that mirrors the input.</li>
-  <li><strong>Language per element.</strong> English, Russian and Azerbaijani are detected paragraph by paragraph, not once per document.</li>
+  <li><strong>Four ways to read.</strong> The PDF&rsquo;s own text layer, MinerU, Surya 2 or Chandra 2. You choose for each run; no engine is picked for you.</li>
+  <li><strong>A plan before the run.</strong> Each document&rsquo;s pages, which of them are scans, duplicates on request, and where the results will go.</li>
+  <li><strong>Structured output.</strong> Canonical JSON, Markdown, figure and table crops and a quality report for each document, with embedding-ready records for those that pass the checks.</li>
+  <li><strong>Review against the page.</strong> Every text block is boxed and quality problems are listed, blocking ones first. Text, boxes and captions can be corrected.</li>
+  <li><strong>Careful export.</strong> Only documents marked ready are copied unless you say otherwise, and each is checked again first.</li>
+  <li><strong>A command line too.</strong> What the application runs can be repeated as a command.</li>
 </ul>
 
-<h2>Nothing is overwritten</h2>
+<h2>What gets written</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Replacing the last run&rsquo;s output with this one&rsquo;s.</strong> Every processing pass is written as a new revision, staged and moved into place only when complete. Earlier revisions are kept up to a retention count you set, and removing a document from the list never removes it from disk.</p>
+  <p><strong>Editing the last result.</strong> Every run, update and correction writes a new version and leaves earlier ones unedited. The three newest are kept unless you change that.</p>
 </div>
+<p><strong>A run writes into your source PDFs by default</strong>: it saves its page check inside each file. Turn that off for a read-only or shared folder.</p>
 
 <h2>Status, stated plainly</h2>
-<p>Under active development and run from source on Windows; the installer has not been built yet,
-   and macOS is unverified. Chandra OCR needs an NVIDIA GPU with at least 12&nbsp;GiB of free
-   memory, and the application refuses to start it — and says why — when that is not available.
-   Reading order on multi-column native pages is not yet reliable.</p>
-<p>The vLLM server address can be changed: pointed at a machine other than your own, page images
-   are sent to it.</p>
+<p>Under active development and run from source; there is no installer. The OCR engines are set up for Windows. MinerU and Surya 2 can run without a usable GPU, very slowly. Chandra 2 needs an NVIDIA GPU with about 12&nbsp;GiB free, and Docker Desktop. macOS support is experimental: the other engines are not qualified there, and a fault in the Qt framework can crash the application while a screen reader is reading one of its tables.</p>
+<p>Check the tables that matter. Surya 2 can run together the two values of a stacked table cell into a number that is not in the document. Pages with several columns read from the PDF&rsquo;s text layer can come out in the wrong order without the quality check noticing.</p>
 
 <h2>Licensing</h2>
-<p>The application is licensed under Apache&nbsp;2.0 and includes the Chandra inference code,
-   also Apache&nbsp;2.0, unchanged. The Chandra OCR 2 <strong>model weights are not included</strong>
-   and carry their own licence, a modified OpenRAIL-M. It <strong>does not permit use</strong> by an
-   organisation with more than US$2&nbsp;million in annual revenue or in funding raised, or by one
-   offering a product that competes with the model&rsquo;s publisher, Datalab; personal and research
-   use are exempt. It also asks for attribution and extends its terms to the model&rsquo;s output.
-   Check those terms before using the model for work.</p>
+<p>The application is licensed under Apache&nbsp;2.0 and includes the Chandra inference code, also Apache&nbsp;2.0, unchanged. Model weights are not included and carry their own terms:</p>
+<ul>
+  <li><strong>Chandra 2 and Surya 2</strong> use modified OpenRAIL-M licences. Apart from personal or research use, they <strong>do not permit use</strong> by an organisation above a revenue or funding figure &mdash; US$2&nbsp;million for Chandra, US$5&nbsp;million for Surya &mdash; and they bar anyone competing with the models&rsquo; publisher, Datalab. They also ask for attribution and extend their terms to the models&rsquo; output.</li>
+  <li><strong>MinerU</strong> has its own licence: Apache&nbsp;2.0 with added terms, including a separate commercial licence for very large businesses.</li>
+</ul>
+<p>The application asks you to accept the Chandra or Surya licence before the first run with that engine; the command line does not ask. Check the terms before using a model for work.</p>
 HTML
 ;;
 
-vcard-cleaner) cat <<'HTML'
+vcf-duplicates) cat <<'HTML'
+<h2>What it is for</h2>
+<p>Address books exported from Outlook, iCloud and Google carry notes and links no other application wants, and combining two exports leaves the same people twice.</p>
+
 <h2>What it does</h2>
 <ul>
-  <li><strong>Search</strong> every field of every contact in a <code>.vcf</code> file, case-insensitively, with match counts.</li>
-  <li><strong>Clean Outlook Junk</strong> removes Microsoft- and Exchange-specific fields, Outlook links and read-only notes, and keeps Apple address-book fields by default.</li>
-  <li><strong>Remove Photos</strong> strips embedded contact pictures, which are often most of the size of a large export.</li>
-  <li><strong>Remove Lines With Term</strong> deletes matching values, but never touches names or phone numbers.</li>
-  <li><strong>Dry run and undo</strong> — preview a change before applying it, and step back through several.</li>
+  <li><strong>Finds duplicates</strong> by e-mail address, by a telephone number where the names do not contradict each other, or by a matching name and organization. A name on its own groups nobody.</li>
+  <li><strong>Merges field by field</strong> and shows the merged card before you accept it. You can also merge contacts you picked yourself.</li>
+  <li><strong>Cleans by rule</strong>, with ready-made sets for Outlook, Apple Contacts and Google Contacts. It counts what a cleanup would change before you apply it.</li>
+  <li><strong>Edits and combines.</strong> Change a card by field or as raw text, delete contacts, or append a second file to the open one.</li>
+  <li><strong>Points out problems</strong> such as cards with no name, malformed addresses and photos that are broken or too large, and can shrink or remove photos.</li>
 </ul>
+<p>It reads vCard 2.1, 3.0 and 4.0 files.</p>
 
-<h2>Your original stays put</h2>
+<h2>What saving does</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Saving over the file you opened.</strong> Save proposes a new, timestamped file name and refuses to write over the original. Choose some other existing file instead, and a backup copy of it is saved first.</p>
+  <p><strong>Rewriting every card.</strong> What you did not touch is written back as it was, in the file&rsquo;s own encoding and line endings. The file is replaced only once the new copy is complete, and every edit can be undone.</p>
 </div>
+<p><strong>Save writes over the file you opened.</strong> Work on a copy, or use Save As, until you are happy with the result.</p>
 
 <h2>Status, stated plainly</h2>
-<p>An early utility written in Python with wxPython and used on macOS; Windows and Linux are
-   untested. It is licensed under Apache&nbsp;2.0 and has no version number yet. Actions apply straight away rather
-   than asking for confirmation, so use the dry run or undo. A contact that cannot be written back
-   is currently skipped without a warning, so compare contact counts before replacing an address
-   book with the result.</p>
+<p>Still in development. The current version is run from source with <code>uv</code>; there is no installer. It is written for macOS and Windows, but has been built and tested on macOS only and <strong>has not been run on Windows</strong>. It is licensed under Apache&nbsp;2.0 and uses the Qt framework under the LGPL.</p>
 HTML
 ;;
 
@@ -1090,6 +1131,10 @@ geocrawler) cat <<'HTML'
 <h2>Duplicates</h2>
 <p>Duplicate detection works at file level and at folder level. The folder-level check is the one that earns its keep: it is common to find the same survey delivered twice into differently named directories, and comparing content rather than names is what surfaces it. That is usually the single largest reclaimable chunk of a repository.</p>
 
+<h2>Cleaning up</h2>
+<p>Geocrawler can also delete what it finds: the duplicate copies you tick, and temporary and backup files from their own tab. Dry-run is on by default, so nothing is removed until you turn it off. Each item is checked against the scan again before it goes. Among duplicates at least one verified copy is always kept, and groups matched by size alone cannot be deleted.</p>
+<p>Deletions go to the Recycle Bin by default, so they can be undone. Network shares often have no Recycle Bin, and then nothing is deleted. Turning that option off makes deletion permanent and asks you to type a confirmation. Temporary and backup files are listed by name alone and may include the only copy of something, so read that list before deleting from it.</p>
+
 <h2>What comes out</h2>
 <p>A PySide6 desktop application for reviewing results interactively, and exports for everyone who was not at the screen: Excel workbooks for stakeholder review and handoff, and Markdown reports for quick documentation. The catalog data underneath supports ongoing data management rather than being a one-off summary.</p>
 
@@ -1100,7 +1145,7 @@ geocrawler) cat <<'HTML'
 <div class="compare">
   <p class="compare-label">Instead of</p>
   <p><strong>Interpreting your data.</strong> It is an inventory and quality tool. It tells you what you have and what is questionable about it; it does not process seismic or interpret logs.</p>
-  <p><strong>Moving or deleting anything.</strong> The crawl is read-only. Acting on a duplicate report stays a human decision with a human&rsquo;s knowledge of which copy is authoritative.</p>
+  <p><strong>Deleting on its own.</strong> Scanning does not change your files. Which copy is authoritative stays your decision, and files are removed only when you ask.</p>
 </div>
 HTML
 ;;
@@ -1175,7 +1220,7 @@ esac
 # --- category page copy ------------------------------------------------------
 cat_head () {  # category -> "h1|intro|meta"
 case "$1" in
-  Business) printf '%s' 'Reporting and document work, <span class="hl">without the busywork.</span>|Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it, deciding which documents need expensive processing and sending only those to OCR, reading long technical Markdown without surprises, and cleaning up exported contacts.|Project2Excel, PDF Classifier, PDF Processor for Embeddings, Markdown Renderer and vCard Cleaner: schedule conversion, PDF routing, selective OCR, Markdown tooling and contact cleanup from Bluebonnet Studios.' ;;
+  Business) printf '%s' 'Reporting and document work, <span class="hl">without the busywork.</span>|Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it and back in again, deciding which documents need OCR, turning scientific papers into clean text, reading long technical Markdown without surprises, and merging duplicate contacts.|Project2Excel, Excel2Project, PDF Classifier, Scientific OCR Bench, Markdown Renderer and VCF Duplicates: schedule conversion, PDF routing, scientific OCR, Markdown tooling and contact cleanup from Bluebonnet Studios.' ;;
   "Web &amp; Mobile") printf '%s' 'Away from the desk, <span class="hl">and asking nothing of you.</span>|Two applications for hardware a desktop tool never reaches — a phone at a metro platform, and an Android head unit with no Google Play Services. Both answer their question without an account, and neither reports anything back.|Bakmil Metro Schedule and APK Finder: a Baku metro shuttle web app, and a Google-independent Android app finder for car head units.' ;;
   Lightroom) printf '%s' 'The catalog chores <span class="hl">nobody wants to do twice.</span>|Plugins for Lightroom Classic that take on the unglamorous work of a large library: finding the photographs you already have twice, counting what you actually hold, checking capture dates against their folders, putting missing files back where the catalog expects them, and naming the people in a photograph and the place it was taken.|Lightroom Classic plugins for similar-photo detection, file statistics, capture-date checks, restoring missing files, offline face recognition and landmark-accurate location captions.' ;;
   Geoscience) printf '%s' 'Subsurface data, <span class="hl">audited and honest.</span>|Three tools for exploration work, sharing one habit: they say what they know, mark what they inferred, and refuse to turn a guess into a fact.|Geocrawler, SEG-Y Coordinate Security and Cassandra Risking: subsurface data audit, seismic sanitization and prospect risking.' ;;
@@ -1256,9 +1301,13 @@ HTML
 # Published because the Microsoft Store listing needs a policy at a public URL.
 # Every claim below was verified against the application sources on 2026-08-30,
 # the APK Finder claims against its v0.21.4 source on 2026-09-15, and the claims
-# for the split Lightroom plugins, Face Assistant, PDF Processor for Embeddings
-# and vCard Cleaner against their sources on 2026-09-15;
-# the per-application network table is the part that must stay true.
+# for the split Lightroom plugins and Face Assistant against their sources on
+# 2026-09-15. On 2026-11-28 the released sources of Excel2Project 0.9.22 and
+# Project2Excel 1.1.17, and the source of VCF Duplicates 0.6.3, were searched
+# for network use and none was found; the Scientific OCR Bench 0.4.489 source
+# was read for what it contacts. The Bakmil web app's source was searched for
+# requests the same day.
+# The per-application network table is the part that must stay true.
 privacy_page () {
   page_open "Privacy — Bluebonnet Studios" \
     "How Bluebonnet Studios software handles your data: what stays on your device, what touches a network, and what the publisher receives." \
@@ -1269,7 +1318,7 @@ cat <<'HTML'
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 16 September 2026. This policy covers every application listed in this
+        <p>Effective 28 November 2026. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -1285,15 +1334,13 @@ cat <<'HTML'
         <p>Bluebonnet Studios software has <strong>no user accounts, no sign-in, no advertising,
            no analytics and no telemetry.</strong> The publisher receives nothing from any
            application. Your documents, photographs and data are read on your own device and are
-           never uploaded, with one exception you would have to set up yourself: PDF Processor for
-           Embeddings sends page images to whichever OCR server you point it at, which is your own
-           machine unless you change it.</p>
+           never uploaded.</p>
         <p><strong>No application in this catalog uses your location.</strong> None of them asks
            your device where you are, and none contains any code capable of it. Where coordinates
            appear at all, they are values already stored inside the files you chose to process —
            the position a camera recorded in a photograph, or the survey geometry inside a seismic
            file — never a reading of where you are.</p>
-        <p>Six of the sixteen applications do contact a network, for reasons named below. Each is
+        <p>Seven of the seventeen applications do contact a network, for reasons named below. Each is
            listed rather than glossed over.</p>
 
         <h2>What each application does with the network</h2>
@@ -1301,8 +1348,9 @@ cat <<'HTML'
           <thead><tr><th>Application</th><th>Network use</th></tr></thead>
           <tbody>
             <tr><td>Project2Excel</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>Excel2Project</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Markdown Renderer</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>vCard Cleaner</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>VCF Duplicates</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Find Similar Photos</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Photo Statistics</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Check Capture Year vs Folder</td><td><strong>None.</strong> Runs fully offline</td></tr>
@@ -1315,7 +1363,7 @@ cat <<'HTML'
             <tr><td>Location Caption Assistant</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
             <tr><td>APK Finder</td><td>Searches and downloads from the app repositories you enable</td></tr>
-            <tr><td>PDF Processor for Embeddings</td><td>Downloads models during setup; sends page images to the OCR server you configure</td></tr>
+            <tr><td>Scientific OCR Bench</td><td>Downloads engine components and models; reads documents on your own computer</td></tr>
           </tbody>
         </table>
 
@@ -1352,7 +1400,7 @@ cat <<'HTML'
            under Microsoft's own privacy practices; the publisher receives only the aggregate
            acquisition statistics the Store provides.</p>
 
-        <h2>The six applications that contact a network</h2>
+        <h2>The seven applications that contact a network</h2>
         <h3>PDF Classifier and Geocrawler — update checks</h3>
         <p>Both can check whether a newer version exists, against a local network share first and
            a public release channel second. The check sends nothing about you or your documents.
@@ -1384,15 +1432,24 @@ cat <<'HTML'
            under their own privacy terms. Nothing is written to your catalog until you approve
            each suggestion, and photographs with no stored coordinate are skipped entirely.</p>
 
-        <h3>PDF Processor for Embeddings — models and the OCR server</h3>
-        <p>Setting it up downloads Python packages and the Chandra OCR 2 model weights from
-           Hugging Face; the supplied launchers then run it with model downloads switched off. The
-           optional MinerU engine downloads its own models the first time it is used, and the
-           optional vLLM backend downloads a container image, after asking.</p>
-        <p>With the vLLM backend, <strong>page images are sent to the server address in
-           Settings</strong>. That address is your own machine by default. If you change it to
-           another computer, the pages it is asked to read go to that computer. It sends nothing
-           to the publisher, has no update check and no telemetry.</p>
+        <h3>Scientific OCR Bench — engine and model downloads</h3>
+        <p>Setting up an OCR engine downloads software packages, and each engine downloads its
+           model files the first time it needs them. The Chandra engine also needs a container
+           image, and Surya a helper program; the settings screen asks before fetching either.
+           The download services see your IP address and what is fetched.</p>
+        <p>Documents are read on your own computer. The Chandra engine uses a model server that
+           the application runs there in Docker, and the application has no setting for another
+           server&rsquo;s address. It sends nothing to the publisher and has no update check, and
+           it switches MinerU&rsquo;s telemetry off. The engines and their libraries are
+           third-party software with terms of their own.</p>
+
+        <h3>Bakmil Metro Schedule — its own pages and timetable</h3>
+        <p>This is a web app, so your browser loads its pages and timetable from bbst.us, and that
+           web server receives your IP address and browser details, as with any website. A copy is
+           kept on your device so it works offline, and is refreshed in the background. The app
+           loads nothing from other sites, runs no analytics and does not ask for your location.
+           Its links to the Baku Metro timetable and to GitHub contact those sites only if you
+           follow them.</p>
 
         <h3>APK Finder — the app repositories you enable</h3>
         <p>APK Finder searches app repositories and downloads apps from them, so it has to contact
@@ -1480,8 +1537,8 @@ cat <<'HTML'
     <main class="content" id="main">
       <div class="prose">
         <h2>How the tools are built</h2>
-        <p>Most of this catalog is native desktop software — six PySide6 applications on
-           Windows and macOS, one built on Tauri and one on wxPython. The rest goes where a desktop
+        <p>Most of this catalog is native desktop software — eight PySide6 applications on
+           Windows and macOS, and one built on Tauri. The rest goes where a desktop
            program cannot: six Lightroom Classic plugins, a web app that installs nothing, and an
            Android app for car head units with no Play Store. Whatever the platform, they open
            fast and keep their data on your machine.</p>
@@ -1748,7 +1805,7 @@ HTML
 # pitch is cat_head, which the category page uses.
 cat_pitch () {
   case "$1" in
-    Business)   printf 'The repetitive middle of office work: getting a schedule out of the tool that authored it, deciding what needs expensive processing, reading long technical documents without surprises, and tidying exported contacts.' ;;
+    Business)   printf 'The repetitive middle of office work: moving a schedule between the tool that authored it and a spreadsheet, deciding what needs expensive processing, reading long technical documents without surprises, and tidying exported contacts.' ;;
     "Web &amp; Mobile") printf 'Hardware a desktop tool never reaches: a phone on a metro platform, and an Android head unit in a car that has no Play Store. Neither asks who you are.' ;;
     Lightroom)  printf 'The unglamorous work of a large photo library: the photographs you already have twice, capture dates that disagree with their folders, the files the catalog has lost, and the people and places in a picture.' ;;
     Geoscience) printf 'Exploration data handled by tools that share one habit — they say what they know, mark what they inferred, and refuse to turn a guess into a fact.' ;;

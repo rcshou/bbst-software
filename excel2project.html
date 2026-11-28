@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excel2Project — Bluebonnet Studios</title>
+  <meta name="description" content="Convert project plans kept in Excel — Project2Excel exports, drawn or colour-shaded Gantt charts, marked grids — into files Microsoft Project can open." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Primary">
+          <a href="index.html">Catalog</a>
+          <a href="downloads.html">Downloads</a>
+          <a href="about.html">About</a>
+          <a href="index.html#access">Access</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="business-tools.html">Business Tools</a></p>
+        <h1>Excel2Project</h1>
+        <p class="subtitle">A spreadsheet plan, back in Microsoft Project</p>
+        <div class="head-meta">
+          <span class="chip is-private">Private release</span>
+          <span class="ver">Version 0.9.22 &middot; Windows</span>
+        </div>
+        <p>Reads a project plan kept in Excel — a Project2Excel export, a drawn or colour-shaded Gantt chart, or a grid marked with X — and writes a file Microsoft Project can open, without needing Project or Excel installed to do it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Categories">
+      <h2>Categories</h2>
+      <a href="index.html">All tools <em>17</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>6</em></a>
+      <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
+      <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools.html">Geoscience <em>3</em></a>
+      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>What it is for</h2>
+<p>Plenty of schedules live in Excel: an export someone has edited, a Gantt chart drawn with shapes, a grid of shaded cells. Sooner or later the plan has to go into Microsoft Project, and retyping it is slow and error-prone.</p>
+<p>Excel2Project reads the workbook and writes a Project XML file that Project opens directly. Conversion needs neither Excel nor Project on the machine.</p>
+
+<h2>Five ways of reading a plan</h2>
+<ul>
+  <li><strong>A <a href="project2excel.html">Project2Excel</a> export</strong> — read from its data sheets, and the only layout that carries task dependencies.</li>
+  <li><strong>A drawn Gantt chart</strong> — bars made of rectangles or arrows over a month, quarter or week grid, with diamonds as milestones.</li>
+  <li><strong>A colour-shaded chart</strong> — you pick which colour means &ldquo;scheduled&rdquo;, from the colours actually found in the sheet.</li>
+  <li><strong>A marked grid</strong> — an <code>X</code> in each cell a task is active, under real dates, read to the day.</li>
+  <li><strong>Manual mapping</strong> — for any other layout, point at the task, resource and date columns on a preview of the sheet, and save the mapping as a template.</li>
+</ul>
+<p>Only modern Excel files are read (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>, <code>.xltm</code>). Legacy <code>.xls</code> and password-protected workbooks have to be re-saved first.</p>
+
+<h2>What it writes</h2>
+<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a machine with Microsoft Project the plan can be built straight into it.</p>
+
+<h2>What a spreadsheet cannot tell it</h2>
+<ul>
+  <li><strong>No working calendar.</strong> Tasks arrive manually scheduled, so Project keeps the recovered dates instead of recalculating them.</li>
+  <li><strong>No dependencies from a drawn chart.</strong> A grid has nowhere to record that one task follows another.</li>
+  <li><strong>Only the precision of the grid.</strong> A monthly, quarterly or weekly chart cannot give day-accurate dates.</li>
+</ul>
+<p>Rows it could not date and values it had to correct are listed after conversion. Read that list before trusting the result.</p>
+
+<h2>Installing it</h2>
+<p>The Windows download is a zip: unzip it and run the program, with nothing to install. It is not code-signed, so Windows SmartScreen warns on the first run.</p>
+
+<h2>What it does not do</h2>
+<div class="compare">
+  <p class="compare-label">Instead of</p>
+  <p><strong>Guessing silently.</strong> Column and layout detection is heuristic. Where it reads a sheet wrongly, switch to manual mapping and say what each column means.</p>
+  <p><strong>Uploading your plan.</strong> Everything happens on your machine, with no network requests.</p>
+</div>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Version</dt><dd>0.9.22</dd></div>
+            <div><dt>Status</dt><dd>Private release</dd></div>
+            <div><dt>Platform</dt><dd>Windows</dd></div>
+            <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Updated</dt><dd>2026-11-28</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index.html#access">Request</a>
+            <p>Built and versioned, distributed on request rather than published.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Excel2Project">Ask about Excel2Project</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+        <aside class="release-box" aria-labelledby="rel-excel2project">
+          <p class="release-kicker" id="rel-excel2project">What&rsquo;s new</p>
+          <ul>
+            <li><b>Dependency lags arrive correctly.</b> Every lag used to reach Project ten times too short, and percentage lags such as <code>2SS+50%</code> were misread. Resource rates and cost per use are now written correctly too.</li>
+            <li><b>Problems are listed, not passed on.</b> Values Project would reject are corrected and reported, as are dependency loops, text in a date cell and formulas with no saved result.</li>
+            <li><b>Safer files.</b> The app asks before replacing an output file, and an interrupted conversion no longer leaves half a file behind.</li>
+            <li><b>Marked charts end on the right day.</b> A task marked with a lower-case &ldquo;x&rdquo; used to end a day early.</li>
+          </ul>
+        </aside>
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="section-label">More in Business Tools</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Tool</th>
+              <th scope="col">Version</th>
+              <th scope="col">Platform</th>
+              <th scope="col">Status</th>
+              <th scope="col"><span class="visually-hidden">Availability</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
+              <td class="num" data-label="Version">1.1.17</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
+              <td class="num" data-label="Version">0.9.22</td>
+              <td class="num" data-label="Platform">Windows</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-classifier.html">PDF Classifier</a><small>Routes PDFs by text-layer quality before anyone pays for OCR</small></td>
+              <td class="num" data-label="Version">1.2.3</td>
+              <td class="num" data-label="Platform">Windows</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="markdown-renderer.html">Markdown Renderer</a><small>Markdown preview, linting and export with real tables and math</small></td>
+              <td class="num" data-label="Version">1.9.6</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
+              <td class="num" data-label="Version">0.4.491</td>
+              <td class="num" data-label="Platform">Windows · GPU</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="vcf-duplicates.html">VCF Duplicates</a><small>Finds and merges duplicate contacts in .vcf files, and tidies the rest</small></td>
+              <td class="num" data-label="Version">0.6.3</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-dev">In development</span></td>
+              <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

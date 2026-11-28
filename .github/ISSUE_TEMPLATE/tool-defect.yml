@@ -16,10 +16,11 @@ body:
       label: Tool
       options:
         - Project2Excel
+        - Excel2Project
         - PDF Classifier
         - Markdown Renderer
-        - PDF Processor for Embeddings
-        - vCard Cleaner
+        - Scientific OCR Bench
+        - VCF Duplicates
         - Bakmil Metro Schedule
         - APK Finder
         - Find Similar Photos

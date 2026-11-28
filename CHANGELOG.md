@@ -4,7 +4,32 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Added
+- **Excel2Project 0.9.22 is listed** as a private release, with a tool page, release box,
+  privacy entry and entries in the issue and discussion forms.
+
+### Changed
+- **Scientific OCR Bench replaces PDF Processor for Embeddings**, and **VCF Duplicates
+  replaces vCard Cleaner**, both listed as in development, with new page copy, privacy
+  entries and form entries. VCF Duplicates lists Windows and macOS, and its page says it has
+  not been run on Windows.
+- **`pdf-processor.html` and `vcard-cleaner.html` are deleted**, by decision; links to them
+  no longer resolve. The new pages are `ocr-bench.html` and `vcf-duplicates.html`.
+- **Project2Excel now lists 1.1.17** (was 1.0.12). Its page copy was corrected for the
+  Resources sheet layout, the installer's per-user or all-users question and the Mac
+  requirements, and links to Excel2Project.
+- **Geocrawler now lists 2.20.12** (was 2.20.9), with its "What's new" box rewritten.
+- **Location Caption Assistant now lists 0.3.3 and the MIT licence** (was 0.3.2, "Not
+  stated"), after its repository's licence file was corrected.
+- The privacy policy's effective date and the tool pages' "Updated" date are 2026-11-28; the
+  latter had stayed at 2026-09-16 through later refreshes. No versioned artifact changed.
+
 ### Fixed
+- **The Geocrawler page said it deletes nothing.** It can delete duplicate and temporary
+  files; the page now says so, with the safeguards its 2.20.12 user guide describes.
+- **The privacy policy counted six applications that contact a network** while its table
+  showed seven. It now says seven and has a section for Bakmil Metro Schedule.
+- **Cassandra Risking's summary** no longer calls it "New".
 - **An app sharing a repository could be listed with the other app's version.**
   `fetch-catalog.sh` took the repository's "latest" release and stripped whatever product
   prefix it had. A row now reads the highest release tagged with its own slug, and never takes

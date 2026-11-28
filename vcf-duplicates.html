@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vCard Cleaner — Bluebonnet Studios</title>
-  <meta name="description" content="A small desktop tool that searches vCard contact files and strips Outlook junk fields, embedded photos and unwanted values while leaving names and phone numbers alone." />
+  <title>VCF Duplicates — Bluebonnet Studios</title>
+  <meta name="description" content="Find and merge duplicate contacts in .vcf files, clear out export clutter by rule, and leave the cards you did not touch as they were." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme-init.js"></script>
@@ -43,13 +43,13 @@
     <div class="page-head-inner">
       <div>
         <p class="eyebrow"><a href="business-tools.html">Business Tools</a></p>
-        <h1>vCard Cleaner</h1>
-        <p class="subtitle">Contacts without the Outlook clutter</p>
+        <h1>VCF Duplicates</h1>
+        <p class="subtitle">The same person, saved three times</p>
         <div class="head-meta">
           <span class="chip is-dev">In development</span>
-          <span class="ver">Version — &middot; macOS</span>
+          <span class="ver">Version 0.6.3 &middot; Windows · macOS</span>
         </div>
-        <p>Contacts exported from Outlook arrive carrying Exchange links, Microsoft-only fields and read-only notes that no other address book wants. This opens the <code>.vcf</code>, shows you what is in it, and removes the clutter while leaving names and phone numbers alone.</p>
+        <p>Opens a <code>.vcf</code> contact file, finds the cards that belong to the same person, merges them field by field after showing you the result, and clears out the clutter that exports leave behind.</p>
       </div>
     </div>
   </div>
@@ -57,8 +57,8 @@
   <div class="layout">
     <nav class="rail" aria-label="Categories">
       <h2>Categories</h2>
-      <a href="index.html">All tools <em>16</em></a>
-      <a href="business-tools.html" class="is-active">Business <em>5</em></a>
+      <a href="index.html">All tools <em>17</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>6</em></a>
       <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
       <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
       <a href="geoscience-tools.html">Geoscience <em>3</em></a>
@@ -67,27 +67,28 @@
     <main class="content" id="main">
       <div class="tool-body">
         <div class="prose">
+<h2>What it is for</h2>
+<p>Address books exported from Outlook, iCloud and Google carry notes and links no other application wants, and combining two exports leaves the same people twice.</p>
+
 <h2>What it does</h2>
 <ul>
-  <li><strong>Search</strong> every field of every contact in a <code>.vcf</code> file, case-insensitively, with match counts.</li>
-  <li><strong>Clean Outlook Junk</strong> removes Microsoft- and Exchange-specific fields, Outlook links and read-only notes, and keeps Apple address-book fields by default.</li>
-  <li><strong>Remove Photos</strong> strips embedded contact pictures, which are often most of the size of a large export.</li>
-  <li><strong>Remove Lines With Term</strong> deletes matching values, but never touches names or phone numbers.</li>
-  <li><strong>Dry run and undo</strong> — preview a change before applying it, and step back through several.</li>
+  <li><strong>Finds duplicates</strong> by e-mail address, by a telephone number where the names do not contradict each other, or by a matching name and organization. A name on its own groups nobody.</li>
+  <li><strong>Merges field by field</strong> and shows the merged card before you accept it. You can also merge contacts you picked yourself.</li>
+  <li><strong>Cleans by rule</strong>, with ready-made sets for Outlook, Apple Contacts and Google Contacts. It counts what a cleanup would change before you apply it.</li>
+  <li><strong>Edits and combines.</strong> Change a card by field or as raw text, delete contacts, or append a second file to the open one.</li>
+  <li><strong>Points out problems</strong> such as cards with no name, malformed addresses and photos that are broken or too large, and can shrink or remove photos.</li>
 </ul>
+<p>It reads vCard 2.1, 3.0 and 4.0 files.</p>
 
-<h2>Your original stays put</h2>
+<h2>What saving does</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Saving over the file you opened.</strong> Save proposes a new, timestamped file name and refuses to write over the original. Choose some other existing file instead, and a backup copy of it is saved first.</p>
+  <p><strong>Rewriting every card.</strong> What you did not touch is written back as it was, in the file&rsquo;s own encoding and line endings. The file is replaced only once the new copy is complete, and every edit can be undone.</p>
 </div>
+<p><strong>Save writes over the file you opened.</strong> Work on a copy, or use Save As, until you are happy with the result.</p>
 
 <h2>Status, stated plainly</h2>
-<p>An early utility written in Python with wxPython and used on macOS; Windows and Linux are
-   untested. It is licensed under Apache&nbsp;2.0 and has no version number yet. Actions apply straight away rather
-   than asking for confirmation, so use the dry run or undo. A contact that cannot be written back
-   is currently skipped without a warning, so compare contact counts before replacing an address
-   book with the result.</p>
+<p>Still in development. The current version is run from source with <code>uv</code>; there is no installer. It is written for macOS and Windows, but has been built and tested on macOS only and <strong>has not been run on Windows</strong>. It is licensed under Apache&nbsp;2.0 and uses the Qt framework under the LGPL.</p>
         </div>
 
         <div class="tool-side">
@@ -96,18 +97,18 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>—</dd></div>
+            <div><dt>Version</dt><dd>0.6.3</dd></div>
             <div><dt>Status</dt><dd>In development</dd></div>
-            <div><dt>Platform</dt><dd>macOS</dd></div>
+            <div><dt>Platform</dt><dd>Windows · macOS</dd></div>
             <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+            <div><dt>Updated</dt><dd>2026-11-28</dd></div>
           </dl>
           <div class="aside-act">
             <span class="btn" aria-disabled="true">Unreleased</span>
             <p>Still being built. Nothing to download yet.</p>
-            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20vCard%20Cleaner">Ask about vCard Cleaner</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20VCF%20Duplicates">Ask about VCF Duplicates</a> on GitHub Discussions, or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
 
@@ -133,8 +134,15 @@
           <tbody>
             <tr>
               <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
-              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Version">1.1.17</td>
               <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
+              <td class="num" data-label="Version">0.9.22</td>
+              <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
@@ -153,16 +161,16 @@
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
-              <td class="num" data-label="Version">1.57.20</td>
+              <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
+              <td class="num" data-label="Version">0.4.491</td>
               <td class="num" data-label="Platform">Windows · GPU</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
             <tr>
-              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
-              <td class="num" data-label="Version">—</td>
-              <td class="num" data-label="Platform">macOS</td>
+              <td class="tool"><a href="vcf-duplicates.html">VCF Duplicates</a><small>Finds and merges duplicate contacts in .vcf files, and tidies the rest</small></td>
+              <td class="num" data-label="Version">0.6.3</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
@@ -175,7 +183,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

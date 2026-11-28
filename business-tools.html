@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Business Tools — Bluebonnet Studios</title>
-  <meta name="description" content="Project2Excel, PDF Classifier, PDF Processor for Embeddings, Markdown Renderer and vCard Cleaner: schedule conversion, PDF routing, selective OCR, Markdown tooling and contact cleanup from Bluebonnet Studios." />
+  <meta name="description" content="Project2Excel, Excel2Project, PDF Classifier, Scientific OCR Bench, Markdown Renderer and VCF Duplicates: schedule conversion, PDF routing, scientific OCR, Markdown tooling and contact cleanup from Bluebonnet Studios." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme-init.js"></script>
@@ -44,11 +44,11 @@
       <div>
         <p class="eyebrow">Business Tools</p>
         <h1>Reporting and document work, <span class="hl">without the busywork.</span></h1>
-        <p>Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it, deciding which documents need expensive processing and sending only those to OCR, reading long technical Markdown without surprises, and cleaning up exported contacts.</p>
+        <p>Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it and back in again, deciding which documents need OCR, turning scientific papers into clean text, reading long technical Markdown without surprises, and merging duplicate contacts.</p>
       </div>
       <div class="stats">
-        <div><b>5</b><span>Tools</span></div>
-        <div><b>16</b><span>In catalog</span></div>
+        <div><b>6</b><span>Tools</span></div>
+        <div><b>17</b><span>In catalog</span></div>
       </div>
     </div>
   </div>
@@ -56,8 +56,8 @@
   <div class="layout">
     <nav class="rail" aria-label="Categories">
       <h2>Categories</h2>
-      <a href="index.html">All tools <em>16</em></a>
-      <a href="business-tools.html" aria-current="page">Business <em>5</em></a>
+      <a href="index.html">All tools <em>17</em></a>
+      <a href="business-tools.html" aria-current="page">Business <em>6</em></a>
       <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
       <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
       <a href="geoscience-tools.html">Geoscience <em>3</em></a>
@@ -80,8 +80,15 @@
           <tbody>
             <tr>
               <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
-              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Version">1.1.17</td>
               <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
+              <td class="num" data-label="Version">0.9.22</td>
+              <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
@@ -100,16 +107,16 @@
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
-              <td class="num" data-label="Version">1.57.20</td>
+              <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
+              <td class="num" data-label="Version">0.4.491</td>
               <td class="num" data-label="Platform">Windows · GPU</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
             <tr>
-              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
-              <td class="num" data-label="Version">—</td>
-              <td class="num" data-label="Platform">macOS</td>
+              <td class="tool"><a href="vcf-duplicates.html">VCF Duplicates</a><small>Finds and merges duplicate contacts in .vcf files, and tidies the rest</small></td>
+              <td class="num" data-label="Version">0.6.3</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
@@ -128,10 +135,23 @@
           </div>
           <p>Opens a Microsoft Project <code>.mpp</code> file and writes a real Excel workbook — a drawn Gantt chart, the task data behind it, resources, assignments and relationships — on a machine that has never had Project installed.</p>
           <dl class="facts">
-            <div><dt>Version</dt><dd>1.0.12</dd></div>
+            <div><dt>Version</dt><dd>1.1.17</dd></div>
             <div><dt>Platform</dt><dd>Windows · macOS</dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Read more</dt><dd><a href="project2excel.html">project2excel.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="excel2project">
+          <div class="detail-head">
+            <h3><a href="excel2project.html">Excel2Project</a></h3>
+            <span class="chip is-private">Private release</span>
+          </div>
+          <p>Reads a project plan kept in Excel — a Project2Excel export, a drawn or colour-shaded Gantt chart, or a grid marked with X — and writes a file Microsoft Project can open, without needing Project or Excel installed to do it.</p>
+          <dl class="facts">
+            <div><dt>Version</dt><dd>0.9.22</dd></div>
+            <div><dt>Platform</dt><dd>Windows</dd></div>
+            <div><dt>License</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Read more</dt><dd><a href="excel2project.html">excel2project.html</a></dd></div>
           </dl>
         </article>
         <article class="detail" id="pdf-classifier">
@@ -160,30 +180,30 @@
             <div><dt>Read more</dt><dd><a href="markdown-renderer.html">markdown-renderer.html</a></dd></div>
           </dl>
         </article>
-        <article class="detail" id="pdf-processor">
+        <article class="detail" id="ocr-bench">
           <div class="detail-head">
-            <h3><a href="pdf-processor.html">PDF Processor for Embeddings</a></h3>
+            <h3><a href="ocr-bench.html">Scientific OCR Bench</a></h3>
             <span class="chip is-dev">In development</span>
           </div>
-          <p>Most pages in most PDFs do not need a vision model to read them. This asks PDF Classifier which ones do, sends only those to Chandra OCR 2, extracts the rest natively, and assembles every page into one clean document for a retrieval pipeline.</p>
+          <p>Reads scientific PDFs in English, Russian and Azerbaijani with the engine you choose — the text layer, MinerU, Surya 2 or Chandra 2 — checks what came out, lets you correct it, and exports structured text for a retrieval library.</p>
           <dl class="facts">
-            <div><dt>Version</dt><dd>1.57.20</dd></div>
+            <div><dt>Version</dt><dd>0.4.491</dd></div>
             <div><dt>Platform</dt><dd>Windows · GPU</dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
-            <div><dt>Read more</dt><dd><a href="pdf-processor.html">pdf-processor.html</a></dd></div>
+            <div><dt>Read more</dt><dd><a href="ocr-bench.html">ocr-bench.html</a></dd></div>
           </dl>
         </article>
-        <article class="detail" id="vcard-cleaner">
+        <article class="detail" id="vcf-duplicates">
           <div class="detail-head">
-            <h3><a href="vcard-cleaner.html">vCard Cleaner</a></h3>
+            <h3><a href="vcf-duplicates.html">VCF Duplicates</a></h3>
             <span class="chip is-dev">In development</span>
           </div>
-          <p>Contacts exported from Outlook arrive carrying Exchange links, Microsoft-only fields and read-only notes that no other address book wants. This opens the <code>.vcf</code>, shows you what is in it, and removes the clutter while leaving names and phone numbers alone.</p>
+          <p>Opens a <code>.vcf</code> contact file, finds the cards that belong to the same person, merges them field by field after showing you the result, and clears out the clutter that exports leave behind.</p>
           <dl class="facts">
-            <div><dt>Version</dt><dd>—</dd></div>
-            <div><dt>Platform</dt><dd>macOS</dd></div>
+            <div><dt>Version</dt><dd>0.6.3</dd></div>
+            <div><dt>Platform</dt><dd>Windows · macOS</dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
-            <div><dt>Read more</dt><dd><a href="vcard-cleaner.html">vcard-cleaner.html</a></dd></div>
+            <div><dt>Read more</dt><dd><a href="vcf-duplicates.html">vcf-duplicates.html</a></dd></div>
           </dl>
         </article>
         </div>
@@ -194,7 +214,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

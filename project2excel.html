@@ -47,7 +47,7 @@
         <p class="subtitle">Read a Microsoft Project schedule without Microsoft Project</p>
         <div class="head-meta">
           <span class="chip is-private">Private release</span>
-          <span class="ver">Version 1.0.12 &middot; Windows · macOS</span>
+          <span class="ver">Version 1.1.17 &middot; Windows · macOS</span>
         </div>
         <p>Opens a Microsoft Project <code>.mpp</code> file and writes a real Excel workbook — a drawn Gantt chart, the task data behind it, resources, assignments and relationships — on a machine that has never had Project installed.</p>
       </div>
@@ -57,8 +57,8 @@
   <div class="layout">
     <nav class="rail" aria-label="Categories">
       <h2>Categories</h2>
-      <a href="index.html">All tools <em>16</em></a>
-      <a href="business-tools.html" class="is-active">Business <em>5</em></a>
+      <a href="index.html">All tools <em>17</em></a>
+      <a href="business-tools.html" class="is-active">Business <em>6</em></a>
       <a href="web-apps.html">Web &amp; Mobile <em>2</em></a>
       <a href="lightroom-plugins.html">Lightroom <em>6</em></a>
       <a href="geoscience-tools.html">Geoscience <em>3</em></a>
@@ -76,7 +76,7 @@
 <ul>
   <li><strong>Gantt View</strong> — task hierarchy, durations, dates, progress and resources, with calendar-aware shading for nonworking days, milestone markers, critical-task highlighting, and thin FS/SS/FF/SF dependency connectors drawn behind the bars.</li>
   <li><strong>Task Data</strong> — the filterable source data, with real task IDs, readable dependency notation, and baseline, actual, constraint and calendar fields.</li>
-  <li><strong>Resources</strong> — the project&rsquo;s resource catalog, with rate, calendar and contact fields.</li>
+  <li><strong>Resources</strong> — the project&rsquo;s resources laid out like Microsoft Project&rsquo;s Resource Sheet, with units, rates and base calendars.</li>
   <li><strong>Assignments</strong> — task-to-resource assignments with resolved names, units, work and cost.</li>
   <li><strong>Relations</strong> — one row per relationship, with endpoint IDs and names, type, lag and lag units.</li>
 </ul>
@@ -89,12 +89,12 @@
 <p>A desktop application for Windows and macOS covers the ordinary case: pick a file, choose a timescale, write the workbook. A command-line interface covers the rest — batch conversion, scheduled jobs, or a pipeline step — with switches for output path, timescale and overwrite behaviour.</p>
 
 <h2>Installing it</h2>
-<p>The Windows installer defaults to a per-user install that needs no administrator rights, which matters on a locked-down corporate machine; an administrator can still choose an all-users install, and both modes can be driven unattended. On macOS the app is dragged out of its disk image in the usual way. The macOS build is checked at package time to confirm nothing in it links outside the bundle or the system frameworks.</p>
+<p>The Windows installer asks whether to install for you only, which needs no administrator rights and matters on a locked-down corporate machine, or for all users. On macOS the app is dragged out of its disk image in the usual way; it needs an Apple silicon Mac with macOS 15 or later. Neither build is signed by a commercial certificate or notarized, so Windows or macOS asks you to approve it the first time. The macOS build is checked at package time to confirm nothing in it links outside the bundle or the system frameworks.</p>
 
 <h2>What it does not do</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Being a Project editor.</strong> The conversion runs one way. Nothing you change in the workbook travels back to the <code>.mpp</code>, and the tool never modifies the file it read.</p>
+  <p><strong>Being a Project editor.</strong> The conversion runs one way. Nothing you change in the workbook travels back to the <code>.mpp</code>, and the tool never modifies the file it read. Turning a workbook into a new Project file is the job of a separate tool, <a href="excel2project.html">Excel2Project</a>.</p>
   <p><strong>Uploading your schedule to convert it.</strong> Everything happens on your machine, with a bundled reader and a bundled runtime. Project plans carry budgets, staffing and delivery dates; none of that needs to leave the desktop to become a spreadsheet.</p>
 </div>
         </div>
@@ -105,13 +105,13 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>1.0.12</dd></div>
+            <div><dt>Version</dt><dd>1.1.17</dd></div>
             <div><dt>Status</dt><dd>Private release</dd></div>
             <div><dt>Platform</dt><dd>Windows · macOS</dd></div>
             <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-09-16</dd></div>
+            <div><dt>Updated</dt><dd>2026-11-28</dd></div>
           </dl>
           <div class="aside-act">
             <a class="btn" href="index.html#access">Request</a>
@@ -142,8 +142,15 @@
           <tbody>
             <tr>
               <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
-              <td class="num" data-label="Version">1.0.12</td>
+              <td class="num" data-label="Version">1.1.17</td>
               <td class="num" data-label="Platform">Windows · macOS</td>
+              <td data-label="Status"><span class="chip is-private">Private release</span></td>
+              <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
+              <td class="num" data-label="Version">0.9.22</td>
+              <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
@@ -162,16 +169,16 @@
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-processor.html">PDF Processor for Embeddings</a><small>Sends only the PDF pages that need OCR to Chandra OCR 2, for embedding-ready output</small></td>
-              <td class="num" data-label="Version">1.57.20</td>
+              <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
+              <td class="num" data-label="Version">0.4.491</td>
               <td class="num" data-label="Platform">Windows · GPU</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
             <tr>
-              <td class="tool"><a href="vcard-cleaner.html">vCard Cleaner</a><small>Strips Outlook junk, photos and stray fields from .vcf contact files</small></td>
-              <td class="num" data-label="Version">—</td>
-              <td class="num" data-label="Platform">macOS</td>
+              <td class="tool"><a href="vcf-duplicates.html">VCF Duplicates</a><small>Finds and merges duplicate contacts in .vcf files, and tidies the rest</small></td>
+              <td class="num" data-label="Version">0.6.3</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>
             </tr>
@@ -184,7 +191,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-09-16 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

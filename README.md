@@ -67,8 +67,11 @@ bash build.sh --refresh  # all three
 | --- | --- |
 | Display name, subtitle, category, platform, status, summary | `CATALOG.txt` and `tool_subtitle` in `build.sh` |
 | Lede, body copy, meta description, release box | `tool_lede`, `tool_prose`, `tool_meta_desc`, `tool_release_notes` in `build.sh`, keyed by slug |
-| Version | latest GitHub release, with a leading `v` or a `<product>-v` prefix removed; failing that, the highest version-shaped git tag; failing that, the last cached value. A Lightroom plugin row takes it from `Info.lua` instead. When nothing can be fetched, the optional ninth column of `CATALOG.txt` is used, and the tool page marks it "no published release" |
+| Version | the highest published release tagged `<slug>-v<version>`, if the repository has one; otherwise the latest GitHub release (never one named for another catalogued app), with a leading `v` or a `<product>-v` prefix removed; failing that, the highest version-shaped git tag; failing that, the last cached value. A Lightroom plugin row takes it from `Info.lua` instead. When nothing can be fetched, the optional ninth column of `CATALOG.txt` is used, and the tool page marks it "no published release" |
 | Licence | `license.spdx_id` on GitHub; a repo with no LICENSE shows "Not stated" |
+
+One repository can publish two apps — Project2Excel and Excel2Project share one — so each
+tags its releases with its own slug, and a row reads only its own.
 
 A tag pushed without a GitHub Release still identifies a version, and the releases API
 returns 404 for it — so `fetch-catalog.sh` falls back to the repository's tags and takes the

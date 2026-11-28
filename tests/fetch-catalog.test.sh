@@ -12,8 +12,9 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/bin" "$work/repos"
 
 # Each fake repository is a folder under $FAKE_REPOS holding `license` (the SPDX
-# id), an optional `release` (latest release tag), an optional `tags` (one tag
-# per line) and any repository content, served base64-encoded.
+# id), an optional `release` (latest release tag), an optional `releases` (every
+# published release tag, one per line), an optional `tags` (one tag per line) and
+# any repository content, served base64-encoded.
 cat > "$work/bin/gh" <<'SH'
 #!/usr/bin/env bash
 [ "$*" = "auth status" ] && exit 0
@@ -22,6 +23,7 @@ jq=""; prev=""
 for a in "$@"; do [ "$prev" = "--jq" ] && jq="$a"; prev="$a"; done
 case "$target" in
   */releases/latest) f="$FAKE_REPOS/${target%/releases/latest}/release"; [ -f "$f" ] || exit 1; cat "$f" ;;
+  */releases\?*)     f="$FAKE_REPOS/${target%/releases\?*}/releases"; [ -f "$f" ] && cat "$f"; exit 0 ;;
   */tags*)           f="$FAKE_REPOS/${target%%/tags*}/tags"; [ -f "$f" ] && cat "$f"; exit 0 ;;
   */contents/*)      f="$FAKE_REPOS/${target%%/contents/*}/${target#*/contents/}"
                      # `base64 -w0` is GNU-only; BSD base64 wraps by default and
@@ -55,6 +57,12 @@ repo acme/named Apache-2.0;    printf 'nightly\n' > "$work/repos/acme/named/rele
 repo acme/plugin Apache-2.0;   printf 'v7.0.0\n' > "$work/repos/acme/plugin/release"
 mkdir -p "$work/repos/acme/plugin/Tool.lrplugin"
 printf 'return {\n  VERSION = { major = 2, minor = 1, revision = 0, build = 1, },\n}\n' > "$work/repos/acme/plugin/Tool.lrplugin/Info.lua"
+# One repository publishing two apps, as Project2Excel and Excel2Project do. The
+# sibling's release is the one GitHub calls "latest", and 1.9.0 sorts after
+# 1.10.0 as text.
+repo acme/shared Apache-2.0
+printf 'second-v0.9.22\nfirst-v1.9.0\nfirst-v1.10.0\n' > "$work/repos/acme/shared/releases"
+printf 'second-v0.9.22\n' > "$work/repos/acme/shared/release"
 
 {
   printf '# slug\trepo\tsubpath\tname\tcategory\tplatform\tstatus\tsummary\n'
@@ -67,6 +75,10 @@ printf 'return {\n  VERSION = { major = 2, minor = 1, revision = 0, build = 1, }
   # reported, and one with nothing to fetch is left for build.sh to use.
   printf 'stale\tacme/plain\t\tS\tBusiness\tWindows\tprivate\ts\t0.0.1\n'
   printf 'unreleased\tacme/norelease\t\tU\tBusiness\tWindows\tdev\ts\t3.0.0\n'
+  printf 'first\tacme/shared\t\tF\tBusiness\tWindows\tprivate\ts\n'
+  printf 'second\tacme/shared\t\tS\tBusiness\tWindows\tprivate\ts\n'
+  # A third app in that repository with nothing of its own published.
+  printf 'third\tacme/shared\t\tT\tBusiness\tWindows\tdev\ts\n'
 } > "$work/catalog.txt"
 repo acme/norelease Apache-2.0
 
@@ -85,6 +97,10 @@ check "release still wins over authored"  "2.3.4" "$(version_of stale)"
 check "authored beside release is warned" "0" "$(grep -q 'remove the authored version (0.0.1) for stale' "$work/out.txt"; echo $?)"
 check "nothing fetched stays unversioned" "—" "$(version_of unreleased)"
 check "no warning without a release"      "1" "$(grep -q 'for unreleased' "$work/out.txt"; echo $?)"
+# Shared-repository finding, 2026-11-28: "latest" can belong to a sibling app.
+check "own release beats sibling latest"  "1.10.0" "$(version_of first)"
+check "sibling reads its own release"     "0.9.22" "$(version_of second)"
+check "sibling release is never borrowed" "—" "$(version_of third)"
 
 [ "$fail" = 0 ] || cat "$work/out.txt"
 printf '%s passed, %s failed\n' "$pass" "$fail"

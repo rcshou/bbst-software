@@ -4,6 +4,13 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Fixed
+- **An app sharing a repository could be listed with the other app's version.**
+  `fetch-catalog.sh` took the repository's "latest" release and stripped whatever product
+  prefix it had. A row now reads the highest release tagged with its own slug, and never takes
+  a "latest" release named for another catalogued app. Three new checks in
+  `tests/fetch-catalog.test.sh`, two of which fail against the previous script.
+
 ### Changed
 - **The release box no longer names a version.** Its heading was `New in <version>`,
   where the version came from GitHub while the notes beneath it are authored here by

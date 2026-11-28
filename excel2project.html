@@ -47,7 +47,7 @@
         <p class="subtitle">A spreadsheet plan, back in Microsoft Project</p>
         <div class="head-meta">
           <span class="chip is-private">Private release</span>
-          <span class="ver">Version 0.9.22 &middot; Windows</span>
+          <span class="ver">Version 0.9.28 &middot; Windows · macOS</span>
         </div>
         <p>Reads a project plan kept in Excel — a Project2Excel export, a drawn or colour-shaded Gantt chart, or a grid marked with X — and writes a file Microsoft Project can open, without needing Project or Excel installed to do it.</p>
       </div>
@@ -82,7 +82,7 @@
 <p>Only modern Excel files are read (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>, <code>.xltm</code>). Legacy <code>.xls</code> and password-protected workbooks have to be re-saved first.</p>
 
 <h2>What it writes</h2>
-<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a machine with Microsoft Project the plan can be built straight into it.</p>
+<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a Windows machine with Microsoft Project the plan can be built straight into it.</p>
 
 <h2>What a spreadsheet cannot tell it</h2>
 <ul>
@@ -94,6 +94,7 @@
 
 <h2>Installing it</h2>
 <p>The Windows download is a zip: unzip it and run the program, with nothing to install. It is not code-signed, so Windows SmartScreen warns on the first run.</p>
+<p>The Mac download is a disk image for Apple silicon running macOS 15 or later; Intel Macs are not supported. It is not notarized, so macOS refuses it the first time: allow it under <strong>System Settings &rsaquo; Privacy &amp; Security</strong> with <strong>Open Anyway</strong>, once for each version installed.</p>
 
 <h2>What it does not do</h2>
 <div class="compare">
@@ -109,9 +110,9 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>0.9.22</dd></div>
+            <div><dt>Version</dt><dd>0.9.28</dd></div>
             <div><dt>Status</dt><dd>Private release</dd></div>
-            <div><dt>Platform</dt><dd>Windows</dd></div>
+            <div><dt>Platform</dt><dd>Windows · macOS</dd></div>
             <div><dt>Category</dt><dd><a href="business-tools.html">Business</a></dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
@@ -154,15 +155,15 @@
           <tbody>
             <tr>
               <td class="tool"><a href="project2excel.html">Project2Excel</a><small>Microsoft Project files into editable Excel workbooks</small></td>
-              <td class="num" data-label="Version">1.1.17</td>
+              <td class="num" data-label="Version">1.1.20</td>
               <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="excel2project.html">Excel2Project</a><small>Excel project plans, drawn Gantt charts included, into Microsoft Project files</small></td>
-              <td class="num" data-label="Version">0.9.22</td>
-              <td class="num" data-label="Platform">Windows</td>
+              <td class="num" data-label="Version">0.9.28</td>
+              <td class="num" data-label="Platform">Windows · macOS</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
             </tr>
@@ -182,7 +183,7 @@
             </tr>
             <tr>
               <td class="tool"><a href="ocr-bench.html">Scientific OCR Bench</a><small>Turns scientific PDFs into checked, structured text with the OCR engine you choose</small></td>
-              <td class="num" data-label="Version">0.4.491</td>
+              <td class="num" data-label="Version">0.4.494</td>
               <td class="num" data-label="Platform">Windows · GPU</td>
               <td data-label="Status"><span class="chip is-dev">In development</span></td>
               <td class="act" data-label="Get"><span class="btn" aria-disabled="true">Unreleased</span></td>

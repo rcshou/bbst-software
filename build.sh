@@ -542,7 +542,7 @@ tool_subtitle () {
     capture-year-check)       printf 'When the folder and the capture date disagree' ;;
     face-assistant)           printf 'Name the people in your photographs, on your own Mac' ;;
     restore-missing-photos)   printf 'Put the files Lightroom lost back where the catalog expects them' ;;
-    location-caption)         printf 'The temple, not the province' ;;
+    location-caption)         printf 'The Eiffel Tower, not just Paris' ;;
     geocrawler)               printf 'Find out what is actually in your data repository' ;;
     segy-coordinate-security) printf 'Share seismic data without giving away where it was shot' ;;
     cassandra-risking)        printf 'Chance of success, with the evidence still attached' ;;
@@ -650,7 +650,7 @@ tool_lede () {
     ocr-bench) printf 'Reads scientific PDFs in English, Russian and Azerbaijani with the engine you choose — the text layer, MinerU, Surya 2 or Chandra 2 — checks what came out, lets you correct it, and exports structured text for a retrieval library.' ;;
     vcf-duplicates) printf 'Opens a <code>.vcf</code> contact file, finds the cards that belong to the same person, merges them field by field after showing you the result, and clears out the clutter that exports leave behind.' ;;
     restore-missing-photos) printf 'Lightroom marks a photo as missing when the file moves out from under it. This searches the folders you point it at for files matching those photos and puts them back at the paths the catalog still expects.' ;;
-    location-caption) printf 'City names are rarely the answer. This reads a photograph&rsquo;s GPS position, asks OpenStreetMap what is actually there, and proposes the specific landmark — the temple, not the province — for you to approve before anything is written.' ;;
+    location-caption) printf 'City names are rarely the answer. This reads a photograph&rsquo;s GPS position, asks OpenStreetMap what is actually there, and proposes the specific landmark — the Eiffel Tower, not just Paris — for you to approve before anything is written.' ;;
     geocrawler) printf 'Crawls a folder tree of subsurface data and tells you what is in it: which files are seismic, which are well logs, what their headers claim, which are duplicates, and which claims should not be trusted.' ;;
     segy-coordinate-security) printf 'Prepares SEG-Y data for a vendor or a data room by removing direct georeferencing while preserving line geometry, then verifies the result independently — and is careful about what it does and does not promise.' ;;
     cassandra-risking) printf 'Calculates geological chance of success and keeps a snapshot of the evidence each number was based on, so a risking decision can still be explained — and defended — months later.' ;;
@@ -1092,8 +1092,8 @@ HTML
 ;;
 location-caption) cat <<'HTML'
 <h2>What it is for</h2>
-<p>A GPS-tagged photograph knows its coordinates, and reverse geocoding will happily turn those into a city. But &ldquo;Siem Reap&rdquo; is not what the picture is of — the picture is of Bayon Temple. The useful name is almost always more specific than the administrative one, and it is exactly the name that is hardest to remember six months later when you are captioning a trip.</p>
-<p>This plugin reads a photograph&rsquo;s position, asks OpenStreetMap what is actually at that spot, and proposes the specific landmark — temple, monument, museum, hotel, archaeological site, park — for you to approve.</p>
+<p>A GPS-tagged photograph knows its coordinates, and reverse geocoding will happily turn those into a city. But &ldquo;Paris&rdquo; is not what the picture is of — the picture is of the Eiffel Tower. The useful name is almost always more specific than the administrative one, and it is exactly the name that is hardest to remember six months later when you are captioning a trip.</p>
+<p>This plugin reads a photograph&rsquo;s position, asks OpenStreetMap what is actually at that spot, and proposes the specific landmark — monument, museum, hotel, archaeological site, park — for you to approve.</p>
 
 <h2>How it decides</h2>
 <p>Photographs are grouped into coordinate clusters first, so a series shot around one site is looked up once rather than once per frame. Everything within the configured radius — 500 m by default — is considered together, then ranked so that a specific landmark outranks the complex containing it, which outranks the surrounding city, <em>when the evidence supports it</em>. That last clause matters: the ranking is evidence-led, so an ambiguous position produces an honest set of candidates rather than a confident wrong answer.</p>
@@ -1353,16 +1353,16 @@ cat <<'HTML'
             <tr><td>Excel2Project</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Markdown Renderer</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>VCF Duplicates</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Find Similar Photos</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Photo Statistics</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Check Capture Year vs Folder</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Restore Missing Photos</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Face Assistant</td><td><strong>None.</strong> Runs fully offline; face data stays on your Mac</td></tr>
+            <tr><td>Find Similar Photos for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>Photo Statistics for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>Check Capture Year vs Folder for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>Restore Missing Photos for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
+            <tr><td>Face Assistant for Lightroom</td><td><strong>None.</strong> Runs fully offline; face data stays on your Mac</td></tr>
             <tr><td>Cassandra Risking</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>PDF Classifier</td><td>Checks for application updates only</td></tr>
             <tr><td>Geocrawler</td><td>Checks for application updates only</td></tr>
             <tr><td>SEG-Y Coordinate Security</td><td>Optional map tiles, off until you enable them</td></tr>
-            <tr><td>Location Caption Assistant</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
+            <tr><td>Location Caption Assistant for Lightroom</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
             <tr><td>APK Finder</td><td>Searches and downloads from the app repositories you enable</td></tr>
             <tr><td>Scientific OCR Bench</td><td>Downloads engine components and models; reads documents on your own computer</td></tr>
@@ -1416,7 +1416,7 @@ cat <<'HTML'
            necessarily indicates the region your survey covers. A bundled offline basemap outline
            is available as an alternative that needs no network at all.</p>
 
-        <h3>Location Caption Assistant — place names for coordinates in your photographs</h3>
+        <h3>Location Caption Assistant for Lightroom — place names for coordinates in your photographs</h3>
         <p><strong>This plug-in does not use your location, and no application in this catalog
            does.</strong> None of them asks your device where you are, and none contains any code
            capable of it.</p>
@@ -1425,7 +1425,7 @@ cat <<'HTML'
            taken in the file itself. For photographs you have selected in Lightroom, the plug-in
            reads that stored coordinate from the catalog and asks two public OpenStreetMap
            services — Nominatim and Overpass — what landmarks exist at that position, so it can
-           suggest "Bayon Temple" rather than "Siem Reap". It is the same act as typing a
+           suggest "Eiffel Tower" rather than "Paris". It is the same act as typing a
            coordinate into a map search, on data already in your own files.</p>
         <p>Your photographs are never uploaded — only the coordinate. Nearby photographs are
            grouped so each area is looked up once rather than once per photograph. Requests
@@ -1470,7 +1470,7 @@ cat <<'HTML'
            you export them yourself. It contains no analytics, advertising or Google services
            libraries, and it does not ask for your location.</p>
 
-        <h2>Face Assistant — face data</h2>
+        <h2>Face Assistant for Lightroom — face data</h2>
         <p>Face Assistant makes no network requests. To recognise people it stores, on your Mac,
            the names you confirm and <strong>face embeddings</strong> — numerical descriptions of
            faces, which are biometric data about the people in your photographs — together with

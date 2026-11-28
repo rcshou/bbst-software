@@ -22,6 +22,11 @@ All notable changes to the public catalog site are recorded here.
   a Mac disk image; the page gives the Mac requirements and first-run approval, and says
   building straight into Microsoft Project is Windows only. **Project2Excel now lists
   1.1.20**, and Scientific OCR Bench's hand-kept version is 0.4.494.
+- **Every Lightroom plug-in's name now ends "for Lightroom"**, on the pages, in the privacy
+  policy and in the issue and discussion forms. Page addresses and the menu commands quoted
+  inside Lightroom are unchanged.
+- **Location Caption Assistant's landmark example is now the Eiffel Tower and Paris**, a
+  widely known one.
 - **Geocrawler now lists 2.20.12** (was 2.20.9), with its "What's new" box rewritten.
 - **Location Caption Assistant now lists 0.3.3 and the MIT licence** (was 0.3.2, "Not
   stated"), after its repository's licence file was corrected.

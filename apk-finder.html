@@ -49,7 +49,7 @@
           <span class="chip is-released">Released</span>
           <span class="ver">Version 0.24.1 &middot; Android</span>
         </div>
-        <p>Most APK finders assume Google Play Services exist. This one assumes nothing: it detects what your device actually has, then tells you honestly whether an app will work on it and what you would lose if it does not.</p>
+        <p>Most APK finders assume Google Play Services exist. This one assumes nothing: it detects what your device actually has, then tells you honestly whether an app is likely to work on it, fully or only in part.</p>
       </div>
     </div>
   </div>
@@ -69,7 +69,7 @@
         <div class="prose">
 <h2>What it is for</h2>
 <p>Many Chinese-market vehicles ship an Android-based infotainment system with no Google Play Services, no Play Store, and no consistent alternative. The same is true of degoogled phones and plenty of custom ROMs. On hardware like that, the ordinary way of getting an app — open the Play Store — simply does not exist, and the tools that fill the gap almost all assume Google is present anyway. They either misbehave, or they hedge every answer into uselessness.</p>
-<p>APK Finder is built the other way round: assume nothing about Google, detect what is really on the device, and report compatibility — and any functionality you would lose — specifically rather than vaguely.</p>
+<p>APK Finder is built the other way round: assume nothing about Google, detect what is really on the device, and check each app against that.</p>
 
 <h2>It profiles the device first</h2>
 <p>On first launch it profiles the hardware: Android version, CPU architecture, display, hardware features, and crucially which service framework is actually present — Google Play Services, the Play Store, microG, Huawei Mobile Services, or none at all. That profile is stored locally, can be re-detected on demand, and can be exported as a diagnostic to clipboard or file. Every compatibility answer afterwards is measured against that real device rather than an assumed one.</p>
@@ -79,10 +79,10 @@
 <p>It searches F-Droid, IzzyOnDroid and APKPure together, merging results for the same app into a single card so you compare versions rather than hunt across three interfaces. Each source can be switched off independently in Settings if you would rather not use it.</p>
 
 <h2>Compatibility, checked twice</h2>
-<p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is <strong>authoritative</strong>, run against the actual downloaded APK and checked against your real Android version, CPU architecture, hardware features and requested permissions.</p>
+<p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is <strong>authoritative</strong>, run against the actual downloaded APK and checked against your real Android version, CPU architecture, hardware features and system libraries.</p>
 
 <h2>The Google-dependency report</h2>
-<p>This is the part built specifically for devices without Google. A downloaded APK is inspected for Play Services and Firebase usage, and what it finds is classified rather than lumped together — Maps, Sign-In, Play Integrity, Billing, Push Messaging, Analytics, Location, Cast. Each one comes with a plain-English explanation of what will actually happen if Google services are absent. &ldquo;This app uses Google Sign-In, so you will not be able to log in&rdquo; is a usable answer; &ldquo;this app may not work&rdquo; is not.</p>
+<p>This is the part built specifically for devices without Google. A downloaded APK&rsquo;s manifest is checked for references to Play Services and Firebase, and the overall result says, for example, that some features may not work. An inspection screen names each Google service found — such as Maps, Sign-In, Play Integrity, Billing, push messaging, location or Cast — with a low, medium or high impact rating and what may be affected. It is an estimate: it does not tell you for certain what will stop working.</p>
 
 <h2>Downloading and installing</h2>
 <p>Downloads stream with progress and can be cancelled, and every file is verified by SHA-256 against the hash the repository published. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>

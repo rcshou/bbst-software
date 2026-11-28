@@ -64,14 +64,16 @@ APK Finder's public download moved from 0.21.5 to 0.22.0 and then 0.24.1. On 202
 three test suites passed and an offline `bash build.sh` produced no diff.
 
 On 2026-11-28 Excel2Project was added as `private`, and Project2Excel (1.1.17) and
-Geocrawler (2.20.12) refreshed.
+Geocrawler (2.20.12) refreshed. Later that day Excel2Project 0.9.28 and Project2Excel 1.1.20
+were refreshed, and Excel2Project gained macOS: its releases now carry a Mac disk image, whose
+own handoff records that Gatekeeper on a clean Mac was not checked.
 
 The same day, on the owner's decisions, Scientific OCR Bench (`ocr-bench`) replaced PDF
 Processor for Embeddings (`pdf-processor`) and VCF Duplicates (`vcf-duplicates`) replaced
 vCard Cleaner (`vcard-cleaner`). Both are `dev`, and the two old pages were deleted. This
 supersedes the `dev` statuses recorded for the old entries in open item 2. Points to revisit:
 
-- OCR Bench has no release, so its version (0.4.491) is the hand-kept ninth column of
+- OCR Bench has no release, so its version (0.4.494) is the hand-kept ninth column of
   `CATALOG.txt` and will go stale. Take it from `ocr_bench/version.py` when refreshing.
 - VCF Duplicates lists "Windows · macOS" by the owner's choice; its 0.6.3 release notes say
   it has never been run on Windows, and the page says so. Revisit once it is tested there.

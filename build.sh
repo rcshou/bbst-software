@@ -708,7 +708,7 @@ excel2project) cat <<'HTML'
 <p>Only modern Excel files are read (<code>.xlsx</code>, <code>.xlsm</code>, <code>.xltx</code>, <code>.xltm</code>). Legacy <code>.xls</code> and password-protected workbooks have to be re-saved first.</p>
 
 <h2>What it writes</h2>
-<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a machine with Microsoft Project the plan can be built straight into it.</p>
+<p>Project XML is the default, and the only output that keeps dependencies. A CSV laid out for Project&rsquo;s Import Wizard is the alternative, and on a Windows machine with Microsoft Project the plan can be built straight into it.</p>
 
 <h2>What a spreadsheet cannot tell it</h2>
 <ul>
@@ -720,6 +720,7 @@ excel2project) cat <<'HTML'
 
 <h2>Installing it</h2>
 <p>The Windows download is a zip: unzip it and run the program, with nothing to install. It is not code-signed, so Windows SmartScreen warns on the first run.</p>
+<p>The Mac download is a disk image for Apple silicon running macOS 15 or later; Intel Macs are not supported. It is not notarized, so macOS refuses it the first time: allow it under <strong>System Settings &rsaquo; Privacy &amp; Security</strong> with <strong>Open Anyway</strong>, once for each version installed.</p>
 
 <h2>What it does not do</h2>
 <div class="compare">
@@ -1306,7 +1307,8 @@ HTML
 # Project2Excel 1.1.17, and the source of VCF Duplicates 0.6.3, were searched
 # for network use and none was found; the Scientific OCR Bench 0.4.489 source
 # was read for what it contacts. The Bakmil web app's source was searched for
-# requests the same day.
+# requests the same day, as were the Python lines added up to Excel2Project
+# 0.9.28 and Project2Excel 1.1.20.
 # The per-application network table is the part that must stay true.
 privacy_page () {
   page_open "Privacy — Bluebonnet Studios" \

@@ -18,6 +18,10 @@ All notable changes to the public catalog site are recorded here.
 - **Project2Excel now lists 1.1.17** (was 1.0.12). Its page copy was corrected for the
   Resources sheet layout, the installer's per-user or all-users question and the Mac
   requirements, and links to Excel2Project.
+- **Excel2Project now lists 0.9.28 and macOS as well as Windows**, since its releases carry
+  a Mac disk image; the page gives the Mac requirements and first-run approval, and says
+  building straight into Microsoft Project is Windows only. **Project2Excel now lists
+  1.1.20**, and Scientific OCR Bench's hand-kept version is 0.4.494.
 - **Geocrawler now lists 2.20.12** (was 2.20.9), with its "What's new" box rewritten.
 - **Location Caption Assistant now lists 0.3.3 and the MIT licence** (was 0.3.2, "Not
   stated"), after its repository's licence file was corrected.

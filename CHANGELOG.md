@@ -34,6 +34,10 @@ All notable changes to the public catalog site are recorded here.
 - **The privacy policy counted six applications that contact a network** while its table
   showed seven. It now says seven and has a section for Bakmil Metro Schedule.
 - **Cassandra Risking's summary** no longer calls it "New".
+- **The APK Finder page claimed it says what you would lose.** It says whether features may
+  stop working and names the Google services found with their likely effect, not what will
+  fail; the page now says that. It also no longer says requested permissions are checked for
+  compatibility.
 - **An app sharing a repository could be listed with the other app's version.**
   `fetch-catalog.sh` took the repository's "latest" release and stripped whatever product
   prefix it had. A row now reads the highest release tagged with its own slug, and never takes

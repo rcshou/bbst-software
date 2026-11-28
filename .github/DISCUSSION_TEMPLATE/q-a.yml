@@ -20,12 +20,12 @@ body:
         - VCF Duplicates
         - Bakmil Metro Schedule
         - APK Finder
-        - Find Similar Photos
-        - Photo Statistics
-        - Check Capture Year vs Folder
-        - Restore Missing Photos
-        - Face Assistant
-        - Location Caption Assistant
+        - Find Similar Photos for Lightroom
+        - Photo Statistics for Lightroom
+        - Check Capture Year vs Folder for Lightroom
+        - Restore Missing Photos for Lightroom
+        - Face Assistant for Lightroom
+        - Location Caption Assistant for Lightroom
         - Geocrawler
         - SEG-Y Coordinate Security
         - Cassandra Risking

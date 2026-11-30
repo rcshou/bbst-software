@@ -136,6 +136,8 @@ All notable changes to the public catalog site are recorded here.
 - **Scientific OCR Bench now lists 0.4.506** (was the hand-typed 0.4.494).
 - The tool pages' "Updated" date is 2026-11-30, and repeated headings in this section are
   merged. The site has no versioned artifact, so no version changed.
+- The 2026-11-30 handoff records the Markdown Renderer licence as restored and where the
+  Geocrawler README now is. Maintenance only; no version changed.
 - **Scientific OCR Bench replaces PDF Processor for Embeddings**, and **VCF Duplicates
   replaces vCard Cleaner**, both listed as in development, with new page copy, privacy
   entries and form entries. VCF Duplicates lists Windows and macOS, and its page says it has

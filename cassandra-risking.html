@@ -47,7 +47,7 @@
         <p class="subtitle">Chance of success, with the evidence still attached</p>
         <div class="head-meta">
           <span class="chip is-private">Private release</span>
-          <span class="ver">Version 0.4.3 &middot; Windows</span>
+          <span class="ver">Version 0.8.15 &middot; Windows</span>
         </div>
         <p>Calculates geological chance of success and keeps a snapshot of the evidence each number was based on, so a risking decision can still be explained — and defended — months later.</p>
       </div>
@@ -79,15 +79,15 @@
 <ul>
   <li><strong>Play</strong> — the shared geological chance for the selected play: working petroleum system, regional seal preservation, migration fairway.</li>
   <li><strong>Segment</strong> — the local interpretation currently selected, such as one mapped closure.</li>
-  <li><strong>Prospect</strong> — a roll-up of stored segment results within the active play, handling single- and multi-segment prospects.</li>
+  <li><strong>Prospect</strong> — a roll-up of the segment results within the active play, each recalculated from its own answers, for single- and multi-segment prospects.</li>
   <li><strong>Cross-play</strong> — a review layer across plays for the same prospect, covering independent plays, overlapping plays and alternative concepts.</li>
 </ul>
 
 <h2>The evidence base</h2>
-<p>Every geological hypothesis can carry attached data and evidence alongside the judgment itself, with reviewer comments in the same place. Both judgment-led and evidence-native workflows are supported, because real assessments are a mix: some components rest on a measurement, others on an experienced opinion, and pretending otherwise makes the record less honest rather than more rigorous. Several datasets of the same type can coexist against one hypothesis, each labelled, so two seismic interpretations do not silently overwrite one another.</p>
+<p>Every geological hypothesis can carry attached data and evidence alongside the judgment itself, with reviewer comments in the same place. The workflow is judgment-led: the geologist&rsquo;s grade sets the direction and strength, and the attached evidence adjusts the confidence in it, because real assessments are a mix: some components rest on a measurement, others on an experienced opinion, and pretending otherwise makes the record less honest rather than more rigorous. Several datasets of the same type can coexist against one hypothesis, each labelled, so two seismic interpretations do not silently overwrite one another.</p>
 
 <h2>DHI, kept separate</h2>
-<p>Direct hydrocarbon indicators are handled as an explicit likelihood-ratio update on top of the geological assessment, rather than folded invisibly into a component. You can see what the base geological case was and what the DHI did to it — which is the only way a reviewer can disagree with one without discarding the other.</p>
+<p>Direct hydrocarbon indicators are handled as an explicit likelihood-ratio update to charge and trap, applied on top of the geological assessment rather than folded invisibly into it. You can see what the base geological case was and what the DHI did to it — which is the only way a reviewer can disagree with one without discarding the other.</p>
 
 <h2>Publishing and reopening</h2>
 <p>Before a scenario is frozen, the app checks circulation and publish readiness. A published scenario becomes read-only and keeps its reproducibility metadata and review context, so the snapshot is genuinely a snapshot. Reopening it creates a new draft rather than editing the published record — the earlier decision stays intact and quotable, and the revision is visibly a revision.</p>
@@ -97,7 +97,7 @@
 <div class="compare">
   <p class="compare-label">Instead of</p>
   <p><strong>Replacing geological interpretation with automation.</strong> The application structures, records and calculates. The interpretation is the geologist&rsquo;s, and the tool is designed to make that authorship explicit rather than to obscure it behind a model.</p>
-  <p><strong>Reaching for a server.</strong> This release is a desktop application working against local project files. It does not sync, and it does not offer a portfolio aggregation workflow.</p>
+  <p><strong>Reaching for a server.</strong> This release is a desktop application working against a local database and project snapshot files. It does not sync, and it does not offer a portfolio aggregation workflow.</p>
 </div>
         </div>
 
@@ -107,13 +107,13 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>0.4.3</dd></div>
+            <div><dt>Version</dt><dd>0.8.15<small class="ver-note">no published release</small></dd></div>
             <div><dt>Status</dt><dd>Private release</dd></div>
             <div><dt>Platform</dt><dd>Windows</dd></div>
             <div><dt>Category</dt><dd><a href="geoscience-tools.html">Geoscience</a></dd></div>
-            <div><dt>License</dt><dd>Not stated</dd></div>
+            <div><dt>License</dt><dd>Proprietary</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-11-28</dd></div>
+            <div><dt>Updated</dt><dd>2026-11-30</dd></div>
           </dl>
           <div class="aside-act">
             <a class="btn" href="index.html#access">Request</a>
@@ -158,7 +158,7 @@
             </tr>
             <tr>
               <td class="tool"><a href="cassandra-risking.html">Cassandra Risking</a><small>Risking app</small></td>
-              <td class="num" data-label="Version">0.4.3</td>
+              <td class="num" data-label="Version">0.8.15</td>
               <td class="num" data-label="Platform">Windows</td>
               <td data-label="Status"><span class="chip is-private">Private release</span></td>
               <td class="act" data-label="Get"><a class="btn" href="index.html#access">Request</a></td>
@@ -172,7 +172,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-11-28 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-11-30 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

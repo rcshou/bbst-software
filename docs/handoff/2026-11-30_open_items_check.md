@@ -34,16 +34,17 @@ the work that followed. Supersedes their task status where stated below.
 - `AGENTS.md` filled in; repeated `CHANGELOG.md` headings merged.
 - Local branch `catalog-content-rewrite` (merged) deleted. The local
   `LR_Location_caption` clone fast-forwarded to `1c43e53`.
-- Outside this repository, **uncommitted**: `LICENSE` in the local `md_reader_tauri` clone
-  now holds the official Apache-2.0 text.
+- Outside this repository: `md_reader_tauri` now carries the official Apache-2.0 text,
+  committed and pushed (see Closed), and a `README.md` was added, uncommitted, to the
+  owner's `geocrawler_ps` working copy.
 
 ## Open items
 
-1. **Markdown Renderer licence:** review, commit and push the `LICENSE` change in
-   `md_reader_tauri`. That clone was 5 commits behind its remote; none of those commits
-   touches `LICENSE`. Until it is pushed, the site's "Apache-2.0" rests on the old text.
-2. **Geocrawler README:** drafted, not placed. No active local clone of `geocrawler_ps` was
-   found on this machine, and the owner has not yet said where it should go.
+1. **Geocrawler README:** written to the owner's `geocrawler_ps` working copy on the network
+   share, **uncommitted**. That copy was 3 commits behind its remote, and the draft was
+   checked against both; its commands were not run (they need Windows).
+2. **Markdown Renderer** has no CI cost today because Actions is disabled there, but its
+   `.github/workflows/ci.yml` triggers on every push to `main`, against C-19.4.
 3. **Check Capture Year vs Folder** lists macOS only: the owner has not yet tested it on
    Windows.
 4. **VCF Duplicates** lists Windows and says it has not been run there; confirmed still so.
@@ -52,9 +53,17 @@ the work that followed. Supersedes their task status where stated below.
 6. **Cassandra Risking:** the page was corrected where wrong but not extended for newer
    features. Its catalog summary is still "Risking app".
 7. **Standards conformance** of this repository has not been audited (`AGENTS.md`).
+8. **Markdown Renderer build on this Mac:** the `md_reader` conda environment lacks PyYAML,
+   and `scripts/build-backend.mjs` empties its output folders before it checks for a usable
+   Python. A smoke check run during this pass therefore emptied `src-tauri/backend-dist`
+   (ignored build output, earlier contents unknown). Fix the environment, then run
+   `npm run build:backend`.
 
 ## Closed
 
+- Markdown Renderer licence (08-31 item E): the official Apache-2.0 text was committed and
+  pushed as `0e6277e` (version 1.9.7, not tagged or released, so the site still lists
+  1.9.6). GitHub now identifies the repository as Apache-2.0.
 - Location Caption Lua checks (09-16): run from a fresh clone at `1c43e53`, 185 passed, 0
   failed. Nothing about behaviour inside Lightroom was tested.
 - Geocrawler licence (08-31 item E): its terms match the official Apache-2.0 text word for
@@ -78,11 +87,11 @@ the work that followed. Supersedes their task status where stated below.
 By the owner, 2026-11-30: list Cassandra's current version without a release, read from the
 repository; show "Proprietary", read from its licence file; record version files in the
 existing ninth column; restore the standard Apache text for Markdown Renderer; convert the
-header images to WebP; commit and push this repository's changes. `assets/bluebonnet_art.png`
+header images to WebP; commit and push this repository's changes, the Markdown Renderer
+licence and this note. `assets/bluebonnet_art.png`
 stays, by the earlier decision.
 
 ## Next steps
 
-1. Owner: commit the `md_reader_tauri` licence change.
-2. Owner: say where the Geocrawler README should go.
-3. Owner: report the Windows test of Check Capture Year vs Folder.
+1. Owner: review and commit the Geocrawler README.
+2. Owner: report the Windows test of Check Capture Year vs Folder.

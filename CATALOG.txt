@@ -52,12 +52,18 @@
 #   summary    one line, shown under the name in the roster. Sentence case, no
 #              trailing full stop.
 #
-#   version    optional. Used only when GitHub has no release or version tag to
-#              read, and marked on the tool page as having no published
-#              release. It is a hand-kept value that can go stale, so take it
-#              from the project's own version source, and remove it once the
-#              project publishes a release — fetch-catalog.sh warns when both
-#              exist. A published release or tag always wins.
+#   version    optional, in one of two forms. Either way the tool page marks the
+#              version as having no published release.
+#              @path      — the project's own version file, relative to the
+#              repository root, holding __version__ = "1.2.3". fetch-catalog.sh
+#              reads it from the default branch, and it wins over releases and
+#              tags. Use it where releases lag the version being listed, and
+#              remove it once the project releases each version it lists.
+#              1.2.3      — a typed number, used only when GitHub has no release
+#              or version tag to read. It can go stale, so take it from the
+#              project's own version source, and remove it once the project
+#              publishes a release — fetch-catalog.sh warns when both exist.
+#              A published release or tag always wins over a typed number.
 #
 # Long-form page copy — the lede and the body sections — lives in tool_lede,
 # tool_meta_desc and tool_prose in build.sh, keyed by slug. It is written for a
@@ -74,7 +80,7 @@ project2excel	rcshou/Project2Excel		Project2Excel	Business	Windows · macOS	priv
 excel2project	rcshou/Project2Excel		Excel2Project	Business	Windows · macOS	private	Excel project plans, drawn Gantt charts included, into Microsoft Project files
 pdf-classifier	rcshou/PDF_classifier		PDF Classifier	Business	Windows	private	Routes PDFs by text-layer quality before anyone pays for OCR
 markdown-renderer	rcshou/md-reader_tauri		Markdown Renderer	Business	Windows · macOS	private	Markdown preview, linting and export with real tables and math
-ocr-bench	rcshou/OCR_bench		Scientific OCR Bench	Business	Windows · GPU	dev	Turns scientific PDFs into checked, structured text with the OCR engine you choose	0.4.494
+ocr-bench	rcshou/OCR_bench		Scientific OCR Bench	Business	Windows · GPU	dev	Turns scientific PDFs into checked, structured text with the OCR engine you choose	@ocr_bench/version.py
 vcf-duplicates	rcshou/VCF_Contact_duplicates		VCF Duplicates	Business	Windows · macOS	dev	Finds and merges duplicate contacts in .vcf files, and tidies the rest
 bakmil-metro	rcshou/Bakmill_PWA		Bakmil Metro Schedule	Web & Mobile	Web	released	Next-departure times for the Bakmil metro shuttle in Baku	0.6.1
 find-similar-photos	rcshou/lr-similar-photos	SimilarPhotos.lrplugin	Find Similar Photos for Lightroom	Lightroom	Plugin · macOS	private	Groups visually similar photos in a selection into collections
@@ -86,7 +92,7 @@ location-caption	rcshou/LR_location_caption	LocationCaptionAssistant.lrplugin	Lo
 geocrawler	rcshou/geocrawler_ps		Geocrawler	Geoscience	Windows	private	Audits a subsurface data repository and tells you what is in it
 segy-coordinate-security	rcshou/seis_coord		SEG-Y Coordinate Security	Geoscience	Windows	private	Share seismic data without giving away where it was shot
 apk-finder	rcshou/apk_finder		APK Finder	Web & Mobile	Android	released	Finds, checks and installs Android apps on devices with no Google Play Services
-cassandra-risking	rcshou/cassandraV2		Cassandra Risking	Geoscience	Windows	private	Risking app
+cassandra-risking	rcshou/cassandraV2		Cassandra Risking	Geoscience	Windows	private	Risking app	@cos_app/version.py
 
 # =============================================================================
 # Workspaces that are deliberately not listed are tracked outside this

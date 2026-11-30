@@ -763,6 +763,7 @@ table.roster{ width:100%; border-collapse:collapse; font-size:14px; }
    art with lettering in it, which ships a copy per theme and lets the
    --art-on-* tokens choose. */
 .art{ pointer-events:none; }
+.art picture{ display:contents; }
 .art img{ display:block; max-width:100%; height:auto; }
 .art .art-on-light{ display:var(--art-on-light); }
 .art .art-on-dark{ display:var(--art-on-dark); }

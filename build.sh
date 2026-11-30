@@ -3,7 +3,7 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-11-28"
+UPDATED="2026-11-30"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
@@ -60,8 +60,9 @@ fi
 #   name  slug  category  version  platform  status  summary  license  vsource
 #
 # vsource says where the version came from: "fetched" (a release, a tag or a
-# plugin's Info.lua, via the cache), "authored" (CATALOG.txt's optional ninth
-# column, used only when nothing was fetched) or "none".
+# plugin's Info.lua, via the cache), "source" (the version file that
+# CATALOG.txt's ninth column names as "@path", via the cache), "authored" (a
+# version typed into that column, used only when nothing was fetched) or "none".
 # Tab throughout, so a character that can appear in a summary can never be
 # mistaken for a field separator. awk splits on every tab, so an empty column is
 # preserved rather than collapsed — which is why the join happens here and not in
@@ -81,7 +82,8 @@ TOOLS="$(
       for (i=4; i<=8; i++)
         if ($i == "") { printf("build: [%s] column %d is empty\n", slug, i) > "/dev/stderr"; bad=1 }
       v = (slug in ver ? ver[slug] : ""); src = "fetched"
-      if (v == "" || v == "—") { v = $9; src = "authored" }
+      if ($9 ~ /^@/) { src = "source" }
+      else if (v == "" || v == "—") { v = $9; src = "authored" }
       if (v == "") { v = "—"; src = "none" }
       print $4, slug, $5, v, $6, $7, $8,
             (slug in lic && lic[slug] != "" ? lic[slug] : "Not stated"), src
@@ -271,9 +273,11 @@ art () {  # page key | kind (crown | tail | column)
       # a light and a dark copy and the stylesheet's theme tokens pick one.
       # Both are lazy so the browser can skip the hidden copy: display:none
       # gives it no box to scroll into view, while the one shown sits at the
-      # top of the page and loads straight away.
-      printf '      <div class="art art-%s"><img class="art-on-light" src="%s" width="%s" height="%s" alt="" aria-hidden="true" decoding="async" loading="lazy" /><img class="art-on-dark" src="%s" width="%s" height="%s" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>\n' \
-        "$2" "$file" "$w" "$h" "${file%-light.png}-dark.png" "$w" "$h" ;;
+      # top of the page and loads straight away. Each copy also has a WebP
+      # twin beside it, a third of the size, with the PNG as the fallback.
+      local dark="${file%-light.png}-dark.png"
+      printf '      <div class="art art-%s"><picture><source srcset="%s" type="image/webp" /><img class="art-on-light" src="%s" width="%s" height="%s" alt="" aria-hidden="true" decoding="async" loading="lazy" /></picture><picture><source srcset="%s" type="image/webp" /><img class="art-on-dark" src="%s" width="%s" height="%s" alt="" aria-hidden="true" decoding="async" loading="lazy" /></picture></div>\n' \
+        "$2" "${file%.png}.webp" "$file" "$w" "$h" "${dark%.png}.webp" "$dark" "$w" "$h" ;;
     *)
       printf '      <div class="art art-%s"><img src="%s" width="%s" height="%s" alt="" aria-hidden="true" decoding="async"%s /></div>\n' \
         "$2" "$file" "$w" "$h" "$lazy" ;;
@@ -404,9 +408,9 @@ HTML
 }
 
 # --- licensing ---------------------------------------------------------------
-# Read from CATALOG.txt, which records what each repository's LICENSE file
-# declares. "Not stated" means the repository carries no LICENSE file, not that
-# the tool is unlicensed.
+# Read from catalog-cache.tsv, which records what each repository's LICENSE file
+# declares: an SPDX identifier, or "Proprietary" for a file that says so. "Not
+# stated" means no licence could be read, not that the tool is unlicensed.
 tool_license () { tool_field "$1" 8; }
 tool_copyright () {
   printf 'Bluebonnet Studios'
@@ -490,11 +494,13 @@ HTML
   page_close
 }
 
-# A version taken from CATALOG.txt rather than from a published release says
-# so where the details are read, rather than looking like a release number.
+# A version typed into CATALOG.txt or read from a project's version file, rather
+# than from a published release, says so where the details are read, so it does
+# not look like a release number.
 version_note () {  # slug
-  [ "$(tool_field "$1" 9)" = "authored" ] || return 0
-  printf '<small class="ver-note">no published release</small>'
+  case "$(tool_field "$1" 9)" in
+    authored|source) printf '<small class="ver-note">no published release</small>' ;;
+  esac
 }
 
 status_word () {
@@ -1193,15 +1199,15 @@ cassandra-risking) cat <<'HTML'
 <ul>
   <li><strong>Play</strong> — the shared geological chance for the selected play: working petroleum system, regional seal preservation, migration fairway.</li>
   <li><strong>Segment</strong> — the local interpretation currently selected, such as one mapped closure.</li>
-  <li><strong>Prospect</strong> — a roll-up of stored segment results within the active play, handling single- and multi-segment prospects.</li>
+  <li><strong>Prospect</strong> — a roll-up of the segment results within the active play, each recalculated from its own answers, for single- and multi-segment prospects.</li>
   <li><strong>Cross-play</strong> — a review layer across plays for the same prospect, covering independent plays, overlapping plays and alternative concepts.</li>
 </ul>
 
 <h2>The evidence base</h2>
-<p>Every geological hypothesis can carry attached data and evidence alongside the judgment itself, with reviewer comments in the same place. Both judgment-led and evidence-native workflows are supported, because real assessments are a mix: some components rest on a measurement, others on an experienced opinion, and pretending otherwise makes the record less honest rather than more rigorous. Several datasets of the same type can coexist against one hypothesis, each labelled, so two seismic interpretations do not silently overwrite one another.</p>
+<p>Every geological hypothesis can carry attached data and evidence alongside the judgment itself, with reviewer comments in the same place. The workflow is judgment-led: the geologist&rsquo;s grade sets the direction and strength, and the attached evidence adjusts the confidence in it, because real assessments are a mix: some components rest on a measurement, others on an experienced opinion, and pretending otherwise makes the record less honest rather than more rigorous. Several datasets of the same type can coexist against one hypothesis, each labelled, so two seismic interpretations do not silently overwrite one another.</p>
 
 <h2>DHI, kept separate</h2>
-<p>Direct hydrocarbon indicators are handled as an explicit likelihood-ratio update on top of the geological assessment, rather than folded invisibly into a component. You can see what the base geological case was and what the DHI did to it — which is the only way a reviewer can disagree with one without discarding the other.</p>
+<p>Direct hydrocarbon indicators are handled as an explicit likelihood-ratio update to charge and trap, applied on top of the geological assessment rather than folded invisibly into it. You can see what the base geological case was and what the DHI did to it — which is the only way a reviewer can disagree with one without discarding the other.</p>
 
 <h2>Publishing and reopening</h2>
 <p>Before a scenario is frozen, the app checks circulation and publish readiness. A published scenario becomes read-only and keeps its reproducibility metadata and review context, so the snapshot is genuinely a snapshot. Reopening it creates a new draft rather than editing the published record — the earlier decision stays intact and quotable, and the revision is visibly a revision.</p>
@@ -1211,7 +1217,7 @@ cassandra-risking) cat <<'HTML'
 <div class="compare">
   <p class="compare-label">Instead of</p>
   <p><strong>Replacing geological interpretation with automation.</strong> The application structures, records and calculates. The interpretation is the geologist&rsquo;s, and the tool is designed to make that authorship explicit rather than to obscure it behind a model.</p>
-  <p><strong>Reaching for a server.</strong> This release is a desktop application working against local project files. It does not sync, and it does not offer a portfolio aggregation workflow.</p>
+  <p><strong>Reaching for a server.</strong> This release is a desktop application working against a local database and project snapshot files. It does not sync, and it does not offer a portfolio aggregation workflow.</p>
 </div>
 HTML
 ;;

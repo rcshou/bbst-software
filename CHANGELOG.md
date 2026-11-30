@@ -5,77 +5,16 @@ All notable changes to the public catalog site are recorded here.
 ## [Unreleased]
 
 ### Added
+- **A ninth `CATALOG.txt` column may name a version file** (`@path`), read from the
+  project's default branch on each fetch, winning over releases and tags and marked "no
+  published release". Scientific OCR Bench and Cassandra Risking use it, because their
+  releases lag or do not exist.
+- **WebP copies of the home-page crown**, about a third of the size, with the PNGs as the
+  fallback.
+- `AGENTS.md` records this repository's facts, commands and rules in place of the unfilled
+  template, and a handoff records the 2026-11-30 open-items check.
 - **Excel2Project 0.9.22 is listed** as a private release, with a tool page, release box,
   privacy entry and entries in the issue and discussion forms.
-
-### Changed
-- **Scientific OCR Bench replaces PDF Processor for Embeddings**, and **VCF Duplicates
-  replaces vCard Cleaner**, both listed as in development, with new page copy, privacy
-  entries and form entries. VCF Duplicates lists Windows and macOS, and its page says it has
-  not been run on Windows.
-- **`pdf-processor.html` and `vcard-cleaner.html` are deleted**, by decision; links to them
-  no longer resolve. The new pages are `ocr-bench.html` and `vcf-duplicates.html`.
-- **Project2Excel now lists 1.1.17** (was 1.0.12). Its page copy was corrected for the
-  Resources sheet layout, the installer's per-user or all-users question and the Mac
-  requirements, and links to Excel2Project.
-- **Excel2Project now lists 0.9.28 and macOS as well as Windows**, since its releases carry
-  a Mac disk image; the page gives the Mac requirements and first-run approval, and says
-  building straight into Microsoft Project is Windows only. **Project2Excel now lists
-  1.1.20**, and Scientific OCR Bench's hand-kept version is 0.4.494.
-- **Every Lightroom plug-in's name now ends "for Lightroom"**, on the pages, in the privacy
-  policy and in the issue and discussion forms. Page addresses and the menu commands quoted
-  inside Lightroom are unchanged.
-- **Location Caption Assistant's landmark example is now the Eiffel Tower and Paris**, a
-  widely known one.
-- **Geocrawler now lists 2.20.12** (was 2.20.9), with its "What's new" box rewritten.
-- **Location Caption Assistant now lists 0.3.3 and the MIT licence** (was 0.3.2, "Not
-  stated"), after its repository's licence file was corrected.
-- The privacy policy's effective date and the tool pages' "Updated" date are 2026-11-28; the
-  latter had stayed at 2026-09-16 through later refreshes. No versioned artifact changed.
-
-### Fixed
-- **The Geocrawler page said it deletes nothing.** It can delete duplicate and temporary
-  files; the page now says so, with the safeguards its 2.20.12 user guide describes.
-- **The privacy policy counted six applications that contact a network** while its table
-  showed seven. It now says seven and has a section for Bakmil Metro Schedule.
-- **Cassandra Risking's summary** no longer calls it "New".
-- **The APK Finder page claimed it says what you would lose.** It says whether features may
-  stop working and names the Google services found with their likely effect, not what will
-  fail; the page now says that. It also no longer says requested permissions are checked for
-  compatibility.
-- **An app sharing a repository could be listed with the other app's version.**
-  `fetch-catalog.sh` took the repository's "latest" release and stripped whatever product
-  prefix it had. A row now reads the highest release tagged with its own slug, and never takes
-  a "latest" release named for another catalogued app. Three new checks in
-  `tests/fetch-catalog.test.sh`, two of which fail against the previous script.
-
-### Changed
-- **The release box no longer names a version.** Its heading was `New in <version>`,
-  where the version came from GitHub while the notes beneath it are authored here by
-  hand - so the two drift apart silently the moment a release ships without this file
-  being updated. PDF Classifier's 1.0.6 notes had ended up under a "New in 1.2.3"
-  heading that way. The heading now reads "What's new" on every tool page, which
-  claims less and therefore cannot go stale.
-- **PDF Classifier now lists 1.2.3** (was 1.0.9), with release notes rewritten for its
-  newest changes: the setting for how long per-scan logs are kept, and the fixed log
-  view. One release is announced rather than everything since 1.0.9.
-  **It stays a private release** - `private` in `CATALOG.txt`, distributed on request,
-  nothing published to the downloads repository and no download link on the page.
-- **APK Finder 0.22.0 replaces 0.21.5 as the public download** (released 2026-09-23), with
-  its new file, checksum, release notes, README and user guide; the catalog lists 0.22.0.
-- **APK Finder 0.24.1 replaces 0.22.0 as the public download** (released 2026-09-25): the
-  catalog and downloads caches, the download page, and the tool page, README, user guide and
-  release notes were refreshed to match.
-- **Geocrawler now lists 2.20.9** (was 2.19.6; released 2026-10-16), with its "What's new" box
-  rewritten for that release: safer duplicate deletion, dry-run on by default, the kept copy
-  shown per group, and fewer wrongly reported duplicates. One release is announced; 2.20.8's
-  installer fix is not listed. It stays `private`, so there is no download page.
-- **Handoff `2026-09-16_downloads_and_lightroom_split.md` brought up to date** with the
-  owner's 2026-09-17 decisions: the statuses of the new entries are confirmed, the dark-theme
-  and macOS reviews are recorded, and the Windows test of Check Capture Year vs Folder is
-  noted as the one open item.
-
-### Added
 - **A Content-Security-Policy on every page**, as a `<meta>` tag since GitHub Pages cannot
   send headers. Styles, fonts, images and scripts may come only from the site itself, and no
   inline script or style is allowed; the pre-paint theme snippet moved from an inline block
@@ -90,38 +29,6 @@ All notable changes to the public catalog site are recorded here.
 - `tests/build.test.sh`: offline tests for the version fallback and for the page-head
   contract (CSP on every page, no third-party font, no inline script, section labels as
   headings). Six of its ten checks fail against the previous `build.sh`.
-
-### Changed
-- **Fonts are self-hosted** in `assets/fonts/` (Newsreader, Archivo, JetBrains Mono, all SIL
-  Open Font License 1.1, licence texts alongside), so a page load no longer contacts Google.
-  The privacy page no longer names Google Fonts; `make-demo.sh` inlines the fonts into the
-  preview file.
-- **Section labels are real `<h2>` headings**, so they appear in the document outline for
-  screen-reader users. They look the same.
-
-### Fixed
-- **Neither `bash build.sh --refresh` nor the catalog tests could run on macOS.**
-  `fetch-downloads.sh` called `sed -i -E`: GNU sed reads a bare `-i` as "no backup", but BSD
-  sed always takes the suffix from the next argument, so it swallowed `-E`, ran without
-  extended regular expressions, and every capture group failed with `\1 not defined in the
-  RE`. The downloads fetch then failed and the build refused to publish from a stale cache —
-  correctly — which left the whole site unbuildable on a Mac. Both calls now write to a
-  sibling file and rename, which behaves the same on either sed. Separately, the `gh` stub in
-  `tests/fetch-catalog.test.sh` used GNU-only `base64 -w0`, so the "plugin version from
-  Info.lua" check failed on macOS; it now folds the newlines out instead. All three suites
-  pass on macOS: catalog 10, build 10, downloads all.
-- **Location Caption Assistant was stuck at 0.1.10.** Its `CATALOG.txt` row had no `subpath`,
-  so `fetch-catalog.sh` looked for a release or tag, found neither, and kept the last cached
-  value. With `LocationCaptionAssistant.lrplugin` in the column its version comes from the
-  plug-in's own `Info.lua`, the way the other Lightroom entries work, and the page now reads
-  0.3.1. The other Lightroom pages changed only because each carries the category roster.
-- **The header overflowed at 320px** (WCAG 1.4.10, reflow), and the theme toggle was squeezed
-  to 17px wide at phone widths, below the 24px minimum target size. At 640px and below the
-  navigation now takes its own full-width row under the brand and the toggle, and the toggle
-  keeps 30×30px. Measured in Edge on 16 pages at 320px, 390px and 1280px: no horizontal
-  overflow at any of them.
-
-### Added
 - **Downloads.** `downloads.html` lists the newest public release of each catalogued tool
   that has one, every file with its size, SHA-256 and a direct download, and each tool gets a
   `download-<slug>.html` with its files, release notes, README and user guide. Builds for the
@@ -152,39 +59,6 @@ All notable changes to the public catalog site are recorded here.
 - The home page crown is the lettered "Bluebonnet Studios" arch, in a light and a dark copy
   that follow the theme.
 - `tests/fetch-catalog.test.sh`, offline tests for how `fetch-catalog.sh` derives versions.
-
-### Changed
-- **The Lightroom entries follow the split of the archived `rcshou/LIghtroom_plugins`** into
-  `lr-similar-photos`, `lr-photo-stats`, `lr-datefix` and `lr-missphotos`. Restore Missing
-  Photos keeps its slug and now reads its version (1.23.3) from the new repository, and its
-  release box describes that version. The combined plugin's page,
-  `similars-and-statistics.html`, is deleted rather than redirected, so links to it now fail.
-- Business and Lightroom category introductions, home-page pitches and the About page
-  describe the larger catalog. About no longer says every network feature is off until
-  enabled (APK Finder's F-Droid source is on by default), and says update checks are shared
-  by the applications that have them rather than by all.
-- The issue and discussion tool dropdowns list all sixteen published tools.
-- `make-demo.sh` includes the downloads pages.
-
-### Fixed
-- **Project2Excel showed its version as `project2excel-v1.0.12`.** `fetch-catalog.sh`
-  removed only a bare leading `v` from a release tag; it now also removes a `<product>-v`
-  prefix, where a digit follows.
-- **`build.sh` would stop silently** whenever the last catalogued tool had no public download:
-  the loop collecting downloads ended on a false test, and `set -e` exited on the failed
-  substitution. It went unnoticed while the last tool happened to have one.
-
-### Fixed
-- **The site no longer describes itself as desktop-only.** The home page led with "Desktop
-  tools that do one job properly", and the About page claimed "every application in this
-  catalog is a native desktop program — ... two as Lightroom plugins". Neither was true: of
-  eleven applications, six are desktop, three are Lightroom Classic plugins, one is a web app
-  and one is an Android app. The headline is now "One job each, wherever the work happens",
-  and About states the actual split — five PySide6 applications and one Tauri, plus three
-  plugins, a web app and an Android app. The framework attributions were verified by code
-  search rather than assumed.
-
-### Added
 - **APK Finder** joins the catalog — a Google-independent Android app for finding, checking
   and installing APKs on devices with no Play Services, built for Chinese-market car head
   units and equally at home on degoogled phones and custom ROMs. It has no published release
@@ -198,71 +72,6 @@ All notable changes to the public catalog site are recorded here.
 - `check_copy` now warns when a category has no `cat_pitch` or `cat_head`. Category copy is
   keyed by the escaped category name, so renaming a category to one containing `&` silently
   produced a blank panel and an empty page heading until this check existed.
-
-### Fixed
-- **A version tagged without a GitHub Release is no longer invisible.** `fetch-catalog.sh`
-  read only `releases/latest`, which returns 404 for a bare tag, so APK Finder — a production
-  application tagged `v0.20.3` — was published with no version at all, and Markdown Renderer
-  showed the right version only because the cache happened to hold it. The fetch now falls
-  back to the highest version-shaped tag and says so. Prefixed tags such as
-  `twoplugins-v1.8.1` are ignored, since they version one app inside a shared repository.
-
-### Changed
-- **The home page names the four categories instead of listing every tool.** The roster moved
-  to the category pages; the home page carries a panel per category with its pitch, count and
-  tool names. A flat roster of eleven was already long, and it does not get better.
-- **Every tool page was rewritten as a full product page** — what it is for, what it actually
-  does, and what it deliberately does not do — written from each project's own README, user
-  guide and release notes rather than from its repository description.
-- **`Web Apps` is now `Web & Mobile`**, holding the Bakmil PWA and APK Finder. The page stays
-  `web-apps.html`, so no published link breaks.
-- The home page's tool, category and private-release counts are derived rather than hardcoded.
-
-### Changed
-- **The catalog is authored again, and only versions and licences are fetched.** An audit
-  found the previous arrangement was circular: `setup-repo-metadata.sh` pushed each
-  repository's description to GitHub, and `fetch-catalog.sh` read the same string back as
-  though GitHub were upstream of it. Name, category, platform, status and summary now live
-  in `CATALOG.txt`, which became tab-separated with eight columns. `fetch-catalog.sh` keeps
-  only the two facts that genuinely change without anyone editing this repository — the
-  latest release tag and the declared licence — and `catalog-cache.tsv` shrank to three
-  columns. `build.sh` joins the two on the slug. The site rebuilt byte-identical across all
-  seventeen pages, so this changed how the catalog is maintained and nothing it says.
-- Retiring the round-trip also retires the contracts that only existed to serve it: the
-  `"Name — summary"` em-dash description format, the `bbst-*` category, platform and status
-  topics on ten remote repositories, and the derivation of status from release state.
-
-### Removed
-- `setup-repo-metadata.sh`. Its purpose was to write the descriptions and topics that
-  `fetch-catalog.sh` read; nothing reads them now. Recoverable from git history if the
-  topics turn out to be worth maintaining for GitHub discoverability.
-
-### Fixed
-- **Catalog values are HTML-escaped** as they enter the build. Previously every field was
-  interpolated raw, so a description containing `&` or `<` produced invalid markup, and
-  markup in a name or summary was emitted intact into `<title>`, `<h1>` and the roster —
-  verified by rebuilding with a deliberately malformed catalog row.
-- **A pipe character in a summary no longer truncates it.** The build re-packed the
-  tab-separated cache into pipe-delimited records, so a summary reading "Import | export"
-  published as "Import", silently. The build now reads tab-separated throughout.
-- `build.sh` refuses a slug containing anything but lowercase letters, digits and hyphens,
-  since a slug becomes both a filename and a URL.
-- **`--dimmer` now clears WCAG AA in both themes.** It was `#868CA4` on the light ground —
-  2.96:1, below even the large-text floor — and `#6D7699` on dark panels at 3.87:1, while
-  carrying the 11–13px metadata labels: the rail counts, the mobile roster's column labels,
-  and the aside's Version, Status, Platform, Category and License rows. Now `#646A82` and
-  `#828BAD`, measuring 4.75:1 and 5.14:1. The README's claim that every pair cleared AA was
-  wrong until this change.
-- **`make-demo.sh` runs on macOS.** `base64 -w0 <file>` is GNU syntax that BSD base64
-  rejects, so the script aborted at the first ornament, exited 64, and left a stylesheet-only
-  file containing no pages at all.
-- `make-demo.sh` derives its page list from `CATALOG.txt` instead of a hardcoded list that
-  had fallen a page behind, and its badge counts the pages it packed rather than asserting
-  a number. It packed 16 of 17 pages, omitted `privacy.html`, and claimed 18.
-- The build's success line names `privacy.html` and reports the file count. Omitting it is
-  how the README came to describe a sixteen-page site that has seventeen pages.
-
-### Added
 - **`privacy.html`** — a privacy policy covering every listed application and this site,
   published because the Microsoft Store listing for Project2Excel needs one at a public URL.
   It carries a per-application table of network use rather than a blanket claim, since four
@@ -320,6 +129,98 @@ All notable changes to the public catalog site are recorded here.
   per-page id namespacing and a small in-page router so every link works.
 
 ### Changed
+- **Cassandra Risking now lists 0.8.15** (was 0.4.3) **and a Proprietary licence** (was
+  "Not stated"). Its page no longer offers an evidence-native workflow, which the
+  application now keeps only for old scenarios, and its descriptions of the prospect
+  roll-up, the DHI update and local storage match the current user guide.
+- **Scientific OCR Bench now lists 0.4.506** (was the hand-typed 0.4.494).
+- The tool pages' "Updated" date is 2026-11-30, and repeated headings in this section are
+  merged. The site has no versioned artifact, so no version changed.
+- **Scientific OCR Bench replaces PDF Processor for Embeddings**, and **VCF Duplicates
+  replaces vCard Cleaner**, both listed as in development, with new page copy, privacy
+  entries and form entries. VCF Duplicates lists Windows and macOS, and its page says it has
+  not been run on Windows.
+- **`pdf-processor.html` and `vcard-cleaner.html` are deleted**, by decision; links to them
+  no longer resolve. The new pages are `ocr-bench.html` and `vcf-duplicates.html`.
+- **Project2Excel now lists 1.1.17** (was 1.0.12). Its page copy was corrected for the
+  Resources sheet layout, the installer's per-user or all-users question and the Mac
+  requirements, and links to Excel2Project.
+- **Excel2Project now lists 0.9.28 and macOS as well as Windows**, since its releases carry
+  a Mac disk image; the page gives the Mac requirements and first-run approval, and says
+  building straight into Microsoft Project is Windows only. **Project2Excel now lists
+  1.1.20**, and Scientific OCR Bench's hand-kept version is 0.4.494.
+- **Every Lightroom plug-in's name now ends "for Lightroom"**, on the pages, in the privacy
+  policy and in the issue and discussion forms. Page addresses and the menu commands quoted
+  inside Lightroom are unchanged.
+- **Location Caption Assistant's landmark example is now the Eiffel Tower and Paris**, a
+  widely known one.
+- **Geocrawler now lists 2.20.12** (was 2.20.9), with its "What's new" box rewritten.
+- **Location Caption Assistant now lists 0.3.3 and the MIT licence** (was 0.3.2, "Not
+  stated"), after its repository's licence file was corrected.
+- The privacy policy's effective date and the tool pages' "Updated" date are 2026-11-28; the
+  latter had stayed at 2026-09-16 through later refreshes. No versioned artifact changed.
+- **The release box no longer names a version.** Its heading was `New in <version>`,
+  where the version came from GitHub while the notes beneath it are authored here by
+  hand - so the two drift apart silently the moment a release ships without this file
+  being updated. PDF Classifier's 1.0.6 notes had ended up under a "New in 1.2.3"
+  heading that way. The heading now reads "What's new" on every tool page, which
+  claims less and therefore cannot go stale.
+- **PDF Classifier now lists 1.2.3** (was 1.0.9), with release notes rewritten for its
+  newest changes: the setting for how long per-scan logs are kept, and the fixed log
+  view. One release is announced rather than everything since 1.0.9.
+  **It stays a private release** - `private` in `CATALOG.txt`, distributed on request,
+  nothing published to the downloads repository and no download link on the page.
+- **APK Finder 0.22.0 replaces 0.21.5 as the public download** (released 2026-09-23), with
+  its new file, checksum, release notes, README and user guide; the catalog lists 0.22.0.
+- **APK Finder 0.24.1 replaces 0.22.0 as the public download** (released 2026-09-25): the
+  catalog and downloads caches, the download page, and the tool page, README, user guide and
+  release notes were refreshed to match.
+- **Geocrawler now lists 2.20.9** (was 2.19.6; released 2026-10-16), with its "What's new" box
+  rewritten for that release: safer duplicate deletion, dry-run on by default, the kept copy
+  shown per group, and fewer wrongly reported duplicates. One release is announced; 2.20.8's
+  installer fix is not listed. It stays `private`, so there is no download page.
+- **Handoff `2026-09-16_downloads_and_lightroom_split.md` brought up to date** with the
+  owner's 2026-09-17 decisions: the statuses of the new entries are confirmed, the dark-theme
+  and macOS reviews are recorded, and the Windows test of Check Capture Year vs Folder is
+  noted as the one open item.
+- **Fonts are self-hosted** in `assets/fonts/` (Newsreader, Archivo, JetBrains Mono, all SIL
+  Open Font License 1.1, licence texts alongside), so a page load no longer contacts Google.
+  The privacy page no longer names Google Fonts; `make-demo.sh` inlines the fonts into the
+  preview file.
+- **Section labels are real `<h2>` headings**, so they appear in the document outline for
+  screen-reader users. They look the same.
+- **The Lightroom entries follow the split of the archived `rcshou/LIghtroom_plugins`** into
+  `lr-similar-photos`, `lr-photo-stats`, `lr-datefix` and `lr-missphotos`. Restore Missing
+  Photos keeps its slug and now reads its version (1.23.3) from the new repository, and its
+  release box describes that version. The combined plugin's page,
+  `similars-and-statistics.html`, is deleted rather than redirected, so links to it now fail.
+- Business and Lightroom category introductions, home-page pitches and the About page
+  describe the larger catalog. About no longer says every network feature is off until
+  enabled (APK Finder's F-Droid source is on by default), and says update checks are shared
+  by the applications that have them rather than by all.
+- The issue and discussion tool dropdowns list all sixteen published tools.
+- `make-demo.sh` includes the downloads pages.
+- **The home page names the four categories instead of listing every tool.** The roster moved
+  to the category pages; the home page carries a panel per category with its pitch, count and
+  tool names. A flat roster of eleven was already long, and it does not get better.
+- **Every tool page was rewritten as a full product page** — what it is for, what it actually
+  does, and what it deliberately does not do — written from each project's own README, user
+  guide and release notes rather than from its repository description.
+- **`Web Apps` is now `Web & Mobile`**, holding the Bakmil PWA and APK Finder. The page stays
+  `web-apps.html`, so no published link breaks.
+- The home page's tool, category and private-release counts are derived rather than hardcoded.
+- **The catalog is authored again, and only versions and licences are fetched.** An audit
+  found the previous arrangement was circular: `setup-repo-metadata.sh` pushed each
+  repository's description to GitHub, and `fetch-catalog.sh` read the same string back as
+  though GitHub were upstream of it. Name, category, platform, status and summary now live
+  in `CATALOG.txt`, which became tab-separated with eight columns. `fetch-catalog.sh` keeps
+  only the two facts that genuinely change without anyone editing this repository — the
+  latest release tag and the declared licence — and `catalog-cache.tsv` shrank to three
+  columns. `build.sh` joins the two on the slug. The site rebuilt byte-identical across all
+  seventeen pages, so this changed how the catalog is maintained and nothing it says.
+- Retiring the round-trip also retires the contracts that only existed to serve it: the
+  `"Name — summary"` em-dash description format, the `bbst-*` category, platform and status
+  topics on ten remote repositories, and the derivation of status from release state.
 - **Page ornaments downsampled**, taking the asset set from 6.4 MB to 1.7 MB with no
   visible change: each is now stored at twice its displayed width rather than up to
   2152px. The home page's above-the-fold crown drops from 2.1 MB to 763 KB. The pixel
@@ -360,6 +261,93 @@ All notable changes to the public catalog site are recorded here.
 - Category pages now link each tool to its own page and show licence in the fact strip.
 - On a tool page the rail highlights its category with a class rather than
   `aria-current="page"` — the category page is related, not the page being viewed.
+
+### Fixed
+- **A repository whose licence file declares it proprietary kept the previous cached
+  licence**, because GitHub reports it only as unidentified. `fetch-catalog.sh` now reads the
+  file and records "Proprietary".
+- **The Geocrawler page said it deletes nothing.** It can delete duplicate and temporary
+  files; the page now says so, with the safeguards its 2.20.12 user guide describes.
+- **The privacy policy counted six applications that contact a network** while its table
+  showed seven. It now says seven and has a section for Bakmil Metro Schedule.
+- **Cassandra Risking's summary** no longer calls it "New".
+- **The APK Finder page claimed it says what you would lose.** It says whether features may
+  stop working and names the Google services found with their likely effect, not what will
+  fail; the page now says that. It also no longer says requested permissions are checked for
+  compatibility.
+- **An app sharing a repository could be listed with the other app's version.**
+  `fetch-catalog.sh` took the repository's "latest" release and stripped whatever product
+  prefix it had. A row now reads the highest release tagged with its own slug, and never takes
+  a "latest" release named for another catalogued app. Three new checks in
+  `tests/fetch-catalog.test.sh`, two of which fail against the previous script.
+- **Neither `bash build.sh --refresh` nor the catalog tests could run on macOS.**
+  `fetch-downloads.sh` called `sed -i -E`: GNU sed reads a bare `-i` as "no backup", but BSD
+  sed always takes the suffix from the next argument, so it swallowed `-E`, ran without
+  extended regular expressions, and every capture group failed with `\1 not defined in the
+  RE`. The downloads fetch then failed and the build refused to publish from a stale cache —
+  correctly — which left the whole site unbuildable on a Mac. Both calls now write to a
+  sibling file and rename, which behaves the same on either sed. Separately, the `gh` stub in
+  `tests/fetch-catalog.test.sh` used GNU-only `base64 -w0`, so the "plugin version from
+  Info.lua" check failed on macOS; it now folds the newlines out instead. All three suites
+  pass on macOS: catalog 10, build 10, downloads all.
+- **Location Caption Assistant was stuck at 0.1.10.** Its `CATALOG.txt` row had no `subpath`,
+  so `fetch-catalog.sh` looked for a release or tag, found neither, and kept the last cached
+  value. With `LocationCaptionAssistant.lrplugin` in the column its version comes from the
+  plug-in's own `Info.lua`, the way the other Lightroom entries work, and the page now reads
+  0.3.1. The other Lightroom pages changed only because each carries the category roster.
+- **The header overflowed at 320px** (WCAG 1.4.10, reflow), and the theme toggle was squeezed
+  to 17px wide at phone widths, below the 24px minimum target size. At 640px and below the
+  navigation now takes its own full-width row under the brand and the toggle, and the toggle
+  keeps 30×30px. Measured in Edge on 16 pages at 320px, 390px and 1280px: no horizontal
+  overflow at any of them.
+- **Project2Excel showed its version as `project2excel-v1.0.12`.** `fetch-catalog.sh`
+  removed only a bare leading `v` from a release tag; it now also removes a `<product>-v`
+  prefix, where a digit follows.
+- **`build.sh` would stop silently** whenever the last catalogued tool had no public download:
+  the loop collecting downloads ended on a false test, and `set -e` exited on the failed
+  substitution. It went unnoticed while the last tool happened to have one.
+- **The site no longer describes itself as desktop-only.** The home page led with "Desktop
+  tools that do one job properly", and the About page claimed "every application in this
+  catalog is a native desktop program — ... two as Lightroom plugins". Neither was true: of
+  eleven applications, six are desktop, three are Lightroom Classic plugins, one is a web app
+  and one is an Android app. The headline is now "One job each, wherever the work happens",
+  and About states the actual split — five PySide6 applications and one Tauri, plus three
+  plugins, a web app and an Android app. The framework attributions were verified by code
+  search rather than assumed.
+- **A version tagged without a GitHub Release is no longer invisible.** `fetch-catalog.sh`
+  read only `releases/latest`, which returns 404 for a bare tag, so APK Finder — a production
+  application tagged `v0.20.3` — was published with no version at all, and Markdown Renderer
+  showed the right version only because the cache happened to hold it. The fetch now falls
+  back to the highest version-shaped tag and says so. Prefixed tags such as
+  `twoplugins-v1.8.1` are ignored, since they version one app inside a shared repository.
+- **Catalog values are HTML-escaped** as they enter the build. Previously every field was
+  interpolated raw, so a description containing `&` or `<` produced invalid markup, and
+  markup in a name or summary was emitted intact into `<title>`, `<h1>` and the roster —
+  verified by rebuilding with a deliberately malformed catalog row.
+- **A pipe character in a summary no longer truncates it.** The build re-packed the
+  tab-separated cache into pipe-delimited records, so a summary reading "Import | export"
+  published as "Import", silently. The build now reads tab-separated throughout.
+- `build.sh` refuses a slug containing anything but lowercase letters, digits and hyphens,
+  since a slug becomes both a filename and a URL.
+- **`--dimmer` now clears WCAG AA in both themes.** It was `#868CA4` on the light ground —
+  2.96:1, below even the large-text floor — and `#6D7699` on dark panels at 3.87:1, while
+  carrying the 11–13px metadata labels: the rail counts, the mobile roster's column labels,
+  and the aside's Version, Status, Platform, Category and License rows. Now `#646A82` and
+  `#828BAD`, measuring 4.75:1 and 5.14:1. The README's claim that every pair cleared AA was
+  wrong until this change.
+- **`make-demo.sh` runs on macOS.** `base64 -w0 <file>` is GNU syntax that BSD base64
+  rejects, so the script aborted at the first ornament, exited 64, and left a stylesheet-only
+  file containing no pages at all.
+- `make-demo.sh` derives its page list from `CATALOG.txt` instead of a hardcoded list that
+  had fallen a page behind, and its badge counts the pages it packed rather than asserting
+  a number. It packed 16 of 17 pages, omitted `privacy.html`, and claimed 18.
+- The build's success line names `privacy.html` and reports the file count. Omitting it is
+  how the README came to describe a sixteen-page site that has seventeen pages.
+
+### Removed
+- `setup-repo-metadata.sh`. Its purpose was to write the descriptions and topics that
+  `fetch-catalog.sh` read; nothing reads them now. Recoverable from git history if the
+  topics turn out to be worth maintaining for GitHub discoverability.
 
 ### Notes
 - Catalog metadata is read from each application's own repository. Where a repository has not

@@ -67,8 +67,8 @@ bash build.sh --refresh  # all three
 | --- | --- |
 | Display name, subtitle, category, platform, status, summary | `CATALOG.txt` and `tool_subtitle` in `build.sh` |
 | Lede, body copy, meta description, release box | `tool_lede`, `tool_prose`, `tool_meta_desc`, `tool_release_notes` in `build.sh`, keyed by slug |
-| Version | the highest published release tagged `<slug>-v<version>`, if the repository has one; otherwise the latest GitHub release (never one named for another catalogued app), with a leading `v` or a `<product>-v` prefix removed; failing that, the highest version-shaped git tag; failing that, the last cached value. A Lightroom plugin row takes it from `Info.lua` instead. When nothing can be fetched, the optional ninth column of `CATALOG.txt` is used, and the tool page marks it "no published release" |
-| Licence | `license.spdx_id` on GitHub; a repo with no LICENSE shows "Not stated" |
+| Version | where the ninth column of `CATALOG.txt` is `@path`, the `__version__` in that file on the repository's default branch, marked "no published release" on the tool page. Otherwise the highest published release tagged `<slug>-v<version>`, if the repository has one; otherwise the latest GitHub release (never one named for another catalogued app), with a leading `v` or a `<product>-v` prefix removed; failing that, the highest version-shaped git tag; failing that, the last cached value. A Lightroom plugin row takes it from `Info.lua` instead. When nothing can be fetched, a number typed in the ninth column is used, and the tool page marks it "no published release" |
+| Licence | `license.spdx_id` on GitHub. Where GitHub cannot identify the file (`NOASSERTION`), "Proprietary" if it says "All rights reserved" and that the software is proprietary, otherwise the last cached value; a repo with no LICENSE shows "Not stated" |
 
 One repository can publish two apps — Project2Excel and Excel2Project share one — so each
 tags its releases with its own slug, and a row reads only its own.
@@ -78,11 +78,15 @@ returns 404 for it — so `fetch-catalog.sh` falls back to the repository's tags
 highest bare `v1.2.3` tag, warning as it does so. Prefixed tags such as `twoplugins-v1.8.1`
 are ignored: they version one app inside a shared repository, not the repository itself.
 
-The optional **ninth column** is a hand-kept version for a project that publishes neither a
-release nor a tag. It is a value that can go stale, so it is used only when nothing was
-fetched, the tool page says it has no published release, and `fetch-catalog.sh` warns once a
-release or tag appears so the column can be cleared. Take it from the project's own version
-source, not from memory.
+The optional **ninth column** covers a project whose releases cannot supply the version.
+`@path/to/version.py` names the project's own version file: it is read on every fetch and wins
+over releases and tags, which is what a project whose releases lag its version needs. If the
+file cannot be read, the last cached version is kept and the fetch warns.
+
+A plain number there is a hand-kept version for a project that publishes neither a release nor
+a tag. It is a value that can go stale, so it is used only when nothing was fetched, and
+`fetch-catalog.sh` warns once a release or tag appears so the column can be cleared. Take it
+from the project's own version source, not from memory.
 
 Status is set deliberately rather than inferred. GitHub has no way to express "built and
 versioned, handed out on request", which is what most of this catalog is, so nothing can
@@ -290,7 +294,7 @@ shape rather than dropped in uniformly:
 
 | Asset | Shape | Placement | Pages |
 | --- | --- | --- | --- |
-| `bluebonnet-header-wordmark-light.png`, `-dark.png` | wide arch lettered “Bluebonnet Studios” | crowns the page head | home only |
+| `bluebonnet-header-wordmark-light.png`, `-dark.png` (and `.webp` twins) | wide arch lettered “Bluebonnet Studios” | crowns the page head | home only |
 | `bluebonnet-header.png` | wide arch, opens downward | tailpiece closing the page | Business, Web & Mobile, Lightroom |
 | `bluebonnet-footer.png` | wide symmetric garland | tailpiece closing the page | About, Privacy, Downloads, download pages, Geoscience |
 | `bluebonnet-side-left.png` | tall stem | runs down the aside column | tool pages named in `art_file` |
@@ -309,6 +313,18 @@ Assignment lives in `art_file` in `build.sh`. To change which ornament a page ge
 that case statement and rerun the build.
 
 ### Page art assets
+
+The home-page crown is also served as WebP, with the PNG as the fallback. The two `.webp`
+files are generated from the two lettered PNGs and committed because GitHub Pages serves
+the repository as it is. After changing either PNG, regenerate them with `cwebp` (1.6.0 was
+used):
+
+```bash
+for v in light dark; do
+  cwebp -q 90 -alpha_q 100 -m 6 -sharp_yuv assets/bluebonnet-header-wordmark-$v.png \
+    -o assets/bluebonnet-header-wordmark-$v.webp
+done
+```
 
 The ornaments are stored at twice their displayed width — 1280px for the crown,
 860px for the tailpiece, 380px for the column stems — which covers high-DPI displays

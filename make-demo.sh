@@ -79,6 +79,7 @@ for f in $PAGES; do
     | sed '1d;$d' \
     | sed '/<script src="theme.js">/d' \
     | sed \
+        -e "s@<source srcset=\"assets/[a-z-]*\.webp\" type=\"image/webp\" />@@g" \
         -e "s@href=\"#\([^\"]*\)\"@href=\"#go:$slug:${slug}__\1\"@g" \
         -e "s@href=\"\([A-Za-z0-9_-]*\)\.html#\([^\"]*\)\"@href=\"#go:\1:\1__\2\"@g" \
         -e "s@href=\"\([A-Za-z0-9_-]*\)\.html\"@href=\"#go:\1:\"@g" \

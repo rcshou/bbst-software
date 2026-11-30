@@ -5,7 +5,7 @@ project2excel	1.1.20	Apache-2.0
 excel2project	0.9.28	Apache-2.0
 pdf-classifier	1.2.3	Apache-2.0
 markdown-renderer	1.9.6	Apache-2.0
-ocr-bench	—	Apache-2.0
+ocr-bench	0.4.506	Apache-2.0
 vcf-duplicates	0.6.3	Apache-2.0
 bakmil-metro	—	Apache-2.0
 find-similar-photos	2.0.0	Apache-2.0
@@ -17,4 +17,4 @@ location-caption	0.3.3	MIT
 geocrawler	2.20.12	Apache-2.0
 segy-coordinate-security	0.16.1	Apache-2.0
 apk-finder	0.24.1	Apache-2.0
-cassandra-risking	0.4.3	Not stated
+cassandra-risking	0.8.15	Proprietary

@@ -12,7 +12,8 @@ trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/bin" "$work/repos"
 
 # Each fake repository is a folder under $FAKE_REPOS holding `license` (the SPDX
-# id), an optional `release` (latest release tag), an optional `releases` (every
+# id), an optional `licensetext` (the licence file GitHub serves), an optional
+# `release` (latest release tag), an optional `releases` (every
 # published release tag, one per line), an optional `tags` (one tag per line) and
 # any repository content, served base64-encoded.
 cat > "$work/bin/gh" <<'SH'
@@ -22,6 +23,7 @@ for a in "$@"; do case "$a" in repos/*) target="${a#repos/}" ;; esac; done
 jq=""; prev=""
 for a in "$@"; do [ "$prev" = "--jq" ] && jq="$a"; prev="$a"; done
 case "$target" in
+  */license)         f="$FAKE_REPOS/${target%/license}/licensetext"; [ -f "$f" ] || exit 1; base64 < "$f" | tr -d '\n' ;;
   */releases/latest) f="$FAKE_REPOS/${target%/releases/latest}/release"; [ -f "$f" ] || exit 1; cat "$f" ;;
   */releases\?*)     f="$FAKE_REPOS/${target%/releases\?*}/releases"; [ -f "$f" ] && cat "$f"; exit 0 ;;
   */tags*)           f="$FAKE_REPOS/${target%%/tags*}/tags"; [ -f "$f" ] && cat "$f"; exit 0 ;;
@@ -64,6 +66,16 @@ repo acme/shared Apache-2.0
 printf 'second-v0.9.22\nfirst-v1.9.0\nfirst-v1.10.0\n' > "$work/repos/acme/shared/releases"
 printf 'second-v0.9.22\n' > "$work/repos/acme/shared/release"
 
+# A project whose release lags its version file.
+repo acme/lagging Apache-2.0;  printf 'v0.4.3\n' > "$work/repos/acme/lagging/release"
+mkdir -p "$work/repos/acme/lagging/app"
+printf '"""Version."""\n\n__version__ = "0.8.14"\n' > "$work/repos/acme/lagging/app/version.py"
+# Licence files GitHub cannot identify.
+repo acme/closed NOASSERTION
+printf 'Copyright (c) 2026 Acme. All rights reserved.\n\nThis software and its documentation are\nproprietary to Acme.\n' > "$work/repos/acme/closed/licensetext"
+repo acme/unclear NOASSERTION
+printf 'All rights reserved. Do not remove proprietary notices.\n' > "$work/repos/acme/unclear/licensetext"
+
 {
   printf '# slug\trepo\tsubpath\tname\tcategory\tplatform\tstatus\tsummary\n'
   printf 'prefixed\tacme/prefixed\t\tP\tBusiness\tWindows\tprivate\ts\n'
@@ -79,8 +91,14 @@ printf 'second-v0.9.22\n' > "$work/repos/acme/shared/release"
   printf 'second\tacme/shared\t\tS\tBusiness\tWindows\tprivate\ts\n'
   # A third app in that repository with nothing of its own published.
   printf 'third\tacme/shared\t\tT\tBusiness\tWindows\tdev\ts\n'
+  # A "@path" ninth column reads the project's own version file.
+  printf 'lagging\tacme/lagging\t\tL\tBusiness\tWindows\tprivate\ts\t@app/version.py\r\n'
+  printf 'lost\tacme/lagging\t\tL\tBusiness\tWindows\tprivate\ts\t@app/missing.py\n'
+  printf 'closed\tacme/closed\t\tC\tBusiness\tWindows\tprivate\ts\n'
+  printf 'unclear\tacme/unclear\t\tU\tBusiness\tWindows\tprivate\ts\n'
 } > "$work/catalog.txt"
 repo acme/norelease Apache-2.0
+printf '# slug\tversion\tlicense\nlost\t0.7.0\tApache-2.0\nunclear\t1.0.0\tMIT\n' > "$work/cache.tsv"
 
 ( cd "$work" && PATH="$work/bin:$PATH" FAKE_REPOS="$work/repos" \
     CATALOG_FILE="$work/catalog.txt" CACHE_FILE="$work/cache.tsv" \
@@ -101,6 +119,13 @@ check "no warning without a release"      "1" "$(grep -q 'for unreleased' "$work
 check "own release beats sibling latest"  "1.10.0" "$(version_of first)"
 check "sibling reads its own release"     "0.9.22" "$(version_of second)"
 check "sibling release is never borrowed" "—" "$(version_of third)"
+
+licence_of () { awk -F'\t' -v s="$1" '!/^#/ && $1==s {print $3}' "$work/cache.tsv"; }
+check "version file wins over release"    "0.8.14" "$(version_of lagging)"
+check "unreadable version file keeps last" "0.7.0" "$(version_of lost)"
+check "unreadable version file is warned" "0" "$(grep -q 'app/missing.py gave no __version__' "$work/out.txt"; echo $?)"
+check "proprietary licence recognised"    "Proprietary" "$(licence_of closed)"
+check "other unidentified licence kept"   "MIT" "$(licence_of unclear)"
 
 [ "$fail" = 0 ] || cat "$work/out.txt"
 printf '%s passed, %s failed\n' "$pass" "$fail"

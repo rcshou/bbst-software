@@ -4,3 +4,4 @@
 # tree; the site is served as-is and every consumer here is LF-native.
 * text=auto eol=lf
 *.png binary
+*.webp binary

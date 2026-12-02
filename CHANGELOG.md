@@ -4,6 +4,11 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Changed
+- **Catalog refreshed:** Scientific OCR Bench 0.4.506 → 0.4.508, Geocrawler 2.20.12 →
+  2.20.23, Cassandra Risking 0.8.15 → 0.8.23; "Updated" date set to 2 December 2026. No
+  version of this site changes (none exists).
+
 ### Added
 - **A ninth `CATALOG.txt` column may name a version file** (`@path`), read from the
   project's default branch on each fetch, winning over releases and tags and marked "no

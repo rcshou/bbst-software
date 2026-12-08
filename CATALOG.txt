@@ -79,7 +79,7 @@
 project2excel	rcshou/Project2Excel		Project2Excel	Business	Windows · macOS	private	Microsoft Project files into editable Excel workbooks
 excel2project	rcshou/Project2Excel		Excel2Project	Business	Windows · macOS	private	Excel project plans, drawn Gantt charts included, into Microsoft Project files
 pdf-classifier	rcshou/PDF_classifier		PDF Classifier	Business	Windows	private	Routes PDFs by text-layer quality before anyone pays for OCR
-markdown-renderer	rcshou/md-reader_tauri		Markdown Renderer	Business	Windows · macOS	private	Markdown preview, linting and export with real tables and math
+markdown-renderer	rcshou/md-reader_tauri		Markdown Renderer	Business	Windows	private	Markdown preview, linting and export with real tables and math
 ocr-bench	rcshou/OCR_bench		Scientific OCR Bench	Business	Windows · GPU	dev	Turns scientific PDFs into checked, structured text with the OCR engine you choose	@ocr_bench/version.py
 vcf-duplicates	rcshou/VCF_Contact_duplicates		VCF Duplicates	Business	Windows · macOS	dev	Finds and merges duplicate contacts in .vcf files, and tidies the rest
 bakmil-metro	rcshou/Bakmill_PWA		Bakmil Metro Schedule	Web & Mobile	Web	released	Next-departure times for the Bakmil metro shuttle in Baku	0.6.1

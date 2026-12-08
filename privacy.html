@@ -44,7 +44,7 @@
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 28 November 2026. This policy covers every application listed in this
+        <p>Effective 8 December 2026. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -72,7 +72,7 @@
            appear at all, they are values already stored inside the files you chose to process —
            the position a camera recorded in a photograph, or the survey geometry inside a seismic
            file — never a reading of where you are.</p>
-        <p>Seven of the seventeen applications do contact a network, for reasons named below. Each is
+        <p>Eight of the seventeen applications do contact a network, for reasons named below. Each is
            listed rather than glossed over.</p>
 
         <h2>What each application does with the network</h2>
@@ -81,7 +81,6 @@
           <tbody>
             <tr><td>Project2Excel</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Excel2Project</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Markdown Renderer</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>VCF Duplicates</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Find Similar Photos for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Photo Statistics for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
@@ -91,6 +90,7 @@
             <tr><td>Cassandra Risking</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>PDF Classifier</td><td>Checks for application updates only</td></tr>
             <tr><td>Geocrawler</td><td>Checks for application updates only</td></tr>
+            <tr><td>Markdown Renderer</td><td>Downloads its diagram library once, when you agree</td></tr>
             <tr><td>SEG-Y Coordinate Security</td><td>Optional map tiles, off until you enable them</td></tr>
             <tr><td>Location Caption Assistant for Lightroom</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
@@ -130,12 +130,22 @@
            under Microsoft's own privacy practices; the publisher receives only the aggregate
            acquisition statistics the Store provides.</p>
 
-        <h2>The seven applications that contact a network</h2>
+        <h2>The eight applications that contact a network</h2>
         <h3>PDF Classifier and Geocrawler — update checks</h3>
         <p>Both can check whether a newer version exists, against a local network share first and
            a public release channel second. The check sends nothing about you or your documents.
            A downloaded package is never executed before its checksum has been verified, and
            nothing installs without your explicit confirmation.</p>
+
+        <h3>Markdown Renderer — its diagram library, once</h3>
+        <p>Markdown Renderer does not include Mermaid, the library that draws diagrams. When a
+           document contains one, the app offers to download it and asks before it does: one
+           file of about 3.6&nbsp;MB from <code>cdn.jsdelivr.net</code>, checked against a
+           recorded fingerprint before it is kept and again before each use. It is needed once.
+           The download service sees your IP address and what is fetched; nothing about you or
+           your documents is sent. The app is allowed to contact no other address: web images in
+           a document are blocked, and a web link you click opens in your own browser. Without
+           the download, diagrams are shown as their source text.</p>
 
         <h3>SEG-Y Coordinate Security — optional map tiles</h3>
         <p>The geometry view can draw a background map using public OpenStreetMap tiles.

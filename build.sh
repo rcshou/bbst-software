@@ -609,10 +609,12 @@ HTML
     ;;
     markdown-renderer) cat <<'HTML'
           <ul>
-            <li><b>Table and figure captions.</b> <code>Table:</code> and <code>Figure:</code> captions are recognised, rendered, and checked in the diagnostics.</li>
-            <li><b>A native desktop menu</b> for Open, Export, Search, Cleanup, Full Check, Preferences and Help, with more reliable recent-files handling.</li>
-            <li><b>Toolbar buttons stay put</b> when the window is resized, and the first click on an inactive macOS window now registers.</li>
-            <li><b>More openable file types</b> &mdash; <code>.mdown</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mdwn</code> and <code>.txt</code>.</li>
+            <li><b>Tabs.</b> Each document opens in its own tab and keeps its place, history, check results and unsaved fixes.</li>
+            <li><b>A folder sidebar.</b> <b>File &gt; Open Folder</b> lists a folder&rsquo;s Markdown and text files to open. It only browses.</li>
+            <li><b>Cleanup changes only the lines that need it</b>, and exporting as Markdown keeps your text exactly as it is.</li>
+            <li><b>Diagrams.</b> Mermaid diagrams are drawn once you let the app download Mermaid, which it asks about the first time a document has one.</li>
+            <li><b>Word and PDF export.</b> Formulas in a Word export open as Word equations, and <b>File &gt; Export as PDF</b> writes the PDF directly.</li>
+            <li><b>Spell checking</b> in the source view.</li>
           </ul>
 HTML
     ;;
@@ -624,7 +626,7 @@ tool_meta_desc () {
     project2excel) printf 'Convert Microsoft Project .mpp files into editable Excel workbooks — drawn Gantt chart, task data, resources, assignments and relations — on a machine that has never had Project installed.' ;;
     pdf-classifier) printf 'Classify PDFs by the real quality of their text layer and get a per-page OCR routing decision, before spending anything on OCR.' ;;
     excel2project) printf 'Convert project plans kept in Excel — Project2Excel exports, drawn or colour-shaded Gantt charts, marked grids — into files Microsoft Project can open.' ;;
-    markdown-renderer) printf 'A desktop Markdown viewer with accurate tables, KaTeX maths, a full portability check, non-destructive cleanup and self-contained HTML export.' ;;
+    markdown-renderer) printf 'A desktop Markdown viewer and checker with KaTeX maths, diagrams, a full portability check, cleanup that changes only faulty lines, and HTML, Word and PDF export.' ;;
     bakmil-metro) printf 'Next-departure times for the Bakmil to Nərimanov metro shuttle in Baku, in a web app that opens instantly and needs no account.' ;;
     apk-finder) printf 'Find, compatibility-check and install Android apps on devices with no Google Play Services — built for Chinese-market car head units, degoogled phones and custom ROMs.' ;;
     find-similar-photos) printf 'A Lightroom Classic plugin that groups visually similar photographs in a selection into collections, comparing colour histograms checked against coarse image structure.' ;;
@@ -742,32 +744,38 @@ markdown-renderer) cat <<'HTML'
 <p>Markdown Renderer is a viewer that shows the document accurately, and then goes a step further: it examines the source and reports what is likely to break elsewhere, and why. The aim is not just to display the output, but to explain the difference between what you wrote and what another renderer will make of it.</p>
 
 <h2>Reading a document</h2>
-<p>Full Markdown rendering through markdown-it-py, with intelligent table handling — Auto, Markdown or HTML render modes, and per-table diagnostics explaining which was chosen and why. KaTeX renders both inline and display maths. A sidebar table of contents scrolls to any heading, live search highlights matches as you type, zoom runs from 50 to 200% and persists between sessions, and local images resolve properly. Parser profiles — Strict, GFM, Document — change how the backend actually parses, not merely how it complains.</p>
+<p>Full Markdown rendering through markdown-it, with KaTeX for inline and display maths, highlighted code, GFM alerts and admonitions, and Mermaid diagrams. Parser profiles — Strict, GFM, Document — change how the document is actually parsed, not merely how the app complains about it.</p>
+<p>Each document opens in its own tab, which keeps its reading place, its Back and Forward history and its check results. A link to another Markdown file opens it in the app, at the linked heading. A sidebar table of contents highlights the section you are reading, Find highlights matches and steps through them, zoom runs from 50 to 200% and persists between sessions, and local images resolve properly. When another editor saves the file, the preview reloads and keeps your place. <strong>File &gt; Open Folder</strong> adds a sidebar listing a folder&rsquo;s Markdown and text files; it only browses.</p>
 
 <h2>The full check</h2>
-<p>Beyond preview, the app can audit a document for the things that make Markdown travel badly:</p>
+<p>Some checks run every time a document opens: missing images, broken relative links, unclosed blocks and missing reference definitions are listed with their line straight away. The full check goes further, into the things that make Markdown travel badly:</p>
 <ul>
   <li><strong>Flavor and portability</strong> — superscripts, footnotes, task lists, strikethrough, definition lists, admonitions, custom heading IDs, TeX-style maths delimiters.</li>
   <li><strong>Structure</strong> — multiple H1s, repeated heading text, skipped heading levels, heading markers missing their space.</li>
   <li><strong>Lists</strong> — suspicious indentation, mixed markers, missing spaces, and Unicode bullets that look like lists but are not.</li>
   <li><strong>Links and footnotes</strong> — missing, duplicate and unused definitions; malformed inline link and image syntax.</li>
   <li><strong>Code and malformed source</strong> — unclosed fences, and the other cases where one broken block quietly swallows the rest of the file.</li>
-  <li><strong>Tables</strong> — raw HTML tables, suspicious pipe structure, and tables complex enough to require HTML rather than a portable pipe form.</li>
+  <li><strong>Tables</strong> — raw HTML tables and suspicious pipe-table structure.</li>
+  <li><strong>Raw HTML</strong> — risky tags, and inline attributes that many hosts strip.</li>
   <li><strong>Encoding and copied text</strong> — invisible Unicode characters and the wrapping patterns that PDF, OCR, email and chat-copy workflows leave behind.</li>
 </ul>
 
 <h2>Cleanup that does not overwrite anything</h2>
-<p>Cleanup runs in two layers. A safe pass always runs, reparsing the document and writing it back in a consistent layout for headings, lists, blocks and tables. On top of that, a conservative set of optional fixes maps directly to diagnostics the check already reported — heading markers missing a space, list markers missing a space, fake Unicode bullets, invisible spacing characters.</p>
-<p>Crucially, cleanup does not touch the file on disk. It updates the preview and the in-memory document so you can read the result first, with a summary in the lower pane and a saveable cleanup log. If you want to keep it, you export it. If cleanup or repair changes exist only in memory, the app asks before you open another document or quit.</p>
+<p>Cleanup changes only the lines that need one of the fixes you select — heading and list markers missing their space, fake Unicode bullets, invisible spacing and control characters, trailing spaces, repeated blank lines and a few consistency fixes. It does not reformat the rest of the document, and it leaves code, maths, raw HTML and front matter as written. Apart from the marker and bullet repairs, which exist to change the rendering, a fix that would alter how the document renders is skipped and listed instead. A separate repair handles simple mojibake — text garbled by being decoded with the wrong encoding — and lists every line it changed.</p>
+<p>Neither touches the file on disk. They update the preview and the in-memory document so you can read the result first, with a summary in the lower pane and a saveable cleanup log. If you want to keep it, you save or export it. If changes exist only in memory, the app asks before you close the tab, follow a link or quit.</p>
+
+<h2>Handing it on</h2>
+<p>Export as Markdown writes the text exactly as it is. Export as HTML writes a single self-contained file with the maths already rendered and local images embedded. Export as Word turns formulas into Word equations, and Export as PDF writes a PDF directly. Printing always uses the light palette, so a dark preview prints as dark text on white.</p>
 
 <h2>Guardrails</h2>
-<p>Large documents raise a warning, expensive automatic resource checks are skipped, and files above the safe open limit are blocked rather than allowed to hang the window. Raw HTML in the source is sanitized before both preview and HTML export, so a document from somewhere else cannot execute anything.</p>
+<p>Large documents raise a warning, expensive automatic resource checks are skipped, and files above the safe open limit are blocked rather than allowed to hang the window. Raw HTML in the source is sanitized before preview and export, links never run programs, and web images are blocked, so a document from somewhere else cannot execute anything or quietly load anything. Saving keeps the file&rsquo;s encoding, byte order mark and line endings, and asks first if the file changed on disk.</p>
+<p>The app goes to the internet for one thing only: Mermaid, the library that draws diagrams. It is not included, and the app asks before downloading it — about 3.6&nbsp;MB, once, checked before use. Without it, diagrams are shown as their source text.</p>
 
 <h2>What it does not do</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Being a Markdown editor.</strong> There is a source edit mode with formatting buttons and save-back, but the app is built around reading and checking a document rather than authoring one from scratch.</p>
-  <p><strong>Guessing silently.</strong> Where a table or a construct is ambiguous, the diagnostics panel says which interpretation was used and what made it choose that — so a surprising render is explainable rather than mysterious.</p>
+  <p><strong>Being a Markdown editor.</strong> Edit and Split views, with spell checking and a few formatting buttons, are there to correct the problems the checks find. There is no formatted editing, no new-document command and no file management. To write, use an editor: the preview here reloads when it saves.</p>
+  <p><strong>Reformatting your file.</strong> Cleanup touches only the lines with a problem, and exporting as Markdown writes your text unchanged, so a fix never arrives with a page of unrelated changes.</p>
 </div>
 HTML
 ;;
@@ -1314,7 +1322,10 @@ HTML
 # for network use and none was found; the Scientific OCR Bench 0.4.489 source
 # was read for what it contacts. The Bakmil web app's source was searched for
 # requests the same day, as were the Python lines added up to Excel2Project
-# 0.9.28 and Project2Excel 1.1.20.
+# 0.9.28 and Project2Excel 1.1.20. On 2026-12-08 the Markdown Renderer 2.1.0
+# source was read for what it contacts: only the pinned Mermaid file on
+# cdn.jsdelivr.net, after the user agrees, which its content security policy
+# names as the one outside host.
 # The per-application network table is the part that must stay true.
 privacy_page () {
   page_open "Privacy — Bluebonnet Studios" \
@@ -1326,7 +1337,7 @@ cat <<'HTML'
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 28 November 2026. This policy covers every application listed in this
+        <p>Effective 8 December 2026. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -1348,7 +1359,7 @@ cat <<'HTML'
            appear at all, they are values already stored inside the files you chose to process —
            the position a camera recorded in a photograph, or the survey geometry inside a seismic
            file — never a reading of where you are.</p>
-        <p>Seven of the seventeen applications do contact a network, for reasons named below. Each is
+        <p>Eight of the seventeen applications do contact a network, for reasons named below. Each is
            listed rather than glossed over.</p>
 
         <h2>What each application does with the network</h2>
@@ -1357,7 +1368,6 @@ cat <<'HTML'
           <tbody>
             <tr><td>Project2Excel</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Excel2Project</td><td><strong>None.</strong> Runs fully offline</td></tr>
-            <tr><td>Markdown Renderer</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>VCF Duplicates</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Find Similar Photos for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>Photo Statistics for Lightroom</td><td><strong>None.</strong> Runs fully offline</td></tr>
@@ -1367,6 +1377,7 @@ cat <<'HTML'
             <tr><td>Cassandra Risking</td><td><strong>None.</strong> Runs fully offline</td></tr>
             <tr><td>PDF Classifier</td><td>Checks for application updates only</td></tr>
             <tr><td>Geocrawler</td><td>Checks for application updates only</td></tr>
+            <tr><td>Markdown Renderer</td><td>Downloads its diagram library once, when you agree</td></tr>
             <tr><td>SEG-Y Coordinate Security</td><td>Optional map tiles, off until you enable them</td></tr>
             <tr><td>Location Caption Assistant for Lightroom</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
@@ -1408,12 +1419,22 @@ cat <<'HTML'
            under Microsoft's own privacy practices; the publisher receives only the aggregate
            acquisition statistics the Store provides.</p>
 
-        <h2>The seven applications that contact a network</h2>
+        <h2>The eight applications that contact a network</h2>
         <h3>PDF Classifier and Geocrawler — update checks</h3>
         <p>Both can check whether a newer version exists, against a local network share first and
            a public release channel second. The check sends nothing about you or your documents.
            A downloaded package is never executed before its checksum has been verified, and
            nothing installs without your explicit confirmation.</p>
+
+        <h3>Markdown Renderer — its diagram library, once</h3>
+        <p>Markdown Renderer does not include Mermaid, the library that draws diagrams. When a
+           document contains one, the app offers to download it and asks before it does: one
+           file of about 3.6&nbsp;MB from <code>cdn.jsdelivr.net</code>, checked against a
+           recorded fingerprint before it is kept and again before each use. It is needed once.
+           The download service sees your IP address and what is fetched; nothing about you or
+           your documents is sent. The app is allowed to contact no other address: web images in
+           a document are blocked, and a web link you click opens in your own browser. Without
+           the download, diagrams are shown as their source text.</p>
 
         <h3>SEG-Y Coordinate Security — optional map tiles</h3>
         <p>The geometry view can draw a background map using public OpenStreetMap tiles.

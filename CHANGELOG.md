@@ -9,6 +9,15 @@ All notable changes to the public catalog site are recorded here.
   Markdown Renderer 1.9.6 → 2.1.0, Scientific OCR Bench 0.4.508 → 0.4.524, Geocrawler
   2.20.23 → 2.20.29; "Updated" date set to 8 December 2026. No version of this site changes
   (none exists).
+- **Markdown Renderer page rewritten for 2.x**, checked against the 2.1.0 source, user
+  guide and release notes: tabs, the folder sidebar, diagrams, Word and PDF export, and
+  cleanup that changes only faulty lines replace the table render modes, the re-layout pass
+  and the "native menu" notes that 2.0 removed or superseded. Platform now Windows only:
+  no 2.x release has a macOS build, and each says macOS is untested.
+- **Privacy policy:** Markdown Renderer is no longer listed as fully offline. Since 2.0 it
+  downloads the Mermaid diagram library from `cdn.jsdelivr.net` once, after asking; it now
+  has its own section, eight applications are counted as contacting a network, and the
+  policy's effective date moves to 8 December 2026.
 - **Catalog refreshed:** Scientific OCR Bench 0.4.506 → 0.4.508, Geocrawler 2.20.12 →
   2.20.23, Cassandra Risking 0.8.15 → 0.8.23; "Updated" date set to 2 December 2026. No
   version of this site changes (none exists).

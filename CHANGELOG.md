@@ -4,6 +4,12 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Fixed
+- **`fetch-catalog.sh` on Windows:** the proprietary-licence check used `grep -iF`, which
+  aborts in the GNU grep 3.0 shipped with Git for Windows, so a closed-source application
+  showed "Not stated" instead of "Proprietary" and its test failed. It now uses `grep -qi`
+  with the same phrase. No version changes (none exists).
+
 ### Changed
 - **Catalog refreshed:** Project2Excel 1.1.20 → 1.1.21, Excel2Project 0.9.28 → 0.9.30,
   Markdown Renderer 1.9.6 → 2.1.0, Scientific OCR Bench 0.4.508 → 0.4.524, Geocrawler

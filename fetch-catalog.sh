@@ -45,7 +45,8 @@ declares_proprietary () {  # repo
   local text
   text="$(gh api "repos/$1/license" --jq '.content' 2>/dev/null | base64 -d 2>/dev/null \
           | tr -s '[:space:]' ' ')"
-  printf '%s' "$text" | grep -qiF 'all rights reserved' \
+  # Not -iF: that pair aborts in the GNU grep 3.0 shipped with Git for Windows.
+  printf '%s' "$text" | grep -qi 'all rights reserved' \
     && printf '%s' "$text" | grep -qiE '(is|are) proprietary'
 }
 

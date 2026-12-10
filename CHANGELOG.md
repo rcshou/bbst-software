@@ -11,6 +11,11 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Changed
+- **Catalog refreshed:** Scientific OCR Bench 0.4.526 → 0.4.529, read from the repository's
+  version file (it has no release). The page text was checked against the four commits since
+  0.4.526: they add formula-scoring tools, tests and design notes for the project's own
+  benchmark and move no existing figure, and the page makes no claim about them, so only the
+  version number changed. No version of this site changes (none exists).
 - **Markdown Renderer page checked against 2.1.2** (2.1.1 was never released): the page no
   longer says the app has formatting buttons, which 2.1.2 removed, and describes the Source
   and Split views and the Save button instead. The "What's new" box gains a line for the

@@ -10,6 +10,16 @@ All notable changes to the public catalog site are recorded here.
   showed "Not stated" instead of "Proprietary" and its test failed. It now uses `grep -qi`
   with the same phrase. No version changes (none exists).
 
+### Added
+- **Search discoverability:** every page now names its own address with a canonical link and
+  Open Graph tags, and the build writes `sitemap.xml` (every page, no per-page dates) and
+  `robots.txt` (allows everything, names the sitemap) from one `SITE_URL`, which a test
+  checks against `CNAME`. Tool page titles now say what the tool does, for example
+  "Project2Excel — Convert Microsoft Project .mpp files to Excel", from `tool_title_phrase`
+  in `build.sh`; each restates the page's own description. Structured data was left out: it
+  needs an inline script block, which the site's policy forbids and which brings no search
+  feature without ratings or reviews. No version of this site changes (none exists).
+
 ### Changed
 - **Catalog refreshed:** Scientific OCR Bench 0.4.526 → 0.4.529, read from the repository's
   version file (it has no release). The page text was checked against the four commits since

@@ -22,6 +22,8 @@ cp "$ROOT/build.sh" "$work/"
   printf 'sourced\tacme/d\t\tSourced Tool\tBusiness\tWindows\tdev\tA tool\t@app/version.py\n'
   # A version file not yet fetched: a dash, never the path.
   printf 'unfetched\tacme/e\t\tUnfetched Tool\tBusiness\tWindows\tdev\tA tool\t@app/version.py\n'
+  # A tool with a search-title phrase in build.sh: the title says what it does.
+  printf 'apk-finder\tacme/f\t\tAPK Finder\tWeb & Mobile\tAndroid\tdev\tA tool\n'
 } > "$work/CATALOG.txt"
 printf '# slug\tversion\tlicense\nfetched\t2.0.0\tApache-2.0\nauthored\t—\tApache-2.0\nbare\t—\tNot stated\nsourced\t0.8.14\tProprietary\n' > "$work/catalog-cache.tsv"
 printf '# slug\tversion\n' > "$work/downloads-cache.tsv"
@@ -51,6 +53,25 @@ check "every page carries the CSP"            0   "$(grep -L 'http-equiv="Conten
 check "no page loads a third-party font"      0   "$(grep -l 'fonts.googleapis\|fonts.gstatic' "$work"/*.html | wc -l | tr -d ' ')"
 check "no inline script"                      0   "$(grep -l '<script>' "$work"/*.html | wc -l | tr -d ' ')"
 check "section labels are headings"           0   "$(grep -l '<p class="section-label">' "$work"/*.html | wc -l | tr -d ' ')"
+
+# Discoverability: every page names its own address, the sitemap lists exactly the
+# pages that exist, and robots.txt points at it.
+site="$(sed -n 's/^SITE_URL="\(.*\)"$/\1/p' "$ROOT/build.sh")"
+check "SITE_URL matches CNAME"                "https://$(tr -d '\r\n' < "$ROOT/CNAME")" "$site"
+check "every page has a canonical link"       0   "$(grep -L '<link rel="canonical" href="' "$work"/*.html | wc -l | tr -d ' ')"
+check "every page's og:url equals its canonical" 0 "$(for f in "$work"/*.html; do
+  [ "$(sed -n 's/.*<link rel="canonical" href="\([^"]*\)".*/\1/p' "$f")" = "$(sed -n 's/.*<meta property="og:url" content="\([^"]*\)".*/\1/p' "$f")" ] || echo "$f"; done | wc -l | tr -d ' ')"
+check "home page canonical is the site root"  yes "$(has index.html "<link rel=\"canonical\" href=\"$site/\" />")"
+check "tool page canonical names its file"    yes "$(has fetched.html "<link rel=\"canonical\" href=\"$site/fetched.html\" />")"
+check "sitemap lists every page once"         "$(ls "$work"/*.html | wc -l | tr -d ' ')" "$(grep -c '<loc>' "$work/sitemap.xml")"
+check "sitemap lists a tool page"             yes "$(has sitemap.xml "<loc>$site/fetched.html</loc>")"
+check "sitemap lists the home page as the root" yes "$(has sitemap.xml "<loc>$site/</loc>")"
+check "sitemap names no page that is missing" ""  "$(sed -n 's|.*<loc>'"$site"'/\(.*\)</loc>.*|\1|p' "$work/sitemap.xml" | while read -r f; do [ -z "$f" ] || [ -f "$work/$f" ] || printf '%s ' "$f"; done)"
+check "robots.txt names the sitemap"          yes "$(has robots.txt "Sitemap: $site/sitemap.xml")"
+check "a tool with a phrase titles itself by what it does" yes "$(has apk-finder.html '<title>APK Finder — Install Android apps without Google Play Services</title>')"
+check "a tool without a phrase keeps the plain title"      yes "$(has fetched.html '<title>Fetched Tool — Bluebonnet Studios</title>')"
+check "no page title runs past 70 characters" 0 "$(for f in "$work"/*.html; do sed -n 's/.*<title>\(.*\)<\/title>.*/\1/p' "$f" | awk 'length($0)>70'; done | wc -l | tr -d ' ')"
+check "robots.txt blocks nothing"             0   "$(grep -ci 'disallow' "$work/robots.txt")"
 
 [ "$fail" = 0 ] || cat "$work/out.txt"
 printf '%s passed, %s failed\n' "$pass" "$fail"

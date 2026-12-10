@@ -8,6 +8,10 @@ UPDATED="2026-12-10"
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
 REPO="https://github.com/rcshou/bbst-software"
+# The public address of the site, with no trailing slash. It must match CNAME
+# (tests/build.test.sh checks); canonical links, the sitemap and robots.txt are
+# built from it.
+SITE_URL="https://dev.bbst.us"
 CONTACT_EMAIL="dev@bbst.us"
 
 # GitHub Pages cannot send response headers, so the policy travels in a meta
@@ -154,8 +158,16 @@ download_doc () {  # slug | notes|readme|guide
 }
 
 # --- shared shell ------------------------------------------------------------
-page_open () {  # title | description | nav-current
-  local title="$1" desc="$2" navcur="${3:-}"
+# The address a page is meant to be found at. The home page is the site root;
+# GitHub Pages serves it there and at /index.html, and search engines are told
+# which one to keep.
+page_url () {  # file
+  if [ "$1" = "index.html" ]; then printf '%s/' "$SITE_URL"; else printf '%s/%s' "$SITE_URL" "$1"; fi
+}
+
+page_open () {  # title | description | nav-current | file
+  local title="$1" desc="$2" navcur="${3:-}" url
+  url="$(page_url "$4")"
   local catmark="" aboutmark="" dlmark=""
   [ "$navcur" = "catalog" ] && catmark=' aria-current="page"'
   [ "$navcur" = "about" ] && aboutmark=' aria-current="page"'
@@ -169,6 +181,12 @@ cat <<HTML
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>$title</title>
   <meta name="description" content="$desc" />
+  <link rel="canonical" href="$url" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="$title" />
+  <meta property="og:description" content="$desc" />
+  <meta property="og:url" content="$url" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme-init.js"></script>
@@ -426,7 +444,11 @@ tool_page () {  # slug
   local cpage cl
   cpage="$(cat_page "$cat")"; cl="$(cat_label "$cat")"
 
-  page_open "$name — Bluebonnet Studios" "$(tool_meta_desc "$slug")" ""
+  local tphrase ttitle
+  tphrase="$(tool_title_phrase "$slug")"
+  ttitle="$name — Bluebonnet Studios"
+  [ -n "$tphrase" ] && ttitle="$name — $tphrase"
+  page_open "$ttitle" "$(tool_meta_desc "$slug")" "" "$slug.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -641,6 +663,33 @@ tool_meta_desc () {
     geocrawler) printf 'Audit a subsurface data repository: catalog SEG-Y and LAS files, read their headers, detect coordinate systems, find duplicates, and export the result to Excel.' ;;
     segy-coordinate-security) printf 'Audit, sanitize and independently verify SEG-Y files before sharing them, replacing map coordinates with one consistent local grid while preserving line geometry.' ;;
     cassandra-risking) printf 'Geological chance-of-success risking for exploration prospects, keeping the evidence and reviewer context attached to every number.' ;;
+  esac
+}
+
+# What the tool does, in the words someone with the problem would type. It follows
+# the name in the page title, which is what a search result shows as its
+# headline. Each phrase restates something tool_meta_desc already says; keep it
+# short, because a title past about 60 characters is cut off in results. A tool
+# without one keeps the plain "Name — Bluebonnet Studios" title.
+tool_title_phrase () {  # slug
+  case "$1" in
+    project2excel) printf 'Convert Microsoft Project .mpp files to Excel' ;;
+    excel2project) printf 'Excel plan to Microsoft Project file' ;;
+    pdf-classifier) printf 'Find which PDF pages need OCR' ;;
+    markdown-renderer) printf 'Markdown viewer and portability checker' ;;
+    ocr-bench) printf 'OCR for scientific PDFs' ;;
+    vcf-duplicates) printf 'Merge duplicate contacts in .vcf files' ;;
+    bakmil-metro) printf 'Next Bakmil metro shuttle in Baku' ;;
+    find-similar-photos) printf 'Group similar photos' ;;
+    photo-statistics) printf 'Flag broken HEIC files' ;;
+    capture-year-check) printf 'Find misfiled photos' ;;
+    restore-missing-photos) printf 'Find lost files' ;;
+    face-assistant) printf 'Offline face recognition for Mac' ;;
+    location-caption) printf 'GPS landmark captions' ;;
+    geocrawler) printf 'Catalog SEG-Y and LAS files' ;;
+    segy-coordinate-security) printf 'Replace SEG-Y coordinates' ;;
+    apk-finder) printf 'Install Android apps without Google Play Services' ;;
+    cassandra-risking) printf 'Chance-of-success risking for prospects' ;;
   esac
 }
 
@@ -1251,7 +1300,7 @@ category_page () {  # category
   intro="$(printf '%s' "$info" | cut -d'|' -f2)"
   meta="$(printf '%s' "$info" | cut -d'|' -f3)"
 
-  page_open "$label — Bluebonnet Studios" "$meta" ""
+  page_open "$label — Bluebonnet Studios" "$meta" "" "$page"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1331,7 +1380,7 @@ HTML
 privacy_page () {
   page_open "Privacy — Bluebonnet Studios" \
     "How Bluebonnet Studios software handles your data: what stays on your device, what touches a network, and what the publisher receives." \
-    ""
+    "" "privacy.html"
 cat <<'HTML'
   <div class="page-head">
     <div class="page-head-inner">
@@ -1544,7 +1593,7 @@ HTML
 about_page () {
   page_open "About — Bluebonnet Studios" \
     "Bluebonnet Studios builds small, precise tools for document workflows, photo catalogs, subsurface data and devices without Google services." \
-    "about"
+    "about" "about.html"
 cat <<'HTML'
   <div class="page-head">
     <div class="page-head-inner">
@@ -1683,7 +1732,7 @@ downloads_page () {
 
   page_open "Downloads — Bluebonnet Studios" \
     "Published builds of Bluebonnet Studios software, with the SHA-256 checksum of every file." \
-    "downloads"
+    "downloads" "downloads.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1765,7 +1814,7 @@ download_page () {  # slug
 
   page_open "Download $name $ver — Bluebonnet Studios" \
     "Download $name $ver: files with SHA-256 checksums, release notes, README and user guide." \
-    "downloads"
+    "downloads" "download-$slug.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1873,7 +1922,7 @@ category_panels () {
 index_page () {
   page_open "Bluebonnet Studios — Software Catalog" \
     "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." \
-    "catalog"
+    "catalog" "index.html"
 cat <<HTML
   <div class="page-head">
 $(art index crown)
@@ -1976,6 +2025,21 @@ done
 for slug in $DOWNLOAD_SLUGS; do
   download_page "$slug" > "download-$slug.html"
 done
+# robots.txt and sitemap.xml are generated here so they cannot drift from the
+# pages: the sitemap lists exactly the pages this build writes. No <lastmod> is
+# given, because the catalog has one "updated" date, not one per page, and a
+# date that is wrong teaches search engines to ignore the field.
+printf 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' "$SITE_URL" > robots.txt
+{
+  printf '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+  {
+    printf '%s\n' index.html about.html privacy.html downloads.html
+    printf '%s\n' "$CATEGORIES" | while IFS='|' read -r c page label; do printf '%s\n' "$page"; done
+    printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug rest; do [ -n "$slug" ] && printf '%s.html\n' "$slug"; done
+    for slug in $DOWNLOAD_SLUGS; do printf 'download-%s.html\n' "$slug"; done
+  } | while read -r f; do printf '  <url><loc>%s</loc></url>\n' "$(page_url "$f")"; done
+  printf '</urlset>\n'
+} > sitemap.xml
 # A download page whose tool no longer has a download would keep offering a
 # withdrawn release, so it goes. Only pages this build generates are touched.
 for f in download-*.html; do

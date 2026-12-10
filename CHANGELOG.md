@@ -11,6 +11,10 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Changed
+- **Catalog refreshed again:** Project2Excel 1.1.21 → 1.1.25, Excel2Project 0.9.30 → 0.9.36,
+  Markdown Renderer 2.1.0 → 2.1.2, Scientific OCR Bench 0.4.524 → 0.4.526; "Updated" date set
+  to 9 December 2026. Only version numbers moved; page text was not re-checked against these
+  releases. No version of this site changes (none exists).
 - **Catalog refreshed:** Project2Excel 1.1.20 → 1.1.21, Excel2Project 0.9.28 → 0.9.30,
   Markdown Renderer 1.9.6 → 2.1.0, Scientific OCR Bench 0.4.508 → 0.4.524, Geocrawler
   2.20.23 → 2.20.29; "Updated" date set to 8 December 2026. No version of this site changes

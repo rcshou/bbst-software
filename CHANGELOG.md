@@ -11,6 +11,11 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Changed
+- **Markdown Renderer page checked against 2.1.2** (2.1.1 was never released): the page no
+  longer says the app has formatting buttons, which 2.1.2 removed, and describes the Source
+  and Split views and the Save button instead. The "What's new" box gains a line for the
+  2.1.2 interface changes. "Updated" date set to 10 December 2026. No version of this site
+  changes (none exists).
 - **Catalog refreshed again:** Project2Excel 1.1.21 → 1.1.25, Excel2Project 0.9.30 → 0.9.36,
   Markdown Renderer 2.1.0 → 2.1.2, Scientific OCR Bench 0.4.524 → 0.4.526; "Updated" date set
   to 9 December 2026. Only version numbers moved; page text was not re-checked against these

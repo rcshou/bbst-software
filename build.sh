@@ -3,7 +3,7 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-12-09"
+UPDATED="2026-12-10"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
@@ -609,6 +609,7 @@ HTML
     ;;
     markdown-renderer) cat <<'HTML'
           <ul>
+            <li><b>A clearer window.</b> Dialogs open over a dimmed background, Theme and Zoom are in the <b>Options</b> menu, the findings panel is called <b>Issues</b>, and a document that cannot be opened says what went wrong and offers <b>Try Again</b> and <b>Open Log Folder</b>. Edit mode is now <b>Source</b>, without formatting buttons.</li>
             <li><b>Tabs.</b> Each document opens in its own tab and keeps its place, history, check results and unsaved fixes.</li>
             <li><b>A folder sidebar.</b> <b>File &gt; Open Folder</b> lists a folder&rsquo;s Markdown and text files to open. It only browses.</li>
             <li><b>Cleanup changes only the lines that need it</b>, and exporting as Markdown keeps your text exactly as it is.</li>
@@ -774,7 +775,7 @@ markdown-renderer) cat <<'HTML'
 <h2>What it does not do</h2>
 <div class="compare">
   <p class="compare-label">Instead of</p>
-  <p><strong>Being a Markdown editor.</strong> Edit and Split views, with spell checking and a few formatting buttons, are there to correct the problems the checks find. There is no formatted editing, no new-document command and no file management. To write, use an editor: the preview here reloads when it saves.</p>
+  <p><strong>Being a Markdown editor.</strong> The Source and Split views, with spell checking and a Save button, are there to correct the problems the checks find. There is no formatted editing, no new-document command and no file management. To write, use an editor: the preview here reloads when it saves.</p>
   <p><strong>Reformatting your file.</strong> Cleanup touches only the lines with a problem, and exporting as Markdown writes your text unchanged, so a fix never arrives with a page of unrelated changes.</p>
 </div>
 HTML

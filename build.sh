@@ -3,7 +3,7 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-12-08"
+UPDATED="2026-12-09"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.

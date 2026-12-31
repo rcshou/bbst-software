@@ -3,7 +3,7 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-12-10"
+UPDATED="2026-12-31"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
@@ -861,6 +861,9 @@ apk-finder) cat <<'HTML'
 <h2>Searching several sources at once</h2>
 <p>It searches F-Droid, IzzyOnDroid and APKPure together, merging results for the same app into a single card so you compare versions rather than hunt across three interfaces. Each source can be switched off independently in Settings if you would rather not use it.</p>
 
+<h2>Keeping apps up to date</h2>
+<p>The Updates screen lists apps you installed that have a newer compatible version in the sources you have enabled. It checks only when you open it. APK Finder can also download and install its own new versions, for devices without a browser.</p>
+
 <h2>Compatibility, checked twice</h2>
 <p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is <strong>authoritative</strong>, run against the actual downloaded APK and checked against your real Android version, CPU architecture, hardware features and system libraries.</p>
 
@@ -868,7 +871,7 @@ apk-finder) cat <<'HTML'
 <p>This is the part built specifically for devices without Google. A downloaded APK&rsquo;s manifest is checked for references to Play Services and Firebase, and the overall result says, for example, that some features may not work. An inspection screen names each Google service found — such as Maps, Sign-In, Play Integrity, Billing, push messaging, location or Cast — with a low, medium or high impact rating and what may be affected. It is an estimate: it does not tell you for certain what will stop working.</p>
 
 <h2>Downloading and installing</h2>
-<p>Downloads stream with progress and can be cancelled, and every file is verified by SHA-256 against the hash the repository published. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
+<p>Downloads stream with progress and can be cancelled, and each file is checked by SHA-256 against the hash its repository published. APKPure publishes no hash, so for its files APK Finder says that nothing confirms the file is genuine and asks before a new install. Split-APK bundles (XAPK, APKS and unencrypted APKM) install directly, except those with separate game data. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
 
 <h2>Built for a dashboard</h2>
 <p>Content is centred and width-capped instead of stretching across a very wide landscape display, and touch targets are larger than Android&rsquo;s defaults. This is an app used at arm&rsquo;s length, on a screen bolted into a dashboard, often without anything resembling a precise pointer.</p>
@@ -877,7 +880,7 @@ apk-finder) cat <<'HTML'
 <div class="compare">
   <p class="compare-label">By design</p>
   <p><strong>No Google anywhere in its own dependency graph.</strong> No Play Services, Firebase, Sign-In, Maps SDK, Play Billing, Play Integrity or Analytics. A tool for Google-free devices that itself depends on Google would be a contradiction.</p>
-  <p><strong>Nothing is transmitted.</strong> No telemetry, no analytics, no ads. All compatibility analysis and APK inspection run entirely on the device — nothing about your hardware, your downloads or your search terms goes anywhere.</p>
+  <p><strong>Nothing is sent to us.</strong> No telemetry, no analytics, no ads. All compatibility analysis and APK inspection run entirely on the device. The app contacts the sources you enable; while APKPure is on, it receives your search terms and, when you open Updates, the names of some installed apps. The <a href="privacy.html#apk-finder">privacy policy</a> has the details.</p>
   <p><strong>Warnings cannot be globally silenced.</strong> Google-dependency and signature-mismatch warnings can only be overridden per download, deliberately, by you. There is no setting that turns them all off and lets you forget.</p>
 </div>
 HTML
@@ -1387,7 +1390,7 @@ cat <<'HTML'
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 8 December 2026. This policy covers every application listed in this
+        <p>Effective 31 December 2026. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -1431,7 +1434,7 @@ cat <<'HTML'
             <tr><td>SEG-Y Coordinate Security</td><td>Optional map tiles, off until you enable them</td></tr>
             <tr><td>Location Caption Assistant for Lightroom</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
-            <tr><td>APK Finder</td><td>Searches and downloads from the app repositories you enable</td></tr>
+            <tr><td>APK Finder</td><td>Searches, downloads and checks for updates in the app repositories you enable; checks for its own updates when you ask</td></tr>
             <tr><td>Scientific OCR Bench</td><td>Downloads engine components and models; reads documents on your own computer</td></tr>
           </tbody>
         </table>
@@ -1530,11 +1533,12 @@ cat <<'HTML'
            Its links to the Baku Metro timetable and to GitHub contact those sites only if you
            follow them.</p>
 
-        <h3>APK Finder — the app repositories you enable</h3>
+        <h3 id="apk-finder">APK Finder — the app repositories you enable</h3>
         <p>APK Finder searches app repositories and downloads apps from them, so it has to contact
-           them. Requests go to the repositories switched on in its settings: F-Droid, which is on
-           by default, and IzzyOnDroid and APKPure, which are off until you enable them. Like any
-           web request, each one reveals your IP address and which apps you look at or download.</p>
+           them. Requests go to the repositories switched on in its settings: F-Droid, IzzyOnDroid and
+           APKPure. All three are on when you first install the app, and you can turn each one off.
+           Like any web request, each one reveals your IP address and which apps you look at or
+           download.</p>
         <p>F-Droid and IzzyOnDroid searches run against a catalogue downloaded to your device, so
            <strong>your search terms stay on the device</strong>. APKPure publishes no such
            catalogue: <strong>when APKPure is enabled, your search terms are sent to
@@ -1542,6 +1546,14 @@ cat <<'HTML'
            off &ldquo;Allow repository icons/images&rdquo; and no image requests are made. The
            one-tap download of the SAI installer always comes from F-Droid, even if F-Droid is
            switched off for searching.</p>
+        <p>The Updates screen looks for newer versions of apps you installed, only when you open it.
+           F-Droid and IzzyOnDroid are compared on the device. <strong>When APKPure is enabled, it
+           is sent the package names of installed apps that the other two do not cover</strong>,
+           which tells it that those apps are on your device. Apps that came with the device and
+           apps without a launcher icon are not included.</p>
+        <p>&ldquo;Check for updates&rdquo; in Settings asks GitHub, only when you tap it, which version
+           of APK Finder is published. If you choose to download the update, that comes from GitHub
+           too, and Android asks you before it is installed.</p>
         <p>Device profiling, compatibility checks and inspection of downloaded apps all run on the
            device. Your device profile, download history and diagnostic log never leave it unless
            you export them yourself. It contains no analytics, advertising or Google services

@@ -21,6 +21,16 @@ All notable changes to the public catalog site are recorded here.
   feature without ratings or reviews. No version of this site changes (none exists).
 
 ### Changed
+- **APK Finder 0.25.0:** the catalog and download page moved from 0.24.1. The privacy policy
+  (effective 31 December 2026) now says that all three app repositories are on at first install,
+  that opening Updates sends APKPure the package names of apps the other two do not cover, and
+  that the app asks GitHub about its own updates only on request. The tool page no longer says
+  that nothing is transmitted or that every file is verified against a published hash; neither
+  held for APKPure. It also covers app updates, self-update and split-APK installs.
+- **Catalog refreshed with it:** Project2Excel 1.1.25 → 1.1.37, Excel2Project 0.9.36 → 0.9.53,
+  PDF Classifier 1.2.3 → 1.2.16, Scientific OCR Bench 0.4.529 → 0.4.607, Geocrawler 2.20.29 →
+  2.20.39. Only version numbers moved; page text was not re-checked against these releases.
+  No version of this site changes (none exists).
 - **Catalog refreshed:** Scientific OCR Bench 0.4.526 → 0.4.529, read from the repository's
   version file (it has no release). The page text was checked against the four commits since
   0.4.526: they add formula-scoring tools, tests and design notes for the project's own

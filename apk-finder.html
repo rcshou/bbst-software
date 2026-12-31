@@ -53,7 +53,7 @@
         <p class="subtitle">Android apps for the devices Google left out</p>
         <div class="head-meta">
           <span class="chip is-released">Released</span>
-          <span class="ver">Version 0.24.1 &middot; Android</span>
+          <span class="ver">Version 0.25.0 &middot; Android</span>
         </div>
         <p>Most APK finders assume Google Play Services exist. This one assumes nothing: it detects what your device actually has, then tells you honestly whether an app is likely to work on it, fully or only in part.</p>
       </div>
@@ -84,6 +84,9 @@
 <h2>Searching several sources at once</h2>
 <p>It searches F-Droid, IzzyOnDroid and APKPure together, merging results for the same app into a single card so you compare versions rather than hunt across three interfaces. Each source can be switched off independently in Settings if you would rather not use it.</p>
 
+<h2>Keeping apps up to date</h2>
+<p>The Updates screen lists apps you installed that have a newer compatible version in the sources you have enabled. It checks only when you open it. APK Finder can also download and install its own new versions, for devices without a browser.</p>
+
 <h2>Compatibility, checked twice</h2>
 <p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is <strong>authoritative</strong>, run against the actual downloaded APK and checked against your real Android version, CPU architecture, hardware features and system libraries.</p>
 
@@ -91,7 +94,7 @@
 <p>This is the part built specifically for devices without Google. A downloaded APK&rsquo;s manifest is checked for references to Play Services and Firebase, and the overall result says, for example, that some features may not work. An inspection screen names each Google service found — such as Maps, Sign-In, Play Integrity, Billing, push messaging, location or Cast — with a low, medium or high impact rating and what may be affected. It is an estimate: it does not tell you for certain what will stop working.</p>
 
 <h2>Downloading and installing</h2>
-<p>Downloads stream with progress and can be cancelled, and every file is verified by SHA-256 against the hash the repository published. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
+<p>Downloads stream with progress and can be cancelled, and each file is checked by SHA-256 against the hash its repository published. APKPure publishes no hash, so for its files APK Finder says that nothing confirms the file is genuine and asks before a new install. Split-APK bundles (XAPK, APKS and unencrypted APKM) install directly, except those with separate game data. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
 
 <h2>Built for a dashboard</h2>
 <p>Content is centred and width-capped instead of stretching across a very wide landscape display, and touch targets are larger than Android&rsquo;s defaults. This is an app used at arm&rsquo;s length, on a screen bolted into a dashboard, often without anything resembling a precise pointer.</p>
@@ -100,7 +103,7 @@
 <div class="compare">
   <p class="compare-label">By design</p>
   <p><strong>No Google anywhere in its own dependency graph.</strong> No Play Services, Firebase, Sign-In, Maps SDK, Play Billing, Play Integrity or Analytics. A tool for Google-free devices that itself depends on Google would be a contradiction.</p>
-  <p><strong>Nothing is transmitted.</strong> No telemetry, no analytics, no ads. All compatibility analysis and APK inspection run entirely on the device — nothing about your hardware, your downloads or your search terms goes anywhere.</p>
+  <p><strong>Nothing is sent to us.</strong> No telemetry, no analytics, no ads. All compatibility analysis and APK inspection run entirely on the device. The app contacts the sources you enable; while APKPure is on, it receives your search terms and, when you open Updates, the names of some installed apps. The <a href="privacy.html#apk-finder">privacy policy</a> has the details.</p>
   <p><strong>Warnings cannot be globally silenced.</strong> Google-dependency and signature-mismatch warnings can only be overridden per download, deliberately, by you. There is no setting that turns them all off and lets you forget.</p>
 </div>
         </div>
@@ -111,13 +114,13 @@
         <aside class="aside">
           <h2>At a glance</h2>
           <dl>
-            <div><dt>Version</dt><dd>0.24.1</dd></div>
+            <div><dt>Version</dt><dd>0.25.0</dd></div>
             <div><dt>Status</dt><dd>Released</dd></div>
             <div><dt>Platform</dt><dd>Android</dd></div>
             <div><dt>Category</dt><dd><a href="web-apps.html">Web &amp; Mobile</a></dd></div>
             <div><dt>License</dt><dd>Apache-2.0</dd></div>
             <div><dt>Copyright</dt><dd>Bluebonnet Studios</dd></div>
-            <div><dt>Updated</dt><dd>2026-12-10</dd></div>
+            <div><dt>Updated</dt><dd>2026-12-31</dd></div>
           </dl>
           <div class="aside-act">
             <a class="btn" href="download-apk-finder.html">Download</a>
@@ -155,7 +158,7 @@
             </tr>
             <tr>
               <td class="tool"><a href="apk-finder.html">APK Finder</a><small>Finds, checks and installs Android apps on devices with no Google Play Services</small></td>
-              <td class="num" data-label="Version">0.24.1</td>
+              <td class="num" data-label="Version">0.25.0</td>
               <td class="num" data-label="Platform">Android</td>
               <td data-label="Status"><span class="chip is-released">Released</span></td>
               <td class="act" data-label="Get"><a class="btn" href="download-apk-finder.html">Download</a></td>
@@ -169,7 +172,7 @@
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated 2026-12-10 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+      <span>Catalog updated 2026-12-31 &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>

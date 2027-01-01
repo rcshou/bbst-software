@@ -11,6 +11,9 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Added
+- **Yandex Webmaster:** the ownership file Yandex issued, `yandex_d1e2dc3f44ebd5b4.html`, is at
+  the site root, and like Google's is not in the sitemap. No version of this site changes
+  (none exists).
 - **Google Search Console:** the ownership file Google issued, `google12f7084edf7d5a95.html`, is
   at the site root so the sitemap can be submitted. It is not a page of the site, so the
   sitemap does not list it. No version of this site changes (none exists).

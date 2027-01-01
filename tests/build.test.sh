@@ -73,6 +73,7 @@ check "a tool without a phrase keeps the plain title"      yes "$(has fetched.ht
 # Characters, not bytes, whatever the locale: UTF-8 continuation bytes are dropped.
 check "no page title runs past 70 characters" 0 "$(for f in "$work"/*.html; do sed -n 's/.*<title>\(.*\)<\/title>.*/\1/p' "$f" | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk 'length($0)>70'; done | wc -l | tr -d ' ')"
 check "Google ownership file is unchanged"    "google-site-verification: google12f7084edf7d5a95.html" "$(cat "$ROOT/google12f7084edf7d5a95.html")"
+check "Yandex ownership file keeps its code"   1   "$(grep -c '<body>Verification: d1e2dc3f44ebd5b4</body>' "$ROOT/yandex_d1e2dc3f44ebd5b4.html")"
 check "robots.txt blocks nothing"             0   "$(grep -ci 'disallow' "$work/robots.txt")"
 
 [ "$fail" = 0 ] || cat "$work/out.txt"

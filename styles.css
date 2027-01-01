@@ -777,6 +777,13 @@ table.roster{ width:100%; border-collapse:collapse; font-size:14px; }
   .legend > div{ border-right:0; border-bottom:1px solid var(--line); }
   .legend > div:last-child{ border-bottom:0; }
 }
+/* Russian labels are longer: on the narrowest phones, tighten the spacing so the
+   menu keeps one row and the last figure's label is not cut off. */
+@media (max-width:360px){
+  html[lang="ru"] .mainnav a, .demo-page[lang="ru"] .mainnav a{ padding:6px 5px; }
+  html[lang="ru"] .stats div, .demo-page[lang="ru"] .stats div{ padding:10px 9px; }
+  html[lang="ru"] .stats span, .demo-page[lang="ru"] .stats span{ display:block; line-height:1.4; }
+}
 
 /* the per-tool question link in the aside */
 .aside-ask{

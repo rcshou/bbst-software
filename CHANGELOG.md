@@ -5,6 +5,9 @@ All notable changes to the public catalog site are recorded here.
 ## [Unreleased]
 
 ### Fixed
+- **Russian pages on narrow phones:** at 360px and below, the top menu stays on one row and the
+  home page's "Закрытые выпуски" label is no longer cut off. English pages are unchanged. No
+  version of this site changes (none exists).
 - **`fetch-catalog.sh` on Windows:** the proprietary-licence check used `grep -iF`, which
   aborts in the GNU grep 3.0 shipped with Git for Windows, so a closed-source application
   showed "Not stated" instead of "Proprietary" and its test failed. It now uses `grep -qi`

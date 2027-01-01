@@ -66,6 +66,7 @@ PAGES="index.html about.html privacy.html downloads.html business-tools.html web
 while IFS=$'\t\r' read -r slug _rest; do
   case "$slug" in ''|\#*) continue ;; esac
   PAGES="$PAGES $slug.html"
+  if [ "$slug" = "apk-finder" ]; then PAGES="$PAGES apk-finder-install-guide.html apk-finder-ru.html apk-finder-install-guide-ru.html"; fi
 done < CATALOG.txt
 for f in download-*.html; do [ -e "$f" ] && PAGES="$PAGES $f"; done
 
@@ -74,7 +75,9 @@ for f in $PAGES; do
   [ -f "$f" ] || { echo "make-demo: $f not built — run bash build.sh first" >&2; exit 1; }
   slug="${f%.html}"
   if [ "$first" = 1 ]; then hid=""; first=0; else hid=" hidden"; fi
-  printf '<div class="demo-page" data-slug="%s"%s>\n' "$slug" "$hid" >> "$OUT"
+  lang=en
+  case "$slug" in apk-finder-ru|apk-finder-install-guide-ru) lang=ru ;; esac
+  printf '<div class="demo-page" data-slug="%s" lang="%s"%s>\n' "$slug" "$lang" "$hid" >> "$OUT"
   sed -n '/^<body>/,/^<\/body>/p' "$f" \
     | sed '1d;$d' \
     | sed '/<script src="theme.js">/d' \
@@ -132,14 +135,19 @@ cat >> "$OUT" <<'TAIL'
     if (stored === "light" || stored === "dark") root.setAttribute("data-theme", stored);
   } catch (err) { /* blocked site data: theme applies for this view only */ }
 
+  function themeLabel(button, theme) {
+    var page = button.closest(".demo-page");
+    if (page && page.lang === "ru") return theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему";
+    return theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme";
+  }
   Array.prototype.forEach.call(document.querySelectorAll(".theme-toggle"), function (b) {
-    b.setAttribute("aria-label", current() === "dark" ? "Switch to the light theme" : "Switch to the dark theme");
+    b.setAttribute("aria-label", themeLabel(b, current()));
     b.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       try { localStorage.setItem(KEY, next); } catch (err) { /* not remembered */ }
       Array.prototype.forEach.call(document.querySelectorAll(".theme-toggle"), function (o) {
-        o.setAttribute("aria-label", next === "dark" ? "Switch to the light theme" : "Switch to the dark theme");
+        o.setAttribute("aria-label", themeLabel(o, next));
       });
     });
   });

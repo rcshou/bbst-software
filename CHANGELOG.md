@@ -5,6 +5,25 @@ All notable changes to the public catalog site are recorded here.
 ## [Unreleased]
 
 ### Changed
+- **Russian APK Finder pages:** localized the product overview and installation
+  guide with reciprocal language links, self-referencing canonicals and sitemap
+  entries. The official download and release documents retain their existing URLs.
+  No site or application version changed.
+- **APK Finder installation and compatibility guidance:** added a quick start,
+  FAQ, documented test status and a dedicated linked car-head-unit installation and
+  troubleshooting article, included in the generated sitemap and preview.
+  Clarified inspection limits, optional verification and emulator versus vehicle testing.
+  Corrected the privacy policy's repository defaults and manual GitHub update check against
+  the 0.24.1 release source; effective date 1 January 2027. No site or application version changed.
+- **Search discoverability:** every generated page has canonical and Open Graph metadata,
+  and the build generates a sitemap and robots.txt from the published catalog pages.
+  APK Finder now highlights Android car head units without Google Play Services, with
+  a prominent download link when released, more descriptive download metadata and
+  SoftwareApplication microdata. Clarified repository requests and conditional checksum
+  verification in its product copy. No site or application version changed.
+- The 2026-11-30 handoff records the Markdown Renderer 2.x work: two items closed, and
+  open items for macOS, its stale README lines and the privacy section's basis.
+  Maintenance only; no version changed.
 - **Catalog refreshed:** Project2Excel 1.1.20 → 1.1.21, Excel2Project 0.9.28 → 0.9.30,
   Markdown Renderer 1.9.6 → 2.1.0, Scientific OCR Bench 0.4.508 → 0.4.524, Geocrawler
   2.20.23 → 2.20.29; "Updated" date set to 8 December 2026. No version of this site changes

@@ -3,7 +3,8 @@
 # Run from the repository root:  bash build.sh
 set -euo pipefail
 
-UPDATED="2026-12-08"
+UPDATED="2027-01-01"
+SITE_URL="https://dev.bbst.us/"
 
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
@@ -154,27 +155,62 @@ download_doc () {  # slug | notes|readme|guide
 }
 
 # --- shared shell ------------------------------------------------------------
-page_open () {  # title | description | nav-current
-  local title="$1" desc="$2" navcur="${3:-}"
+# Use the same public URL mapping in page heads and in the sitemap.
+page_url () {  # generated HTML filename
+  if [ "$1" = "index.html" ]; then printf '%s' "$SITE_URL"
+  else printf '%s%s' "$SITE_URL" "$1"; fi
+}
+apk_language_metadata () {  # generated HTML filename; only equivalent page pairs
+  local en ru
+  case "$1" in
+    apk-finder.html|apk-finder-ru.html)
+      en=apk-finder.html; ru=apk-finder-ru.html ;;
+    apk-finder-install-guide.html|apk-finder-install-guide-ru.html)
+      en=apk-finder-install-guide.html; ru=apk-finder-install-guide-ru.html ;;
+    *) return ;;
+  esac
+  printf '\n  <link rel="alternate" hreflang="en" href="%s" />' "$(page_url "$en")"
+  printf '\n  <link rel="alternate" hreflang="ru" href="%s" />' "$(page_url "$ru")"
+  printf '\n  <link rel="alternate" hreflang="x-default" href="%s" />' "$(page_url "$en")"
+}
+page_open () {  # title | description | nav-current | generated HTML filename | language (en by default)
+  local title="$1" desc="$2" navcur="$3" url
+  url="$(page_url "$4")"
+  local lang="${5:-en}" skip="Skip to content" primary="Primary" catalog="Catalog"
+  local downloads="Downloads" about="About" access="Access" theme="Switch color theme"
+  local image_alt="Bluebonnet Studios wordmark and bluebonnet flowers"
+  if [ "$lang" = ru ]; then
+    skip="Перейти к содержанию"; primary="Основная навигация"; catalog="Каталог"
+    downloads="Загрузки"; about="О студии"; access="Доступ"; theme="Переключить цветовую тему"
+    image_alt="Логотип Bluebonnet Studios и цветы люпина"
+  fi
   local catmark="" aboutmark="" dlmark=""
   [ "$navcur" = "catalog" ] && catmark=' aria-current="page"'
   [ "$navcur" = "about" ] && aboutmark=' aria-current="page"'
   [ "$navcur" = "downloads" ] && dlmark=' aria-current="page"'
 cat <<HTML
 <!DOCTYPE html>
-<html lang="en">
+<html lang="$lang">
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="$CSP" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>$title</title>
   <meta name="description" content="$desc" />
+  <link rel="canonical" href="$url" />$(apk_language_metadata "$4")
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="$title" />
+  <meta property="og:description" content="$desc" />
+  <meta property="og:url" content="$url" />
+  <meta property="og:image" content="${SITE_URL}assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="$image_alt" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
   <script src="theme-init.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">$skip</a>
 
   <header class="topbar">
     <div class="topbar-inner">
@@ -187,13 +223,13 @@ cat <<HTML
         Bluebonnet Studios
       </a>
       <div class="topbar-right">
-        <nav class="mainnav" aria-label="Primary">
-          <a href="index.html"$catmark>Catalog</a>
-          <a href="downloads.html"$dlmark>Downloads</a>
-          <a href="about.html"$aboutmark>About</a>
-          <a href="index.html#access">Access</a>
+        <nav class="mainnav" aria-label="$primary">
+          <a href="index.html"$catmark>$catalog</a>
+          <a href="downloads.html"$dlmark>$downloads</a>
+          <a href="about.html"$aboutmark>$about</a>
+          <a href="index.html#access">$access</a>
         </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+        <button class="theme-toggle" type="button" aria-label="$theme">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
             <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
@@ -205,12 +241,16 @@ cat <<HTML
 HTML
 }
 
-page_close () {
+page_close () {  # language (en by default)
+  local updated="Catalog updated" access="Access" privacy="Privacy"
+  if [ "${1:-en}" = ru ]; then
+    updated="Каталог обновлён"; access="Доступ"; privacy="Конфиденциальность"
+  fi
 cat <<HTML
   <footer class="site-foot">
     <div class="site-foot-inner">
       <span>Bluebonnet Studios</span>
-      <span>Catalog updated $UPDATED &middot; <a href="index.html#access">Access</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="mailto:$CONTACT_EMAIL">$CONTACT_EMAIL</a></span>
+      <span>$updated $UPDATED &middot; <a href="index.html#access">$access</a> &middot; <a href="privacy.html">$privacy</a> &middot; <a href="mailto:$CONTACT_EMAIL">$CONTACT_EMAIL</a></span>
     </div>
   </footer>
   <script src="theme.js"></script>
@@ -426,19 +466,40 @@ tool_page () {  # slug
   local cpage cl
   cpage="$(cat_page "$cat")"; cl="$(cat_label "$cat")"
 
-  page_open "$name — Bluebonnet Studios" "$(tool_meta_desc "$slug")" ""
+  local title="$name — Bluebonnet Studios" app_scope="" name_prop="" desc_prop="" cta=""
+  if [ "$slug" = "apk-finder" ]; then
+    title="APK Finder — Android Apps for Chinese Cars Without Google Play"
+    app_scope=' itemscope itemtype="https://schema.org/SoftwareApplication"'
+    name_prop=' itemprop="name"'
+    desc_prop=' itemprop="description"'
+    if has_download "$slug"; then
+      cta='<p class="hero-download"><a class="btn" itemprop="downloadUrl" href="download-apk-finder.html#files">Download APK Finder</a></p>'
+    fi
+  fi
+  page_open "$title" "$(tool_meta_desc "$slug")" "" "$slug.html"
 cat <<HTML
-  <div class="page-head">
+  <div class="page-head"$app_scope>
     <div class="page-head-inner">
       <div>
         <p class="eyebrow"><a href="$cpage">$cl</a></p>
-        <h1>$name</h1>
+        <h1$name_prop>$name</h1>
 $(sub="$(tool_subtitle "$slug")"; [ -n "$sub" ] && printf '        <p class="subtitle">%s</p>' "$sub")
         <div class="head-meta">
           $(status_chip "$stat")
           <span class="ver">Version $ver &middot; $plat</span>
         </div>
-        <p>$(tool_lede "$slug")</p>
+        <p$desc_prop>$(tool_lede "$slug")</p>
+$(if [ "$slug" = "apk-finder" ]; then
+    printf '        <meta itemprop="operatingSystem" content="Android 8.0 or later" />\n'
+    printf '        <meta itemprop="applicationCategory" content="UtilitiesApplication" />\n'
+    printf '        <link itemprop="url" href="%s" />\n' "$(page_url "$slug.html")"
+    printf '        <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Bluebonnet Studios" /></span>\n'
+    if has_download "$slug" && [ "$ver" = "$(esc "$(download_field "$slug" 2)")" ] && [ "$ver" != "—" ]; then
+      printf '        <meta itemprop="softwareVersion" content="%s" />\n' "$ver"
+    fi
+    if [ -n "$cta" ]; then printf '        %s\n' "$cta"; fi
+    printf '        <p><a href="apk-finder-ru.html" hreflang="ru" lang="ru">Русский</a></p>\n'
+  fi)
       </div>
     </div>
   </div>
@@ -540,7 +601,7 @@ tool_subtitle () {
     pdf-classifier)           printf 'Know which pages need OCR before you pay for it' ;;
     markdown-renderer)        printf 'See what your Markdown will look like everywhere else' ;;
     bakmil-metro)             printf 'When the next Bakmil shuttle leaves' ;;
-    apk-finder)               printf 'Android apps for the devices Google left out' ;;
+    apk-finder)               printf 'Find and install Android apps on Chinese car head units without Google Play' ;;
     ocr-bench)                printf 'Scientific PDFs into text you can check' ;;
     vcf-duplicates)           printf 'The same person, saved three times' ;;
     find-similar-photos)      printf 'The photographs you already have twice' ;;
@@ -628,7 +689,7 @@ tool_meta_desc () {
     excel2project) printf 'Convert project plans kept in Excel — Project2Excel exports, drawn or colour-shaded Gantt charts, marked grids — into files Microsoft Project can open.' ;;
     markdown-renderer) printf 'A desktop Markdown viewer and checker with KaTeX maths, diagrams, a full portability check, cleanup that changes only faulty lines, and HTML, Word and PDF export.' ;;
     bakmil-metro) printf 'Next-departure times for the Bakmil to Nərimanov metro shuttle in Baku, in a web app that opens instantly and needs no account.' ;;
-    apk-finder) printf 'Find, compatibility-check and install Android apps on devices with no Google Play Services — built for Chinese-market car head units, degoogled phones and custom ROMs.' ;;
+    apk-finder) printf 'Find, check and install Android apps on Chinese car infotainment systems without Google Play Services. Search multiple APK sources and check device compatibility.' ;;
     find-similar-photos) printf 'A Lightroom Classic plugin that groups visually similar photographs in a selection into collections, comparing colour histograms checked against coarse image structure.' ;;
     photo-statistics) printf 'A Lightroom Classic plugin that counts the file types in a selection and can flag HEIC files that no longer open as valid HEIC containers.' ;;
     capture-year-check) printf 'A Lightroom Classic plugin that checks capture dates against the year or decade folders photographs are filed in, and collects every mismatch for review without changing a date.' ;;
@@ -650,7 +711,7 @@ tool_lede () {
     markdown-renderer) printf 'A Markdown viewer that renders what you will actually publish — real tables, KaTeX maths, GFM alerts — and then tells you which parts of your document are likely to break somewhere else.' ;;
     excel2project) printf 'Reads a project plan kept in Excel — a Project2Excel export, a drawn or colour-shaded Gantt chart, or a grid marked with X — and writes a file Microsoft Project can open, without needing Project or Excel installed to do it.' ;;
     bakmil-metro) printf 'Tells you when the next shuttle leaves, and nothing else. No account, no install, no tracking — open it at the platform and the answer is already on screen.' ;;
-    apk-finder) printf 'Most APK finders assume Google Play Services exist. This one assumes nothing: it detects what your device actually has, then tells you honestly whether an app is likely to work on it, fully or only in part.' ;;
+    apk-finder) printf 'APK Finder is an Android app finder and compatibility checker for Chinese-market car infotainment systems, degoogled phones and custom ROMs. Search F-Droid, IzzyOnDroid and APKPure, check whether an app is likely to work without Google services, and install it when your device permits.' ;;
     find-similar-photos) printf 'Finds the photographs you already have twice — the burst frames, the re-export at a different size, the re-edit — by comparing what the images look like rather than the bytes they contain, and gathers each group into a collection.' ;;
     photo-statistics) printf 'Tells you what a selection actually holds — how many RAW files, how many HEIC, how many in formats the rest of your workflow cannot read — and can check the HEIC files among them for ones that no longer open as HEIC at all.' ;;
     capture-year-check) printf 'If your photographs live in folders named by year, the folder is a second opinion on when each one was taken. This compares the two and gathers every disagreement into collections, without changing a single capture date.' ;;
@@ -801,33 +862,71 @@ HTML
 ;;
 apk-finder) cat <<'HTML'
 <h2>What it is for</h2>
-<p>Many Chinese-market vehicles ship an Android-based infotainment system with no Google Play Services, no Play Store, and no consistent alternative. The same is true of degoogled phones and plenty of custom ROMs. On hardware like that, the ordinary way of getting an app — open the Play Store — simply does not exist, and the tools that fill the gap almost all assume Google is present anyway. They either misbehave, or they hedge every answer into uselessness.</p>
-<p>APK Finder is built the other way round: assume nothing about Google, detect what is really on the device, and check each app against that.</p>
+<p>Many Chinese-market vehicles ship an Android-based infotainment system with no Google Play Services, no Play Store, and no consistent alternative. The same is true of degoogled phones and plenty of custom ROMs. Without the Play Store, finding an APK is only part of the problem: an app may still depend on Google services or require hardware features your head unit lacks.</p>
+<p>APK Finder detects what is really on your device and checks each app against that. It runs on Android 8.0 or later, needs no root and does not require Google Play Services or an account. Your device must allow installation of apps from outside its app store; some car manufacturers restrict this.</p>
+<p>Individual vehicle models and firmware may behave differently; compatibility estimates are not a guarantee that an app will run.</p>
+
+<h2 id="quick-start">Quick start</h2>
+<ol>
+  <li>With the vehicle parked, check the Android version and whether your head unit permits installation from outside its app store.</li>
+  <li>Get APK Finder from the official download page when a public build is available. Open the APK on the device and confirm Android&rsquo;s installer prompts.</li>
+  <li>Search for an app, open its details and review the preliminary compatibility result.</li>
+  <li>Download the chosen version, review the APK inspection results and confirm installation only if you are satisfied with the findings.</li>
+</ol>
+<p>Read the <a href="apk-finder-install-guide.html">guide to installing Android apps on a car without Google Play</a> for detailed steps and troubleshooting.</p>
 
 <h2>It profiles the device first</h2>
 <p>On first launch it profiles the hardware: Android version, CPU architecture, display, hardware features, and crucially which service framework is actually present — Google Play Services, the Play Store, microG, Huawei Mobile Services, or none at all. That profile is stored locally, can be re-detected on demand, and can be exported as a diagnostic to clipboard or file. Every compatibility answer afterwards is measured against that real device rather than an assumed one.</p>
 <p>On supported head units it will also make a best-effort attempt to identify the vehicle model and infotainment software version, and show it at the top of the app. When it cannot, it stays silent and blocks nothing.</p>
 
 <h2>Searching several sources at once</h2>
-<p>It searches F-Droid, IzzyOnDroid and APKPure together, merging results for the same app into a single card so you compare versions rather than hunt across three interfaces. Each source can be switched off independently in Settings if you would rather not use it.</p>
+<p>It searches F-Droid, IzzyOnDroid and APKPure together, merging results for the same app into a single card so you compare versions rather than hunt across three interfaces. In release 0.24.1, all three are enabled by default. Each source can be switched off independently in Settings if you would rather not use it.</p>
 
 <h2>Compatibility, checked twice</h2>
-<p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is <strong>authoritative</strong>, run against the actual downloaded APK and checked against your real Android version, CPU architecture, hardware features and system libraries.</p>
+<p>The first check is <strong>preliminary</strong>, built from repository metadata and shown before you download anything, so an obviously incompatible build can be ruled out immediately. The second is a more detailed check of the actual downloaded standard APK against your Android version, CPU architecture, hardware features and system libraries. Split-package bundles do not receive the same inspection in the documented release.</p>
 
 <h2>The Google-dependency report</h2>
 <p>This is the part built specifically for devices without Google. A downloaded APK&rsquo;s manifest is checked for references to Play Services and Firebase, and the overall result says, for example, that some features may not work. An inspection screen names each Google service found — such as Maps, Sign-In, Play Integrity, Billing, push messaging, location or Cast — with a low, medium or high impact rating and what may be affected. It is an estimate: it does not tell you for certain what will stop working.</p>
 
 <h2>Downloading and installing</h2>
-<p>Downloads stream with progress and can be cancelled, and every file is verified by SHA-256 against the hash the repository published. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
+<p>Downloads stream with progress and can be cancelled, and a downloaded file is checked against the repository&rsquo;s SHA-256 checksum when one is published and download verification is enabled. Installation hands off to Android&rsquo;s standard package installer — no root, no silent install — and reports the real completion status rather than assuming success.</p>
 
 <h2>Built for a dashboard</h2>
 <p>Content is centred and width-capped instead of stretching across a very wide landscape display, and touch targets are larger than Android&rsquo;s defaults. This is an app used at arm&rsquo;s length, on a screen bolted into a dashboard, often without anything resembling a precise pointer.</p>
+
+<h2 id="compatibility">Tested devices and vehicle compatibility</h2>
+<p>The following record combines the published APK Finder 0.24.1 release README with subsequent owner-reported vehicle testing. Results apply to the tested configuration only; Android version or vehicle brand alone does not establish compatibility.</p>
+<div class="tablewrap">
+  <table class="roster">
+    <thead><tr><th scope="col">Device or environment</th><th scope="col">Reported test status</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Device">Leopard 7</td><td data-label="Test status">Owner-reported testing; Android version, firmware and detailed results not recorded here</td></tr>
+      <tr><td data-label="Device">Android 13 without Google services</td><td data-label="Test status">Tested in an Android emulator; not a real vehicle compatibility test</td></tr>
+      <tr><td data-label="Device">Android 14</td><td data-label="Test status">Not tested for this release</td></tr>
+      <tr><td data-label="Device">Other BYD DiLink head units</td><td data-label="Test status">Not tested according to the 0.24.1 release README</td></tr>
+      <tr><td data-label="Device">Other Chinese-market car head units</td><td data-label="Test status">No model-specific test results reported</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Best-effort model identification on some head units is not evidence that APK Finder has been tested on that vehicle. When reporting a successful or failed installation, include the model, year, market, Android and firmware versions, and whether search, download and installation worked. Do not include VINs or personal data.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Does APK Finder replace Google Play Services?</h3>
+<p>No. It searches alternative repositories and checks an app against your device; it does not install or emulate Google services.</p>
+<h3>Can it install apps on a locked car head unit?</h3>
+<p>Only if your vehicle already permits third-party APK installation. APK Finder uses Android&rsquo;s installer, does not root the system and does not unlock manufacturer restrictions.</p>
+<h3>Does a compatible result guarantee an app will work?</h3>
+<p>No. A check can identify known technical requirements but cannot exercise every feature of an app. Read any Google-dependency warnings before installing.</p>
+<h3>Does it need the internet or a Google account?</h3>
+<p>Internet access is needed to retrieve repository catalogues and APK files. APK Finder itself does not require a Google account; the apps you choose may have separate account requirements.</p>
+<h3>What if an app is not listed or fails to install?</h3>
+<p>Check enabled repositories, available versions and the APK inspection result. The <a href="apk-finder-install-guide.html#troubleshooting">installation troubleshooting guide</a> covers common causes.</p>
 
 <h2>Non-negotiables</h2>
 <div class="compare">
   <p class="compare-label">By design</p>
   <p><strong>No Google anywhere in its own dependency graph.</strong> No Play Services, Firebase, Sign-In, Maps SDK, Play Billing, Play Integrity or Analytics. A tool for Google-free devices that itself depends on Google would be a contradiction.</p>
-  <p><strong>Nothing is transmitted.</strong> No telemetry, no analytics, no ads. All compatibility analysis and APK inspection run entirely on the device — nothing about your hardware, your downloads or your search terms goes anywhere.</p>
+  <p><strong>No telemetry, analytics or ads.</strong> Compatibility analysis and APK inspection run on the device. APK Finder contacts app repositories for search and downloads; when APKPure is enabled, search terms are sent to apkpure.com. See the <a href="privacy.html">privacy policy</a> for details.</p>
   <p><strong>Warnings cannot be globally silenced.</strong> Google-dependency and signature-mismatch warnings can only be overridden per download, deliberately, by you. There is no setting that turns them all off and lets you forget.</p>
 </div>
 HTML
@@ -1236,7 +1335,7 @@ esac
 cat_head () {  # category -> "h1|intro|meta"
 case "$1" in
   Business) printf '%s' 'Reporting and document work, <span class="hl">without the busywork.</span>|Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it and back in again, deciding which documents need OCR, turning scientific papers into clean text, reading long technical Markdown without surprises, and merging duplicate contacts.|Project2Excel, Excel2Project, PDF Classifier, Scientific OCR Bench, Markdown Renderer and VCF Duplicates: schedule conversion, PDF routing, scientific OCR, Markdown tooling and contact cleanup from Bluebonnet Studios.' ;;
-  "Web &amp; Mobile") printf '%s' 'Away from the desk, <span class="hl">and asking nothing of you.</span>|Two applications for hardware a desktop tool never reaches — a phone at a metro platform, and an Android head unit with no Google Play Services. Both answer their question without an account, and neither reports anything back.|Bakmil Metro Schedule and APK Finder: a Baku metro shuttle web app, and a Google-independent Android app finder for car head units.' ;;
+  "Web &amp; Mobile") printf '%s' 'Away from the desk, <span class="hl">and asking nothing of you.</span>|Two applications for hardware a desktop tool never reaches — a phone at a metro platform, and an Android head unit with no Google Play Services. Both work without an account and neither includes telemetry.|Bakmil Metro Schedule and APK Finder: a Baku metro shuttle web app, and a Google-independent Android app finder for car head units.' ;;
   Lightroom) printf '%s' 'The catalog chores <span class="hl">nobody wants to do twice.</span>|Plugins for Lightroom Classic that take on the unglamorous work of a large library: finding the photographs you already have twice, counting what you actually hold, checking capture dates against their folders, putting missing files back where the catalog expects them, and naming the people in a photograph and the place it was taken.|Lightroom Classic plugins for similar-photo detection, file statistics, capture-date checks, restoring missing files, offline face recognition and landmark-accurate location captions.' ;;
   Geoscience) printf '%s' 'Subsurface data, <span class="hl">audited and honest.</span>|Three tools for exploration work, sharing one habit: they say what they know, mark what they inferred, and refuse to turn a guess into a fact.|Geocrawler, SEG-Y Coordinate Security and Cassandra Risking: subsurface data audit, seismic sanitization and prospect risking.' ;;
 esac
@@ -1250,7 +1349,7 @@ category_page () {  # category
   intro="$(printf '%s' "$info" | cut -d'|' -f2)"
   meta="$(printf '%s' "$info" | cut -d'|' -f3)"
 
-  page_open "$label — Bluebonnet Studios" "$meta" ""
+  page_open "$label — Bluebonnet Studios" "$meta" "" "$page"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1330,14 +1429,14 @@ HTML
 privacy_page () {
   page_open "Privacy — Bluebonnet Studios" \
     "How Bluebonnet Studios software handles your data: what stays on your device, what touches a network, and what the publisher receives." \
-    ""
+    "" "privacy.html"
 cat <<'HTML'
   <div class="page-head">
     <div class="page-head-inner">
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 8 December 2026. This policy covers every application listed in this
+        <p>Effective 1 January 2027. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -1482,8 +1581,8 @@ cat <<'HTML'
 
         <h3>APK Finder — the app repositories you enable</h3>
         <p>APK Finder searches app repositories and downloads apps from them, so it has to contact
-           them. Requests go to the repositories switched on in its settings: F-Droid, which is on
-           by default, and IzzyOnDroid and APKPure, which are off until you enable them. Like any
+           them. In release 0.24.1, F-Droid, IzzyOnDroid and APKPure are all enabled by default;
+           each can be switched off independently in Settings. Like any
            web request, each one reveals your IP address and which apps you look at or download.</p>
         <p>F-Droid and IzzyOnDroid searches run against a catalogue downloaded to your device, so
            <strong>your search terms stay on the device</strong>. APKPure publishes no such
@@ -1491,7 +1590,8 @@ cat <<'HTML'
            apkpure.com.</strong> App icons are loaded from the addresses the repositories list; turn
            off &ldquo;Allow repository icons/images&rdquo; and no image requests are made. The
            one-tap download of the SAI installer always comes from F-Droid, even if F-Droid is
-           switched off for searching.</p>
+           switched off for searching. Using &ldquo;Check for updates&rdquo; contacts GitHub
+           to check the public APK Finder releases.</p>
         <p>Device profiling, compatibility checks and inspection of downloaded apps all run on the
            device. Your device profile, download history and diagnostic log never leave it unless
            you export them yourself. It contains no analytics, advertising or Google services
@@ -1543,7 +1643,7 @@ HTML
 about_page () {
   page_open "About — Bluebonnet Studios" \
     "Bluebonnet Studios builds small, precise tools for document workflows, photo catalogs, subsurface data and devices without Google services." \
-    "about"
+    "about" "about.html"
 cat <<'HTML'
   <div class="page-head">
     <div class="page-head-inner">
@@ -1682,7 +1782,7 @@ downloads_page () {
 
   page_open "Downloads — Bluebonnet Studios" \
     "Published builds of Bluebonnet Studios software, with the SHA-256 checksum of every file." \
-    "downloads"
+    "downloads" "downloads.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1762,9 +1862,15 @@ download_page () {  # slug
   ver="$(download_field "$slug" 2)"; pub="$(download_field "$slug" 5)"
   [ "$(download_field "$slug" 4)" = "true" ] && chip='<span class="chip is-beta">Prerelease</span>'
 
-  page_open "Download $name $ver — Bluebonnet Studios" \
-    "Download $name $ver: files with SHA-256 checksums, release notes, README and user guide." \
-    "downloads"
+  local title="Download $name $ver — Bluebonnet Studios"
+  local description="Download $name $ver: files with SHA-256 checksums, release notes, README and user guide."
+  local intro=""
+  if [ "$slug" = "apk-finder" ]; then
+    title="Download APK Finder $ver — Android Apps Without Google Play"
+    description="Download APK Finder for Android car head units without Google Play Services. Find apps, check compatibility and install APKs on Android 8.0 or later."
+    intro='<p>Find and check Android apps for Chinese car head units without Google Play Services. Requires Android 8.0 or later and permission to install apps from outside the app store; no root or Google account required.</p> <p><a href="apk-finder-install-guide.html">Installation and troubleshooting guide for car head units</a> &middot; <a href="apk-finder-install-guide-ru.html" hreflang="ru" lang="ru">Инструкция на русском</a></p>'
+  fi
+  page_open "$title" "$description" "downloads" "download-$slug.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
@@ -1775,6 +1881,7 @@ cat <<HTML
           $chip
           <span class="ver">Published $pub</span>
         </div>
+        $intro
         <p><a href="#files">Files</a> &middot; <a href="#notes">Release notes</a> &middot;
            <a href="#readme">README</a> &middot; <a href="#guide">User guide</a> &middot;
            <a href="$slug.html">About $name</a></p>
@@ -1827,6 +1934,310 @@ HTML
   page_close
 }
 
+# --- APK Finder practical installation guide ---------------------------------
+apk_install_guide () {
+  page_open "How to Install Android Apps on a Car Without Google Play — APK Finder" \
+    "A practical guide to installing APKs on Chinese car infotainment systems without Google Play: check Android requirements, find compatible apps and resolve installation errors." \
+    "" "apk-finder-install-guide.html"
+cat <<'HTML'
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="apk-finder.html">APK Finder</a></p>
+        <h1>How to install Android apps on a car without Google Play</h1>
+        <p>Find apps for Android-based infotainment systems, recognise Google service dependencies, and use APK Finder to check a downloaded package before installing it.</p>
+        <p><a href="apk-finder-install-guide-ru.html" hreflang="ru" lang="ru">Русский</a></p>
+HTML
+  if has_download apk-finder; then
+    printf '        <p class="hero-download"><a class="btn" href="download-apk-finder.html#files">Download APK Finder</a></p>\n'
+  fi
+cat <<'HTML'
+      </div>
+    </div>
+  </div>
+  <div class="layout">
+HTML
+  rail "web-apps.html" "related"
+cat <<'HTML'
+    <main class="content" id="main">
+      <div class="prose">
+        <h2 id="requirements">Before you start</h2>
+        <p>This guide is for the built-in Android-based head units found in some Chinese-market cars, not Android Auto or Apple CarPlay. Some head units have no Google Play Store or Play Services. That does not automatically mean every APK will be supported.</p>
+        <ul>
+          <li>Park the vehicle safely before using the infotainment screen.</li>
+          <li>Check that the head unit runs Android 8.0 or later and permits installation from outside the manufacturer&rsquo;s app store.</li>
+          <li>Use a working internet connection for repository searches and downloads, and check available storage.</li>
+          <li>Use your vehicle manufacturer&rsquo;s approved installation method. Do not bypass OEM restrictions or modify safety-critical vehicle software.</li>
+        </ul>
+        <p>APK Finder is designed for devices without Google Play Services; it requires neither root nor a Google account. For actual test evidence and limitations, see the <a href="apk-finder.html#compatibility">compatibility information</a>.</p>
+
+        <h2 id="install">1. Install APK Finder</h2>
+HTML
+  if has_download apk-finder; then
+cat <<'HTML'
+        <ol>
+          <li>Open the <a href="download-apk-finder.html#files">official APK Finder download page</a> in your car&rsquo;s browser or obtain the file on another device and transfer it using a method your vehicle supports.</li>
+          <li>Download the APK listed under Files. Where possible, compare its SHA-256 checksum with the one published on the page. Do not install a file whose checksum does not match.</li>
+          <li>Open the APK in your car&rsquo;s browser or file manager. If Android requests permission to install from that source, review the prompt and grant permission only if you trust the source and your vehicle allows it.</li>
+          <li>Confirm the installation in Android&rsquo;s package installer, then open APK Finder.</li>
+        </ol>
+HTML
+  else
+    printf '        <p>No public APK Finder build is listed at present. See the <a href="apk-finder.html">product page</a> for availability; do not use an unverified mirror.</p>\n'
+  fi
+cat <<'HTML'
+        <p>If the manufacturer blocks third-party installations, APK Finder cannot remove that restriction. Consult the vehicle manufacturer or an authorised service provider.</p>
+
+        <h2 id="search">2. Find an app</h2>
+        <p>Open APK Finder, enter the app name in <strong>Search apps…</strong> and tap <strong>Search</strong>. The enabled F-Droid, IzzyOnDroid and APKPure repositories are searched in parallel. A result may be available from more than one source: check the publisher, package and version before choosing. Repository availability and app catalogue contents can change.</p>
+        <p>Open the app&rsquo;s details. APK Finder checks its repository metadata against your device profile and shows a <em>preliminary</em> result. It considers available information about Android version and CPU architecture, but repository data alone cannot confirm every requirement.</p>
+
+        <h2 id="inspect">3. Download and inspect</h2>
+        <p>Choose a suitable version and tap <strong>Download</strong>. For a standard APK, the app can inspect the file itself and compare it with the device profile; checks include Android version, processor architecture, required device features, system libraries and potential Google dependencies. If automatic inspection is disabled, use <strong>Inspect</strong> or allow the check to run before installation. Where verification is enabled and the repository publishes a checksum, APK Finder compares the downloaded file with it.</p>
+        <p>Use <strong>Inspect</strong> to review the detailed findings. A valid checksum is not a security certification, and a compatibility result is not a guarantee of safety or functionality. Only install software from a publisher you trust.</p>
+        <h3>Why apps may still fail without Google services</h3>
+        <ul>
+          <li>Apps that depend on Google Sign-In may not let you sign in.</li>
+          <li>Maps, certain location features or push notifications may be missing.</li>
+          <li>Apps requiring Play Integrity or data delivered through the Play Store may not start or may lose features.</li>
+        </ul>
+        <p>APK Finder can identify manifest references to these services and estimate the possible impact. It cannot test every feature, and an app that installs successfully may still fail at runtime.</p>
+
+        <h2 id="confirm">4. Confirm installation</h2>
+        <p>Tap <strong>Install</strong> after reading the results. If warnings are shown, review them rather than ignoring them. Android may ask you to allow APK Finder to install apps from this source; approve only when appropriate. The system installer still requires your confirmation.</p>
+        <p>A conventional APK can use Android&rsquo;s installer directly. Split packages such as XAPK or APKM may need a compatible bundle installer and, in the documented release, do not receive the same APK inspection. Consult the release user guide before proceeding. Use the app only while it is safe to do so.</p>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <h3>There are no search results</h3>
+        <p>Check your internet connection and which repositories are enabled. The first F-Droid catalogue download can take time. Try the exact app name or package name; if a repository reports an error, another enabled repository may still return results.</p>
+        <h3>Android says the app is not installed</h3>
+        <p>Inspect the compatibility findings for unsupported Android versions, missing system libraries, installer restrictions or a processor architecture mismatch. Make sure enough storage is available. If the car blocks installations, consult its manufacturer rather than trying to bypass restrictions.</p>
+        <h3>An update is refused</h3>
+        <p>Android may refuse an older build or a file signed with a different key from the installed app. Obtain an update from the original trusted source; do not uninstall the existing app merely to bypass this warning, since uninstalling can delete its data.</p>
+        <h3>An installed app opens but does not work</h3>
+        <p>Review the Google-dependency report and required hardware features again. Look for a version or alternative app that does not depend on missing services. APK Finder does not supply Google Play Services or guarantee that an app can work on a specific car.</p>
+        <h3>Where can I get support?</h3>
+        <p>See the <a href="apk-finder.html">APK Finder product page</a> for contact details and the <a href="apk-finder.html#compatibility">documented test status</a>. Include the vehicle model, year, market, Android version and firmware, and the step that failed. Do not share your VIN, account details or personal information.</p>
+HTML
+  if has_download apk-finder; then
+    printf '        <p><a href="download-apk-finder.html#guide">Read the full APK Finder release user guide</a> for the detailed settings and inspection results.</p>\n'
+  fi
+cat <<'HTML'
+        <h2 id="privacy">Privacy</h2>
+        <p>APK Finder runs compatibility analysis and inspection locally, without analytics or advertising. It contacts the enabled repositories to find and download apps. In release 0.24.1 all three repositories are enabled by default; APKPure receives search terms when it is enabled. Using &ldquo;Check for updates&rdquo; contacts GitHub for release information. See the <a href="privacy.html">privacy policy</a> for more information.</p>
+      </div>
+    </main>
+  </div>
+HTML
+  page_close
+}
+
+# --- APK Finder Russian pages ------------------------------------------------
+# Equivalent content, not separate releases: official file and release documents
+# stay on the existing download page. Keep compatibility evidence in step with
+# the English pages when updating either language.
+apk_rail_ru () {  # current page
+  local product="" guide=""
+  if [ "$1" = product ]; then product=' aria-current="page"'; else guide=' aria-current="page"'; fi
+  cat <<HTML
+    <nav class="rail" aria-label="APK Finder">
+      <h2>APK Finder</h2>
+      <a href="apk-finder-ru.html"$product>О приложении</a>
+      <a href="apk-finder-install-guide-ru.html"$guide>Инструкция по установке</a>
+      <a href="apk-finder-ru.html#compatibility">Совместимость</a>
+      <a href="apk-finder-ru.html#faq">Вопросы и ответы</a>
+    </nav>
+HTML
+}
+
+apk_download_ru () {
+  if has_download apk-finder; then
+    printf '        <p class="hero-download"><a class="btn" href="download-apk-finder.html#files">Скачать APK Finder</a></p>\n'
+  else
+    printf '        <p>Публичная версия пока недоступна для скачивания.</p>\n'
+  fi
+}
+
+apk_product_ru () {
+  page_open "APK Finder — Android-приложения для китайских автомобилей без Google Play" \
+    "APK Finder ищет APK для Android-магнитол китайских автомобилей без сервисов Google, проверяет совместимость и помогает устанавливать приложения." \
+    "" "apk-finder-ru.html" ru
+  cat <<'HTML'
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="web-apps.html">Мобильные и веб-приложения</a></p>
+        <h1>APK Finder — приложения для китайских автомобилей без Google Play</h1>
+        <p>Поиск APK, проверка совместимости с Android-магнитолой и анализ зависимостей от сервисов Google перед установкой.</p>
+        <p><a href="apk-finder.html" hreflang="en" lang="en">English</a></p>
+HTML
+  apk_download_ru
+  cat <<'HTML'
+      </div>
+    </div>
+  </div>
+  <div class="layout">
+HTML
+  apk_rail_ru product
+  cat <<'HTML'
+    <main class="content" id="main">
+      <div class="prose">
+        <h2>Для чего нужен APK Finder</h2>
+        <p>Во многих автомобилях для китайского рынка установлена мультимедийная система на базе Android без Google Play Store и Google Play Services (GMS). Даже если найти нужный APK, приложение может не работать из-за отсутствия сервисов Google, несовместимой версии Android или аппаратных ограничений.</p>
+        <p>APK Finder предназначен для таких устройств, а также для смартфонов без сервисов Google и альтернативных прошивок Android. Требуется Android 8.0 или новее. Не нужны root-права и аккаунт Google, но устройство должно разрешать установку сторонних APK. Программа не снимает ограничения производителя.</p>
+
+        <h2 id="quick-start">Как начать</h2>
+        <ol>
+          <li>На стоянке проверьте версию Android и возможность установки сторонних приложений на головном устройстве.</li>
+          <li>Скачайте APK Finder с официальной страницы, если доступна публичная версия, и установите его через системный установщик Android.</li>
+          <li>Найдите нужное приложение и ознакомьтесь с предварительной оценкой совместимости.</li>
+          <li>Скачайте подходящую версию, изучите результаты проверки APK и подтвердите установку, если вас устраивают результаты.</li>
+        </ol>
+        <p><a href="apk-finder-install-guide-ru.html">Подробная инструкция по установке приложений на Android-магнитолу</a>.</p>
+
+        <h2>Проверка устройства и поиск приложений</h2>
+        <p>При первом запуске APK Finder определяет версию Android, архитектуру процессора, экран, аппаратные возможности и наличие Google Play Services, Play Store, microG или Huawei Mobile Services. Профиль хранится на устройстве; его можно обновить или экспортировать для диагностики. На поддерживаемых головных устройствах программа также пытается определить модель автомобиля и версию мультимедийной системы.</p>
+        <p>Поиск одновременно охватывает F-Droid, IzzyOnDroid и APKPure. Результаты для одного приложения объединяются. В версии 0.24.1 все три источника включены по умолчанию; каждый можно отключить в настройках отдельно.</p>
+
+        <h2>Совместимость APK и зависимости от Google</h2>
+        <p>Предварительная оценка использует сведения из каталогов. После загрузки обычного APK выполняется более подробная проверка файла: версия Android, архитектура процессора, необходимые функции и системные библиотеки. Пакеты из нескольких APK в этой версии не проходят такую же проверку.</p>
+        <p>Отдельный отчёт показывает найденные в манифесте ссылки на Google Play Services и Firebase, например Google Maps, вход в аккаунт Google, Play Integrity, платежи, уведомления и геолокацию. Он помогает оценить возможные ограничения, но не гарантирует работоспособность всех функций.</p>
+        <p>Если источник публикует контрольную сумму SHA-256 и проверка включена, APK Finder сравнивает её с загруженным файлом. Установка выполняется штатным установщиком Android с подтверждением пользователя, без root и скрытой установки.</p>
+        <p>Интерфейс рассчитан на широкие экраны автомобильных мультимедийных систем и крупные сенсорные элементы. Используйте его только на стоянке.</p>
+
+        <h2 id="compatibility">Проверенные устройства и совместимость</h2>
+        <p>Данные взяты из описания версии 0.24.1 и информации владельца о последующем тестировании. Совместимость зависит от конкретного устройства и прошивки.</p>
+        <div class="tablewrap">
+          <table class="roster">
+            <thead><tr><th scope="col">Устройство или среда</th><th scope="col">Статус тестирования</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Устройство">Leopard 7</td><td data-label="Статус">Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны</td></tr>
+              <tr><td data-label="Устройство">Android 13 без сервисов Google</td><td data-label="Статус">Проверено в эмуляторе Android, не на реальном автомобиле</td></tr>
+              <tr><td data-label="Устройство">Android 14</td><td data-label="Статус">Не проверено для этой версии</td></tr>
+              <tr><td data-label="Устройство">Другие головные устройства BYD DiLink</td><td data-label="Статус">Не проверены согласно описанию версии 0.24.1</td></tr>
+              <tr><td data-label="Устройство">Другие китайские автомобили</td><td data-label="Статус">Результаты по конкретным моделям отсутствуют</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Автоматическое распознавание модели не означает, что приложение было проверено на этой машине. Сообщая о результатах, указывайте модель, год выпуска, рынок, версию Android и прошивку, а также результат поиска, загрузки и установки. Не передавайте VIN или личные данные.</p>
+
+        <h2 id="faq">Часто задаваемые вопросы</h2>
+        <h3>Заменяет ли APK Finder сервисы Google?</h3>
+        <p>Нет. Он ищет приложения в альтернативных каталогах и проверяет их совместимость, но не устанавливает и не эмулирует сервисы Google.</p>
+        <h3>Можно ли установить APK на заблокированную магнитолу?</h3>
+        <p>Только если производитель разрешает установку сторонних приложений. APK Finder не снимает блокировки и не получает root-права.</p>
+        <h3>Гарантирует ли проверка работу приложения?</h3>
+        <p>Нет. Программа проверяет известные технические требования, но не может протестировать все функции стороннего приложения.</p>
+        <h3>Нужны ли интернет и аккаунт Google?</h3>
+        <p>Для поиска и загрузки нужен интернет. Сам APK Finder не требует аккаунта Google; выбранные вами приложения могут иметь собственные требования.</p>
+        <h3>Что делать, если приложение не найдено или не устанавливается?</h3>
+        <p>Проверьте включённые источники, доступные версии и результаты анализа. См. <a href="apk-finder-install-guide-ru.html#troubleshooting">раздел решения проблем</a>.</p>
+
+        <h2>Конфиденциальность</h2>
+        <p>Анализ совместимости и проверка APK выполняются на устройстве, без рекламы и аналитики. При включённом APKPure поисковые запросы передаются на apkpure.com. Ручная проверка обновлений обращается к GitHub. Подробности — в <a href="privacy.html" hreflang="en">политике конфиденциальности (на английском)</a>.</p>
+        <p>Вопросы и сообщения об ошибках: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+      </div>
+    </main>
+  </div>
+HTML
+  page_close ru
+}
+
+apk_install_guide_ru () {
+  page_open "Как установить приложения на Android-магнитолу без Google Play — APK Finder" \
+    "Инструкция для китайских автомобилей: как скачать и установить APK без Google Play, проверить совместимость с Android и устранить ошибки установки." \
+    "" "apk-finder-install-guide-ru.html" ru
+  cat <<'HTML'
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="apk-finder-ru.html">APK Finder</a></p>
+        <h1>Как установить приложения на Android-магнитолу без Google Play</h1>
+        <p>Пошаговая инструкция для мультимедийных систем китайских автомобилей без сервисов Google.</p>
+        <p><a href="apk-finder-install-guide.html" hreflang="en" lang="en">English</a></p>
+HTML
+  apk_download_ru
+  cat <<'HTML'
+      </div>
+    </div>
+  </div>
+  <div class="layout">
+HTML
+  apk_rail_ru guide
+  cat <<'HTML'
+    <main class="content" id="main">
+      <div class="prose">
+        <h2 id="requirements">Перед началом</h2>
+        <p>Речь идёт о встроенной системе автомобиля на базе Android, а не об Android Auto или Apple CarPlay. Отсутствие Google Play Store не означает, что любой APK будет совместим.</p>
+        <ul>
+          <li>Припаркуйте автомобиль в безопасном месте.</li>
+          <li>Проверьте, что головное устройство работает на Android 8.0 или новее и разрешает установку APK из сторонних источников.</li>
+          <li>Проверьте интернет-соединение и свободное место.</li>
+          <li>Используйте разрешённый производителем способ установки; не обходите ограничения и не изменяйте системы, отвечающие за безопасность автомобиля.</li>
+        </ul>
+        <p>APK Finder не требует root или аккаунта Google. Ознакомьтесь с <a href="apk-finder-ru.html#compatibility">данными о тестировании и совместимости</a>.</p>
+
+        <h2 id="install">1. Установите APK Finder</h2>
+HTML
+  if has_download apk-finder; then
+    cat <<'HTML'
+        <ol>
+          <li>Откройте <a href="download-apk-finder.html#files">официальную страницу загрузки</a> в браузере автомобиля или скачайте файл на другом устройстве и перенесите разрешённым способом.</li>
+          <li>Скачайте APK из раздела <span lang="en">Files</span>. По возможности сравните SHA-256 файла с опубликованной контрольной суммой. При несовпадении не устанавливайте файл.</li>
+          <li>Откройте APK в браузере или файловом менеджере. Если Android запросит разрешение на установку из этого источника, предоставьте его только если доверяете источнику и производитель разрешает установку.</li>
+          <li>Подтвердите установку в системном установщике Android и откройте APK Finder.</li>
+        </ol>
+HTML
+  else
+    printf '        <p>Публичная версия пока недоступна. Следите за обновлениями на <a href="apk-finder-ru.html">странице приложения</a>, не используйте непроверенные копии.</p>\n'
+  fi
+  cat <<'HTML'
+        <p>Если производитель запрещает установку сторонних приложений, APK Finder не может снять это ограничение. Обратитесь к производителю или в авторизованный сервис.</p>
+
+        <h2 id="search">2. Найдите приложение</h2>
+        <p>Откройте APK Finder, введите название приложения в поле <strong lang="en">Search apps…</strong> и нажмите <strong lang="en">Search</strong>. Поиск выполняется в активных источниках F-Droid, IzzyOnDroid и APKPure. Сравните издателя, имя пакета и версию. Доступность источников и их содержимое могут меняться.</p>
+        <p>Откройте сведения о приложении. Предварительная оценка учитывает доступные сведения о версии Android и архитектуре процессора, но данные каталогов не всегда полны.</p>
+
+        <h2 id="inspect">3. Скачайте и проверьте APK</h2>
+        <p>Выберите подходящую версию и нажмите <strong lang="en">Download</strong>. Для обычного APK программа может проверить сам файл: версию Android, архитектуру процессора, системные библиотеки, обязательные аппаратные возможности и возможные зависимости от Google. Если автоматическая проверка выключена, запустите <strong lang="en">Inspect</strong>. При наличии опубликованной контрольной суммы и включённой проверке APK Finder сравнит SHA-256 файла.</p>
+        <p>Изучите подробный отчёт. Совпадение контрольной суммы не является сертификатом безопасности, а совместимость не гарантирует работу приложения. Устанавливайте ПО только от издателей, которым доверяете.</p>
+        <h3>Почему приложения могут не работать без Google</h3>
+        <ul>
+          <li>Вход через Google может быть недоступен.</li>
+          <li>Карты, уведомления и отдельные функции геолокации могут не работать.</li>
+          <li>Приложения, требующие Play Integrity или данных, доставляемых через Google Play, могут не запускаться.</li>
+        </ul>
+        <p>Оценка по манифесту помогает обнаружить такие зависимости, но не заменяет реальное тестирование приложения.</p>
+
+        <h2 id="confirm">4. Подтвердите установку</h2>
+        <p>Нажмите <strong lang="en">Install</strong> после ознакомления с результатами. Не игнорируйте предупреждения. При необходимости разрешите установку из APK Finder, если это допустимо; затем подтвердите действие в системном установщике Android.</p>
+        <p>Обычный APK устанавливается через Android. Пакеты XAPK и APKM могут требовать отдельного совместимого установщика и в описанной версии не проходят такую же проверку. Ознакомьтесь с руководством к версии.</p>
+
+        <h2 id="troubleshooting">Решение проблем</h2>
+        <h3>Нет результатов поиска</h3>
+        <p>Проверьте интернет и включённые источники. Первая загрузка каталога F-Droid может занять время. Попробуйте точное название или имя пакета.</p>
+        <h3>Android сообщает, что приложение не установлено</h3>
+        <p>Проверьте версию Android, архитектуру процессора, наличие системных библиотек, свободное место и ограничения установщика. Если машина блокирует сторонние APK, обратитесь к производителю.</p>
+        <h3>Не удаётся обновить приложение</h3>
+        <p>Android может отклонить более старую версию или файл, подписанный другим ключом. Получите обновление из исходного доверенного источника. Не удаляйте установленную программу только ради обхода предупреждения: это может удалить её данные.</p>
+        <h3>Приложение установлено, но не работает</h3>
+        <p>Изучите отчёт о зависимостях от Google и обязательных возможностях устройства. Попробуйте найти альтернативное приложение без отсутствующих сервисов. APK Finder не предоставляет сервисы Google и не гарантирует работу программы на конкретном автомобиле.</p>
+        <h3>Куда обратиться за помощью</h3>
+        <p>См. <a href="apk-finder-ru.html">страницу APK Finder</a> и <a href="apk-finder-ru.html#compatibility">статус тестирования</a>. Сообщите модель, год выпуска и рынок автомобиля, версии Android и прошивки, а также этап, на котором возникла ошибка. Не передавайте VIN, данные аккаунта и другую личную информацию.</p>
+HTML
+  if has_download apk-finder; then
+    printf '        <p><a href="download-apk-finder.html#guide" hreflang="en">Полное руководство к версии (на английском)</a>.</p>\n'
+  fi
+  cat <<'HTML'
+        <h2 id="privacy">Конфиденциальность</h2>
+        <p>Анализ APK выполняется локально, без рекламы и аналитики. Для поиска и загрузки нужны обращения к репозиториям; в версии 0.24.1 все три источника включены по умолчанию, и при включённом APKPure поисковые запросы передаются этому сервису. Ручная проверка обновлений обращается к GitHub. См. <a href="privacy.html" hreflang="en">политику конфиденциальности (на английском)</a>.</p>
+      </div>
+    </main>
+  </div>
+HTML
+  page_close ru
+}
+
 # --- index page --------------------------------------------------------------
 # --- home page category panels ----------------------------------------------
 # The home page names the four categories and what each is for; the roster
@@ -1872,7 +2283,7 @@ category_panels () {
 index_page () {
   page_open "Bluebonnet Studios — Software Catalog" \
     "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." \
-    "catalog"
+    "catalog" "index.html"
 cat <<HTML
   <div class="page-head">
 $(art index crown)
@@ -1944,6 +2355,26 @@ check_copy () {
   done
 }
 
+# Build the sitemap from the public page inventory, never from a filesystem
+# glob: stale pages, unlisted apps and cached release documents are not entries.
+sitemap () {
+  printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  {
+    printf '%s\n' index.html about.html privacy.html downloads.html
+    printf '%s\n' "$CATEGORIES" | cut -d'|' -f2
+    printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug rest; do
+      [ -n "$slug" ] && printf '%s.html\n' "$slug"
+    done
+    for slug in $DOWNLOAD_SLUGS; do printf 'download-%s.html\n' "$slug"; done
+    if [ -n "$(tool_field apk-finder 1)" ]; then
+      printf '%s\n' apk-finder-install-guide.html apk-finder-ru.html apk-finder-install-guide-ru.html
+    fi
+  } | while IFS= read -r page; do
+    printf '  <url><loc>%s</loc></url>\n' "$(page_url "$page")"
+  done
+  printf '%s\n' '</urlset>'
+}
+
 # --- drive -------------------------------------------------------------------
 check_copy
 
@@ -1975,6 +2406,11 @@ done
 for slug in $DOWNLOAD_SLUGS; do
   download_page "$slug" > "download-$slug.html"
 done
+if [ -n "$(tool_field apk-finder 1)" ]; then
+  apk_install_guide > apk-finder-install-guide.html
+  apk_product_ru > apk-finder-ru.html
+  apk_install_guide_ru > apk-finder-install-guide-ru.html
+fi
 # A download page whose tool no longer has a download would keep offering a
 # withdrawn release, so it goes. Only pages this build generates are touched.
 for f in download-*.html; do
@@ -1985,4 +2421,6 @@ for f in download-*.html; do
     *) rm -f -- "$f"; echo "build: removed $f — $s no longer has a download" ;;
   esac
 done
+sitemap > sitemap.xml
+printf 'User-agent: *\nDisallow:\nSitemap: %ssitemap.xml\n' "$SITE_URL" > robots.txt
 echo "built: index, about, privacy, downloads, $(printf '%s\n' "$DOWNLOAD_SLUGS" | grep -c .) download pages, $(printf '%s\n' "$CATEGORIES" | wc -l | tr -d ' ') categories, $(total_tools) tool pages — $(ls -1 *.html | wc -l | tr -d ' ') files"

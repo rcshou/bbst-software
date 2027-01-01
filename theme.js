@@ -19,6 +19,9 @@
   }
 
   function describe(theme) {
+    if (root.lang === "ru") {
+      return theme === "dark" ? "Включить светлую тему" : "Включить тёмную тему";
+    }
     return theme === "dark"
       ? "Switch to the light theme"
       : "Switch to the dark theme";

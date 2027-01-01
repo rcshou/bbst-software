@@ -22,6 +22,7 @@ a separate public repository, `rcshou/bbst-downloads`, and listed on `downloads.
 | `<slug>.html` | One page per app listed in `CATALOG.txt` |
 | `downloads.html` | Published builds, with each file's SHA-256 |
 | `download-<slug>.html` | One download page per tool with a published release |
+| `apk-finder-install-guide.html` | Practical installation guide, generated when APK Finder is listed |
 | `styles.css` | Single stylesheet shared by every page |
 | `theme-init.js` | Applies the stored theme before first paint, from each page's head |
 | `theme.js` | Theme toggle wiring |
@@ -32,6 +33,7 @@ a separate public repository, `rcshou/bbst-downloads`, and listed on `downloads.
 | `downloads-cache.tsv` | Fetched download files, generated |
 | `downloads-docs/` | Each listed release's notes, README and user guide, rendered to HTML, generated |
 | `build.sh` | Generates every page from the catalog, the cache and the downloads cache |
+| `sitemap.xml`, `robots.txt` | Generated public URL inventory and crawler sitemap reference |
 | `tests/` | Offline tests for both fetch scripts and the build |
 | `CNAME` | Custom domain for GitHub Pages |
 | `.github/ISSUE_TEMPLATE/` | Issue routing config and two issue forms |
@@ -140,6 +142,47 @@ at the bottom of that file. Its `<slug>.html` is left behind; delete it delibera
 removing a published page breaks any link to it.
 
 Counts, navigation and cross-links follow the catalog automatically.
+
+### Search discovery
+
+Every generated page has an absolute canonical URL and matching Open Graph title,
+description and URL. The home canonical is `https://dev.bbst.us/`; all existing
+`.html` paths stay unchanged. The build uses the same URL function for its generated
+`sitemap.xml`, including only the fixed public pages, catalogued categories and tools,
+current public download pages, and generated installation guides for listed tools. It does not crawl the working directory or list
+cached documentation, unlisted apps, orphan pages or private repository URLs.
+`robots.txt` points to the sitemap. Do not edit either generated file by hand.
+
+APK Finder uses a search-oriented product and download title, and its product page
+includes Schema.org SoftwareApplication microdata. Its prominent download link
+is shown only if a public build exists. Version metadata is emitted only when the
+catalog and the published download agree. No price or rating is inferred, and the
+strict content security policy is unchanged. Social previews use the existing studio wordmark.
+App-specific preview images require genuine approved screenshots. Search indexing and enhanced search
+appearance depend on search engines and are not guaranteed.
+
+The APK Finder product page also contains a quick-start guide, FAQ and a
+release-specific compatibility record. Its linked installation article covers head
+unit requirements, Android permission prompts, search, inspection, installation
+and troubleshooting. It is generated and included in the sitemap and single-file
+preview only when APK Finder appears in the catalog; download links appear only
+when a public build is available. Test records explicitly distinguish published
+release evidence from untested devices. Update those records against genuine
+test evidence rather than inferring brand or model compatibility.
+
+Russian equivalents are generated at `apk-finder-ru.html` and
+`apk-finder-install-guide-ru.html` only while APK Finder is catalogued.
+Both English/Russian pairs use their own canonical, reciprocal `hreflang`
+links (en, ru and x-default pointing to English), and visible language links.
+The sitemap and single-file preview include both translations. Maintain the
+Russian product and guide copy alongside their English equivalents in
+`build.sh`; match test status and limitations, and do not imply the app itself
+has a Russian interface. All languages use the same cache-derived official
+download page and original release documents, with no automatic redirect.
+
+After approved deployment, the sitemap can be submitted through Google Search
+Console, Bing Webmaster Tools and Yandex Webmaster. Never add private repository
+data to public metadata.
 
 ## Downloads
 

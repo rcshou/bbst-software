@@ -91,7 +91,7 @@ face-assistant	rcshou/lr-faces	FaceAssistant.lrplugin	Face Assistant for Lightro
 location-caption	rcshou/LR_location_caption	LocationCaptionAssistant.lrplugin	Location Caption Assistant for Lightroom	Lightroom	Plugin	beta	Suggests the landmark a GPS-tagged photo was actually taken at
 geocrawler	rcshou/geocrawler_ps		Geocrawler	Geoscience	Windows	private	Audits a subsurface data repository and tells you what is in it
 segy-coordinate-security	rcshou/seis_coord		SEG-Y Coordinate Security	Geoscience	Windows	private	Share seismic data without giving away where it was shot
-apk-finder	rcshou/apk_finder		APK Finder	Web & Mobile	Android	released	Finds, checks and installs Android apps on devices with no Google Play Services
+apk-finder	rcshou/apk_finder		APK Finder	Web & Mobile	Android	released	Finds, checks and installs Android apps on Chinese car head units and other devices without Google Play Services
 cassandra-risking	rcshou/cassandraV2		Cassandra Risking	Geoscience	Windows	private	Risking app	@cos_app/version.py
 
 # =============================================================================

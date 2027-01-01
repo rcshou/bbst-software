@@ -52,7 +52,7 @@
       <div>
         <p class="eyebrow">Privacy policy</p>
         <h1>What stays on your machine, <span class="hl">and what does not.</span></h1>
-        <p>Effective 1 January 2027. This policy covers every application listed in this
+        <p>Effective 31 December 2026. This policy covers every application listed in this
            catalog and this website itself.</p>
       </div>
     </div>
@@ -102,7 +102,7 @@
             <tr><td>SEG-Y Coordinate Security</td><td>Optional map tiles, off until you enable them</td></tr>
             <tr><td>Location Caption Assistant for Lightroom</td><td>Looks up place names for coordinates already stored in your photographs</td></tr>
             <tr><td>Bakmil Metro Schedule</td><td>A website; loads and caches its own timetable</td></tr>
-            <tr><td>APK Finder</td><td>Searches and downloads from the app repositories you enable</td></tr>
+            <tr><td>APK Finder</td><td>Searches, downloads and checks for updates in the app repositories you enable; checks for its own updates when you ask</td></tr>
             <tr><td>Scientific OCR Bench</td><td>Downloads engine components and models; reads documents on your own computer</td></tr>
           </tbody>
         </table>
@@ -199,19 +199,27 @@
            Its links to the Baku Metro timetable and to GitHub contact those sites only if you
            follow them.</p>
 
-        <h3>APK Finder — the app repositories you enable</h3>
+        <h3 id="apk-finder">APK Finder — the app repositories you enable</h3>
         <p>APK Finder searches app repositories and downloads apps from them, so it has to contact
-           them. In release 0.24.1, F-Droid, IzzyOnDroid and APKPure are all enabled by default;
-           each can be switched off independently in Settings. Like any
-           web request, each one reveals your IP address and which apps you look at or download.</p>
+           them. Requests go to the repositories switched on in its settings: F-Droid, IzzyOnDroid and
+           APKPure. All three are on when you first install the app, and you can turn each one off.
+           Like any web request, each one reveals your IP address and which apps you look at or
+           download.</p>
         <p>F-Droid and IzzyOnDroid searches run against a catalogue downloaded to your device, so
            <strong>your search terms stay on the device</strong>. APKPure publishes no such
            catalogue: <strong>when APKPure is enabled, your search terms are sent to
            apkpure.com.</strong> App icons are loaded from the addresses the repositories list; turn
            off &ldquo;Allow repository icons/images&rdquo; and no image requests are made. The
            one-tap download of the SAI installer always comes from F-Droid, even if F-Droid is
-           switched off for searching. Using &ldquo;Check for updates&rdquo; contacts GitHub
-           to check the public APK Finder releases.</p>
+           switched off for searching.</p>
+        <p>The Updates screen looks for newer versions of apps you installed, only when you open it.
+           F-Droid and IzzyOnDroid are compared on the device. <strong>When APKPure is enabled, it
+           is sent the package names of installed apps that the other two do not cover</strong>,
+           which tells it that those apps are on your device. Apps that came with the device and
+           apps without a launcher icon are not included.</p>
+        <p>&ldquo;Check for updates&rdquo; in Settings asks GitHub, only when you tap it, which version
+           of APK Finder is published. If you choose to download the update, that comes from GitHub
+           too, and Android asks you before it is installed.</p>
         <p>Device profiling, compatibility checks and inspection of downloaded apps all run on the
            device. Your device profile, download history and diagnostic log never leave it unless
            you export them yourself. It contains no analytics, advertising or Google services

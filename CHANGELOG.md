@@ -4,6 +4,21 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Fixed
+- **`fetch-catalog.sh` on Windows:** the proprietary-licence check used `grep -iF`, which
+  aborts in the GNU grep 3.0 shipped with Git for Windows, so a closed-source application
+  showed "Not stated" instead of "Proprietary" and its test failed. It now uses `grep -qi`
+  with the same phrase. No version changes (none exists).
+
+### Added
+- **Search discoverability:** every page now names its own address with a canonical link and
+  Open Graph tags, and the build writes `sitemap.xml` (every page, no per-page dates) and
+  `robots.txt` (allows everything, names the sitemap) from one `SITE_URL`, which a test
+  checks against `CNAME`. Tool page titles now say what the tool does, for example
+  "Project2Excel — Convert Microsoft Project .mpp files to Excel", from `tool_title_phrase`
+  in `build.sh`; each restates the page's own description. JSON-LD structured data was
+  left out: it needs an inline script block, which the site's policy forbids. No version of this site changes (none exists).
+
 ### Changed
 - **Russian APK Finder pages:** localized the product overview and installation
   guide with reciprocal language links, self-referencing canonicals and sitemap
@@ -12,18 +27,40 @@ All notable changes to the public catalog site are recorded here.
 - **APK Finder installation and compatibility guidance:** added a quick start,
   FAQ, documented test status and a dedicated linked car-head-unit installation and
   troubleshooting article, included in the generated sitemap and preview.
-  Clarified inspection limits, optional verification and emulator versus vehicle testing.
-  Corrected the privacy policy's repository defaults and manual GitHub update check against
-  the 0.24.1 release source; effective date 1 January 2027. No site or application version changed.
-- **Search discoverability:** every generated page has canonical and Open Graph metadata,
-  and the build generates a sitemap and robots.txt from the published catalog pages.
-  APK Finder now highlights Android car head units without Google Play Services, with
-  a prominent download link when released, more descriptive download metadata and
-  SoftwareApplication microdata. Clarified repository requests and conditional checksum
-  verification in its product copy. No site or application version changed.
+  The guide and the Russian pages describe 0.25.0: split packages install directly, checksums
+  are always compared, and opening Updates can send APKPure some installed apps' package names.
+  Both Russian titles fit the 70-character limit. No site or application version changed.
+- **APK Finder search copy:** its page and download page now target Android car head units
+  without Google Play Services, with a prominent download link when a build is published and
+  SoftwareApplication microdata, which needs no script. Every page also names a social
+  preview image. No site or application version changed.
 - The 2026-11-30 handoff records the Markdown Renderer 2.x work: two items closed, and
   open items for macOS, its stale README lines and the privacy section's basis.
   Maintenance only; no version changed.
+- **APK Finder 0.25.0:** the catalog and download page moved from 0.24.1. The privacy policy
+  (effective 31 December 2026) now says that all three app repositories are on at first install,
+  that opening Updates sends APKPure the package names of apps the other two do not cover, and
+  that the app asks GitHub about its own updates only on request. The tool page no longer says
+  that nothing is transmitted or that every file is verified against a published hash; neither
+  held for APKPure. It also covers app updates, self-update and split-APK installs.
+- **Catalog refreshed with it:** Project2Excel 1.1.25 → 1.1.37, Excel2Project 0.9.36 → 0.9.53,
+  PDF Classifier 1.2.3 → 1.2.16, Scientific OCR Bench 0.4.529 → 0.4.607, Geocrawler 2.20.29 →
+  2.20.39. Only version numbers moved; page text was not re-checked against these releases.
+  No version of this site changes (none exists).
+- **Catalog refreshed:** Scientific OCR Bench 0.4.526 → 0.4.529, read from the repository's
+  version file (it has no release). The page text was checked against the four commits since
+  0.4.526: they add formula-scoring tools, tests and design notes for the project's own
+  benchmark and move no existing figure, and the page makes no claim about them, so only the
+  version number changed. No version of this site changes (none exists).
+- **Markdown Renderer page checked against 2.1.2** (2.1.1 was never released): the page no
+  longer says the app has formatting buttons, which 2.1.2 removed, and describes the Source
+  and Split views and the Save button instead. The "What's new" box gains a line for the
+  2.1.2 interface changes. "Updated" date set to 10 December 2026. No version of this site
+  changes (none exists).
+- **Catalog refreshed again:** Project2Excel 1.1.21 → 1.1.25, Excel2Project 0.9.30 → 0.9.36,
+  Markdown Renderer 2.1.0 → 2.1.2, Scientific OCR Bench 0.4.524 → 0.4.526; "Updated" date set
+  to 9 December 2026. Only version numbers moved; page text was not re-checked against these
+  releases. No version of this site changes (none exists).
 - **Catalog refreshed:** Project2Excel 1.1.20 → 1.1.21, Excel2Project 0.9.28 → 0.9.30,
   Markdown Renderer 1.9.6 → 2.1.0, Scientific OCR Bench 0.4.508 → 0.4.524, Geocrawler
   2.20.23 → 2.20.29; "Updated" date set to 8 December 2026. No version of this site changes

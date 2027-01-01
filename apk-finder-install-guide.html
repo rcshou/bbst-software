@@ -97,7 +97,7 @@
         <p>Open the app&rsquo;s details. APK Finder checks its repository metadata against your device profile and shows a <em>preliminary</em> result. It considers available information about Android version and CPU architecture, but repository data alone cannot confirm every requirement.</p>
 
         <h2 id="inspect">3. Download and inspect</h2>
-        <p>Choose a suitable version and tap <strong>Download</strong>. For a standard APK, the app can inspect the file itself and compare it with the device profile; checks include Android version, processor architecture, required device features, system libraries and potential Google dependencies. If automatic inspection is disabled, use <strong>Inspect</strong> or allow the check to run before installation. Where verification is enabled and the repository publishes a checksum, APK Finder compares the downloaded file with it.</p>
+        <p>Choose a suitable version and tap <strong>Download</strong>. For a standard APK, the app can inspect the file itself and compare it with the device profile; checks include Android version, processor architecture, required device features, system libraries and potential Google dependencies. If automatic inspection is disabled, the same checks run when you tap <strong>Install</strong> or <strong>Inspect</strong>. When the repository publishes a checksum, APK Finder always compares the downloaded file with it. APKPure publishes none, so for a new install from there the app warns that nothing confirms the file is genuine: check the package name and developer.</p>
         <p>Use <strong>Inspect</strong> to review the detailed findings. A valid checksum is not a security certification, and a compatibility result is not a guarantee of safety or functionality. Only install software from a publisher you trust.</p>
         <h3>Why apps may still fail without Google services</h3>
         <ul>
@@ -109,7 +109,7 @@
 
         <h2 id="confirm">4. Confirm installation</h2>
         <p>Tap <strong>Install</strong> after reading the results. If warnings are shown, review them rather than ignoring them. Android may ask you to allow APK Finder to install apps from this source; approve only when appropriate. The system installer still requires your confirmation.</p>
-        <p>A conventional APK can use Android&rsquo;s installer directly. Split packages such as XAPK or APKM may need a compatible bundle installer and, in the documented release, do not receive the same APK inspection. Consult the release user guide before proceeding. Use the app only while it is safe to do so.</p>
+        <p>APK Finder also installs split packages (XAPK, APKS and unencrypted APKM) through Android&rsquo;s installer and checks them when you tap Install. Games with separate data files and encrypted APKM files need another installer, and some head units may refuse split packages; the release user guide explains what to do. Use the app only while it is safe to do so.</p>
 
         <h2 id="troubleshooting">Troubleshooting</h2>
         <h3>There are no search results</h3>
@@ -124,7 +124,7 @@
         <p>See the <a href="apk-finder.html">APK Finder product page</a> for contact details and the <a href="apk-finder.html#compatibility">documented test status</a>. Include the vehicle model, year, market, Android version and firmware, and the step that failed. Do not share your VIN, account details or personal information.</p>
         <p><a href="download-apk-finder.html#guide">Read the full APK Finder release user guide</a> for the detailed settings and inspection results.</p>
         <h2 id="privacy">Privacy</h2>
-        <p>APK Finder runs compatibility analysis and inspection locally, without analytics or advertising. It contacts the enabled repositories to find and download apps. In release 0.24.1 all three repositories are enabled by default; APKPure receives search terms when it is enabled. Using &ldquo;Check for updates&rdquo; contacts GitHub for release information. See the <a href="privacy.html">privacy policy</a> for more information.</p>
+        <p>APK Finder runs compatibility analysis and inspection locally, without analytics or advertising. It contacts the enabled repositories to find and download apps. All three repositories are on when you first install the app, and each can be turned off. While APKPure is on, it receives your search terms and, when you open Updates, the package names of installed apps that the other two do not cover. &ldquo;Check for updates&rdquo; contacts GitHub only when you tap it. See the <a href="privacy.html#apk-finder">privacy policy</a> for more information.</p>
       </div>
     </main>
   </div>

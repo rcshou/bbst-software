@@ -22,6 +22,7 @@ cp "$ROOT/build.sh" "$work/"
   printf 'sourced\tacme/d\t\tSourced Tool\tBusiness\tWindows\tdev\tA tool\t@app/version.py\n'
   # A version file not yet fetched: a dash, never the path.
   printf 'unfetched\tacme/e\t\tUnfetched Tool\tBusiness\tWindows\tdev\tA tool\t@app/version.py\n'
+  # A released tool with a search-title phrase in build.sh: the title says what it does.
   printf 'apk-finder\tacme/private-app\t\tAPK Finder\tWeb & Mobile\tAndroid\treleased\tAn app finder\n'
 } > "$work/CATALOG.txt"
 printf '# slug\tversion\tlicense\nfetched\t2.0.0\tApache-2.0\nauthored\t—\tApache-2.0\nbare\t—\tNot stated\nsourced\t0.8.14\tProprietary\napk-finder\t9.8.7\tApache-2.0\n' > "$work/catalog-cache.tsv"
@@ -53,6 +54,28 @@ check "no page loads a third-party font"      0   "$(grep -l 'fonts.googleapis\|
 check "no inline script"                      0   "$(grep -l '<script>' "$work"/*.html | wc -l | tr -d ' ')"
 check "section labels are headings"           0   "$(grep -l '<p class="section-label">' "$work"/*.html | wc -l | tr -d ' ')"
 
+# Discoverability: every page names its own address, the sitemap lists exactly the
+# pages that exist, and robots.txt points at it.
+site="$(sed -n 's/^SITE_URL="\(.*\)"$/\1/p' "$ROOT/build.sh")"
+check "SITE_URL matches CNAME"                "https://$(tr -d '\r\n' < "$ROOT/CNAME")" "$site"
+check "every page has a canonical link"       0   "$(grep -L '<link rel="canonical" href="' "$work"/*.html | wc -l | tr -d ' ')"
+check "every page's og:url equals its canonical" 0 "$(for f in "$work"/*.html; do
+  [ "$(sed -n 's/.*<link rel="canonical" href="\([^"]*\)".*/\1/p' "$f")" = "$(sed -n 's/.*<meta property="og:url" content="\([^"]*\)".*/\1/p' "$f")" ] || echo "$f"; done | wc -l | tr -d ' ')"
+check "home page canonical is the site root"  yes "$(has index.html "<link rel=\"canonical\" href=\"$site/\" />")"
+check "tool page canonical names its file"    yes "$(has fetched.html "<link rel=\"canonical\" href=\"$site/fetched.html\" />")"
+check "sitemap lists every page once"         "$(ls "$work"/*.html | wc -l | tr -d ' ')" "$(grep -c '<loc>' "$work/sitemap.xml")"
+check "sitemap lists a tool page"             yes "$(has sitemap.xml "<loc>$site/fetched.html</loc>")"
+check "sitemap lists the home page as the root" yes "$(has sitemap.xml "<loc>$site/</loc>")"
+check "sitemap names no page that is missing" ""  "$(sed -n 's|.*<loc>'"$site"'/\(.*\)</loc>.*|\1|p' "$work/sitemap.xml" | while read -r f; do [ -z "$f" ] || [ -f "$work/$f" ] || printf '%s ' "$f"; done)"
+check "robots.txt names the sitemap"          yes "$(has robots.txt "Sitemap: $site/sitemap.xml")"
+check "a tool with a phrase titles itself by what it does" yes "$(has apk-finder.html '<title>APK Finder — Android Apps for Chinese Cars Without Google Play</title>')"
+check "a tool without a phrase keeps the plain title"      yes "$(has fetched.html '<title>Fetched Tool — Bluebonnet Studios</title>')"
+# Characters, not bytes, whatever the locale: UTF-8 continuation bytes are dropped.
+check "no page title runs past 70 characters" 0 "$(for f in "$work"/*.html; do sed -n 's/.*<title>\(.*\)<\/title>.*/\1/p' "$f" | LC_ALL=C tr -d '\200-\277' | LC_ALL=C awk 'length($0)>70'; done | wc -l | tr -d ' ')"
+check "robots.txt blocks nothing"             0   "$(grep -ci 'disallow' "$work/robots.txt")"
+
+[ "$fail" = 0 ] || cat "$work/out.txt"
+
 # Every real generated HTML page has one canonical, identical to its og:url;
 # the sitemap uses that exact public inventory, not arbitrary files.
 check_seo () {
@@ -75,23 +98,23 @@ check_seo () {
 check_seo
 check "robots points to sitemap" yes "$(has robots.txt 'Sitemap: https://dev.bbst.us/sitemap.xml')"
 check "escaped category title" yes "$(has web-apps.html 'content="Web &amp; Mobile — Bluebonnet Studios"')"
-check "APK title targets searches" yes "$(has apk-finder.html '<title>APK Finder — Android Apps for Chinese Cars Without Google Play</title>')"
 check "no download CTA without release" no "$(has apk-finder.html 'itemprop="downloadUrl"')"
 check "no sitemap download entry without release" no "$(has sitemap.xml 'download-apk-finder.html')"
 check "APK software schema" yes "$(has apk-finder.html 'itemtype="https://schema.org/SoftwareApplication"')"
-check "APK privacy disclosure" yes "$(has apk-finder.html 'search terms are sent to apkpure.com')"
+check "APK privacy disclosure" yes "$(has apk-finder.html 'it receives your search terms and, when you open Updates, the names of some installed apps')"
 check "APK false privacy claim removed" no "$(has apk-finder.html 'Nothing is transmitted.')"
 check "APK quick start exists" yes "$(has apk-finder.html 'id="quick-start"')"
 check "APK FAQ exists" yes "$(has apk-finder.html 'id="faq"')"
 check "APK compatibility distinguishes tested and untested" yes "$(has apk-finder.html 'Not tested for this release')"
 check "Leopard 7 testing is explicitly qualified" yes "$(has apk-finder.html 'Leopard 7</td><td data-label="Test status">Owner-reported testing')"
-check "Android emulator testing distinguished from real vehicles" yes "$(has apk-finder.html 'Tested in an Android emulator; not a real vehicle compatibility test')"
-check "APK privacy default repositories verified" yes "$(has privacy.html 'F-Droid, IzzyOnDroid and APKPure are all enabled by default')"
+check "Android emulator testing distinguished from real vehicles" yes "$(has apk-finder.html 'the 0.24.1 test used an emulator, not a vehicle')"
+check "APK privacy default repositories verified" yes "$(has privacy.html 'All three are on when you first install the app')"
 check "APK stale default privacy claim removed" no "$(has privacy.html 'which are off until you enable them')"
-check "APK update network disclosure" yes "$(has privacy.html 'Using &ldquo;Check for updates&rdquo; contacts GitHub')"
-check "Privacy effective date updated" yes "$(has privacy.html 'Effective 1 January 2027.')"
-check "Guide states repository defaults" yes "$(has apk-finder-install-guide.html 'all three repositories are enabled by default')"
-check "Guide discloses update network request" yes "$(has apk-finder-install-guide.html 'Using &ldquo;Check for updates&rdquo; contacts GitHub')"
+check "APK update network disclosure" yes "$(has privacy.html 'in Settings asks GitHub, only when you tap it')"
+check "Privacy effective date matches the policy" yes "$(has privacy.html 'Effective 31 December 2026.')"
+check "Updates disclosure in the policy" yes "$(has privacy.html 'is sent the package names of installed apps')"
+check "Guide states repository defaults" yes "$(has apk-finder-install-guide.html 'All three repositories are on when you first install the app')"
+check "Guide discloses update network request" yes "$(has apk-finder-install-guide.html '&ldquo;Check for updates&rdquo; contacts GitHub only when you tap it')"
 check "APK install guide linked from product" yes "$(has apk-finder.html 'href="apk-finder-install-guide.html"')"
 check "APK guide has independent search title" yes "$(has apk-finder-install-guide.html '<title>How to Install Android Apps on a Car Without Google Play — APK Finder</title>')"
 check "APK guide includes troubleshooting" yes "$(has apk-finder-install-guide.html 'id="troubleshooting"')"
@@ -116,10 +139,10 @@ check_apk_languages () {
 }
 check_apk_languages
 check "Unrelated page has no language alternates" no "$(has index.html 'hreflang=')"
-check "Russian product localized title" yes "$(has apk-finder-ru.html '<title>APK Finder — Android-приложения для китайских автомобилей без Google Play</title>')"
-check "Russian guide localized title" yes "$(has apk-finder-install-guide-ru.html '<title>Как установить приложения на Android-магнитолу без Google Play — APK Finder</title>')"
+check "Russian product localized title" yes "$(has apk-finder-ru.html '<title>APK Finder — Android-приложения для китайских авто без Google Play</title>')"
+check "Russian guide localized title" yes "$(has apk-finder-install-guide-ru.html '<title>Как установить приложения на магнитолу без Google Play — APK Finder</title>')"
 check "Russian Leopard 7 qualification" yes "$(has apk-finder-ru.html 'Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны')"
-check "Russian emulator qualification" yes "$(has apk-finder-ru.html 'Проверено в эмуляторе Android, не на реальном автомобиле')"
+check "Russian emulator qualification" yes "$(has apk-finder-ru.html 'версия 0.24.1 проверялась в эмуляторе, не на автомобиле')"
 check "Russian guide troubleshooting anchor" yes "$(has apk-finder-install-guide-ru.html 'id="troubleshooting"')"
 check "Russian product guide link" yes "$(has apk-finder-ru.html 'href="apk-finder-install-guide-ru.html"')"
 check "Russian guide product compatibility link" yes "$(has apk-finder-install-guide-ru.html 'href="apk-finder-ru.html#compatibility"')"
@@ -146,7 +169,15 @@ check "download file remains cache-derived" yes "$(has download-apk-finder.html 
 check "APK guide link from download page" yes "$(has download-apk-finder.html 'href="apk-finder-install-guide.html"')"
 check "APK guide links to current download" yes "$(has apk-finder-install-guide.html 'href="download-apk-finder.html#files"')"
 check "APK guide links to release user guide" yes "$(has apk-finder-install-guide.html 'href="download-apk-finder.html#guide"')"
-check "APK guide warns about split bundle inspection" yes "$(has apk-finder-install-guide.html 'do not receive the same APK inspection')"
+check "APK guide describes split package installs" yes "$(has apk-finder-install-guide.html 'Games with separate data files and encrypted APKM files need another installer')"
+# Facts that stopped being true in APK Finder 0.25.0 must not return in either language.
+for f in apk-finder apk-finder-install-guide apk-finder-ru apk-finder-install-guide-ru; do
+  check "no removed verification setting in $f" 0 "$(grep -c 'verification is enabled\|проверка включена\|включённой проверке' "$work/$f.html")"
+  check "no old split-package limit in $f" 0 "$(grep -c 'not receive the same\|не проходят такую же' "$work/$f.html")"
+done
+for f in apk-finder-install-guide apk-finder-ru apk-finder-install-guide-ru; do
+  check "Updates disclosure in $f" 1 "$(grep -c 'the package names of installed apps\|имена пакетов установленных приложений' "$work/$f.html")"
+done
 check "Download page links to Russian guide" yes "$(has download-apk-finder.html 'href="apk-finder-install-guide-ru.html"')"
 for f in apk-finder-ru.html apk-finder-install-guide-ru.html; do
   check "Russian localized release CTA in $f" yes "$(has "$f" 'href="download-apk-finder.html#files">Скачать APK Finder')"

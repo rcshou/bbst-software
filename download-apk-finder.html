@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download APK Finder 0.24.1 — Android Apps Without Google Play</title>
+  <title>Download APK Finder 0.25.0 — Android Apps Without Google Play</title>
   <meta name="description" content="Download APK Finder for Android car head units without Google Play Services. Find apps, check compatibility and install APKs on Android 8.0 or later." />
   <link rel="canonical" href="https://dev.bbst.us/download-apk-finder.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
-  <meta property="og:title" content="Download APK Finder 0.24.1 — Android Apps Without Google Play" />
+  <meta property="og:title" content="Download APK Finder 0.25.0 — Android Apps Without Google Play" />
   <meta property="og:description" content="Download APK Finder for Android car head units without Google Play Services. Find apps, check compatibility and install APKs on Android 8.0 or later." />
   <meta property="og:url" content="https://dev.bbst.us/download-apk-finder.html" />
   <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
@@ -51,10 +51,10 @@
     <div class="page-head-inner">
       <div>
         <p class="eyebrow"><a href="downloads.html">Downloads</a></p>
-        <h1>APK Finder <span class="hl">0.24.1</span></h1>
+        <h1>APK Finder <span class="hl">0.25.0</span></h1>
         <div class="head-meta">
           
-          <span class="ver">Published 2026-09-25</span>
+          <span class="ver">Published 2026-12-31</span>
         </div>
         <p>Find and check Android apps for Chinese car head units without Google Play Services. Requires Android 8.0 or later and permission to install apps from outside the app store; no root or Google account required.</p> <p><a href="apk-finder-install-guide.html">Installation and troubleshooting guide for car head units</a> &middot; <a href="apk-finder-install-guide-ru.html" hreflang="ru" lang="ru">Инструкция на русском</a></p>
         <p><a href="#files">Files</a> &middot; <a href="#notes">Release notes</a> &middot;
@@ -89,10 +89,10 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td class="file" data-label="File">APKFinder-0.24.1-release.apk</td>
-                    <td class="num" data-label="Size">14.2 MB</td>
-                    <td class="hash" data-label="SHA-256"><code>7014bd2472dbadf4dc7c5072ee4594363525a6599ef319898fc58a9e86ffafb1</code></td>
-                    <td class="act" data-label="Get"><a class="btn" href="https://github.com/rcshou/bbst-downloads/releases/download/apk-finder-v0.24.1/APKFinder-0.24.1-release.apk">Download<span class="visually-hidden"> APKFinder-0.24.1-release.apk</span></a></td>
+                    <td class="file" data-label="File">APKFinder-0.25.0-release.apk</td>
+                    <td class="num" data-label="Size">14.3 MB</td>
+                    <td class="hash" data-label="SHA-256"><code>89fbf798f310701c88b69c820c57ccae5887b8b91151b4f59badd890079b2efa</code></td>
+                    <td class="act" data-label="Get"><a class="btn" href="https://github.com/rcshou/bbst-downloads/releases/download/apk-finder-v0.25.0/APKFinder-0.25.0-release.apk">Download<span class="visually-hidden"> APKFinder-0.25.0-release.apk</span></a></td>
                   </tr>
                 </tbody>
               </table>
@@ -114,45 +114,28 @@
       <section id="notes">
         <h2 class="section-label">Release notes</h2>
         <div class="prose doc">
-<p>Everything since 0.22.0.</p>
+<p>Everything since 0.24.1.</p>
 <h5 class="heading-element">New</h5>
 <ul>
 <li>
-<strong>Ratings.</strong> Apps from APKPure show APKPure's user rating, such as <em>★ 7.9/10</em>, on their search result, and the app's page adds how many ratings it is based on. F-Droid and IzzyOnDroid publish no ratings, so a missing rating says nothing about an app's quality.</li>
+<strong>Updates for your apps.</strong> The new <strong>Updates</strong> button on the start screen lists apps you installed that have a newer compatible version in your enabled repositories. It checks only when you open it. To do this, it sends APKPure the package names of apps that F-Droid and IzzyOnDroid do not cover; turn APKPure off in Settings &gt; Repositories to avoid that.</li>
 <li>
-<strong>Faster-feeling search.</strong> Each repository's results appear as soon as it answers, and a line above them says which repositories are still searching. Before, nothing appeared until the slowest one finished — on a new device, the first F-Droid search downloads the whole catalogue.</li>
+<strong>Split-APK bundles install directly.</strong> XAPK, APKS and unencrypted APKM files no longer need a separate installer app. They get the same safety checks as other apps, and Android asks you to confirm. Versions offered only as a bundle now appear in the list by default. Bundles with separate game data cannot be installed this way, and APK Finder says so; <strong>Export</strong> is still there for SAI.</li>
 <li>
-<strong>Better order.</strong> Results are ordered by how well they match what you typed, whichever repository they come from. An exact match from APKPure no longer sits below dozens of loose F-Droid matches, and APKPure's own best match for your search comes before copies that merely use the same name.</li>
+<strong>APK Finder can update itself.</strong> From this version on, <strong>Settings &gt; About &gt; Check for updates</strong> can download and install a newer version without a browser. It accepts only a file signed like the app you are using. This release still has to be installed by hand.</li>
 </ul>
 <h5 class="heading-element">Safer installs</h5>
 <ul>
-<li>APK Finder now checks that a downloaded file really is the app and version you chose. It refuses a file that turns out to be a different app, and asks you to confirm a different version of the right app.</li>
-<li>It refuses to install an older version over a newer one and says why, instead of Android's unhelpful "App not installed".</li>
-<li>It refuses a file that has changed since it was downloaded; download it again.</li>
-<li>Games that download their data through the Play Store are now flagged as depending on Google: without the Play Store, that data never arrives.</li>
-<li>An app is shown as installed only if the installed copy is signed like the downloaded file. A same-version copy from another repository, which Android refuses, is no longer shown as installed, and <strong>Delete APK after successful install</strong> keeps it. That setting now also keeps split-APK bundles.</li>
+<li>When a repository publishes nothing that proves a file is genuine, as with most new installs from APKPure, APK Finder now says so and asks you to confirm. Search results also show the package name, which helps to spot look-alikes.</li>
+<li>The app lists from F-Droid and IzzyOnDroid are checked against each repository's signature before they are used. The first search after this update downloads them again, so it needs a connection.</li>
+<li>Each file is checked once more at the moment the installer opens, and refused if it has changed.</li>
+<li>Checksums are always compared. The <strong>Verify downloads</strong> setting is gone.</li>
+<li>F-Droid and IzzyOnDroid versions with a known security vulnerability are marked, and test versions (betas) are labelled and no longer offered as the latest.</li>
 </ul>
-<h5 class="heading-element">Downloads</h5>
+<h5 class="heading-element">Fixes</h5>
 <ul>
-<li>A download stops at once with a clear message when the device does not have enough free storage, instead of failing at the end as a "network error".</li>
-<li>A download that turns out to be an error page rather than an app is refused instead of being saved as a package.</li>
-<li>Leftover partial files from an interrupted download, for example when the car was switched off, are cleaned up.</li>
-</ul>
-<h5 class="heading-element">Easier to use in a car</h5>
-<ul>
-<li>Larger touch targets for the top-bar buttons, the buttons in dialogs (including <strong>Install anyway</strong>), and the Device Profile and SAI buttons.</li>
-<li>A quick double tap on the back arrow no longer skips a screen or leaves a blank one.</li>
-<li>An app's page keeps the app's own icon. Before, apps from APKPure showed a screenshot in its place.</li>
-<li>An app's page has <strong>Retry</strong> when it cannot be loaded, <strong>Show all versions</strong> when your settings hide some (for that app only), and names the repository ("F-Droid") instead of an internal id.</li>
-<li>The <strong>Details</strong> button is now called <strong>Inspect</strong>, like the screen it opens, and that screen updates by itself when you come back from Android's installer.</li>
-<li>Colours are consistent in light and dark mode; cards and dialogs no longer take on a purple tint.</li>
-</ul>
-<h5 class="heading-element">Good to know</h5>
-<ul>
-<li>
-<strong>Prefer Google-free apps</strong> now treats an app nothing is known about, such as one from APKPure, as unknown rather than free: among equally good matches, apps a repository says are free come first.</li>
-<li>If APKPure is blocking requests, rate-limiting them or no longer lists an app, the message now says which.</li>
-<li>Diagnostic logs and downloaded APKs are no longer included in Android backups.</li>
+<li>A damaged settings file no longer stops the app from starting; the settings return to their defaults.</li>
+<li>The app's data is no longer included in Android backups or device transfers, as the privacy statement already said.</li>
 </ul>
         </div>
       </section>
@@ -177,7 +160,7 @@ for you.</li>
 </ul>
 <h4 class="heading-element">Installing APK Finder</h4>
 <ol>
-<li>Download <code>APKFinder-0.24.1-release.apk</code>.</li>
+<li>Download <code>APKFinder-0.25.0-release.apk</code>.</li>
 <li>Optionally, check the file: its SHA-256 checksum is listed on the download page. It must
 match exactly.</li>
 <li>Open the file on the device and allow the install when Android asks.</li>
@@ -203,7 +186,8 @@ inspected yet is checked first.</li>
 <li>Compatibility checks, device profiling and file inspection run on the device.</li>
 <li>It contacts the app repositories you enable. All three — F-Droid, IzzyOnDroid and APKPure —
 are on when you install it, and each can be turned off in Settings. While APKPure is on, your
-search terms are sent to apkpure.com. Two requests do not follow those settings: installing the
+search terms are sent to apkpure.com, and opening <strong>Updates</strong> sends it the
+package names of installed apps that the other repositories do not cover. Two requests do not follow those settings: installing the
 SAI bundle installer always contacts F-Droid, and <strong>Check for updates</strong> asks GitHub which
 version of APK Finder is published.</li>
 </ul>
@@ -222,7 +206,7 @@ tested on Android 14 or on a BYD head unit.</p>
         <h2 class="section-label">User guide</h2>
         <div class="prose doc">
 <h3 class="heading-element">APK Finder user guide</h3>
-<p>For APK Finder 0.22.0.</p>
+<p>For APK Finder 0.25.0.</p>
 <h4 class="heading-element">How it works</h4>
 <p>APK Finder searches app repositories, estimates whether an app suits your device, downloads
 the file, checks the downloaded file, and then hands it to Android's own installer. It never
@@ -250,6 +234,8 @@ results says so for that repository, and results from the others are still shown
 <p>Results are ordered by how well they match what you typed — an exact name first, then names that
 start with it, then names that contain it, then matches on the package or developer name or the
 summary — whichever repository they come from.</p>
+<p>Each result shows its package name, such as <code>org.telegram.messenger</code>. Several apps can share a name
+and icon; the package name tells them apart.</p>
 <p>Tap anywhere on a result to open the app's details. Each result also lists the repositories that
 have the app: tapping the card uses the first one listed, and tapping a repository line opens that
 repository's copy instead.</p>
@@ -270,8 +256,10 @@ if they cannot be detected.</p>
 <p>The app's details show its <strong>Available versions</strong>. For each version you see its preliminary
 compatibility, where it comes from and its package format (a standard APK, or a bundle such as
 XAPK), its minimum and target Android versions (SDK) and its size, and its CPU architectures
-(ABIs) when the repository lists them.</p>
-<p>By default only the newest version that passes your filters is shown, and versions that are
+(ABIs) when the repository lists them.
+A version the repository marks as a test version says <em>Test version (beta)</em>, and one it reports as
+having a known security vulnerability says so.</p>
+<p>By default only the newest stable version that passes your filters is shown, and versions that are
 incompatible or uncertain are hidden. When versions are hidden, the screen says how many, and
 <strong>Show all versions</strong> lists them for this app without changing your settings;
 <strong>Settings &gt; Search &amp; Compatibility</strong> controls the defaults.</p>
@@ -365,9 +353,7 @@ published:</p>
 <em>⚠ SHA-256 does not match the repository's published hash</em> — the file may be corrupted or
 tampered with;</li>
 <li>
-<em>Not verified: the repository publishes no hash</em> — there was nothing to compare with;</li>
-<li>
-<em>Not verified: verification is off in Settings</em>.</li>
+<em>Not verified: the repository publishes no hash</em> — there was nothing to compare with.</li>
 </ul>
 <p>A download stops with a message instead of being saved when the device does not have enough free
 storage for it (this is checked before the transfer starts), or when the server sends something
@@ -381,8 +367,7 @@ required libraries, requested permissions and signing certificates;</li>
 already installed on the device, if there is one;</li>
 <li>it runs the authoritative compatibility checks.</li>
 </ol>
-<p>Split-APK bundles are not inspected. They come from APKPure, which publishes no checksum, so they
-are not verified either. Downloads are kept in APK Finder's own storage folder on the device.</p>
+<p>Split-APK bundles are inspected when you tap <strong>Install</strong>, not before. Downloads are kept in APK Finder's own storage folder on the device.</p>
 <h4 class="heading-element">Installing</h4>
 <p>What you see depends on the result:</p>
 <ul>
@@ -407,12 +392,15 @@ no Install button once that version is installed or its file is gone.</li>
 a newer one; you would have to uninstall the app first, which deletes its data;</li>
 <li>the file has changed since it was downloaded. Delete it and download it again.</li>
 <li>
-<strong>Export…</strong> — the file is a split-APK bundle (see below), or a file whose format APK Finder
-does not recognize.</li>
+<strong>Export…</strong> — also shown for split-APK bundles (see below) and for a file whose format APK
+Finder does not recognize.</li>
 </ul>
 <p>The warnings are:</p>
 <ul>
 <li>the checksum does not match what the repository published;</li>
+<li>nothing confirms that the file is the genuine app. APKPure publishes neither a checksum nor a
+signer, so this appears for its apps unless a copy with the same signature is already installed.
+Check the package name and the developer: look-alikes often copy an app's name and icon;</li>
 <li>the file is a different version of the app than the one you chose;</li>
 <li>the app is signed with a different certificate than the repository lists;</li>
 <li>the app is signed differently from the version already installed. Android will refuse this
@@ -422,16 +410,19 @@ missing feature.</li>
 </ul>
 <p>No setting turns these warnings off, and they are the same wherever you tap Install: on the
 app's details, in the Downloads list, or on the <strong>Inspect</strong> screen. The signing and compatibility
-checks look at the device as it is when you tap. One exception: with <strong>Verify downloads</strong> off,
-the checksum is not compared, so the checksum warning cannot appear.</p>
+checks look at the device as it is when you tap. The file itself is
+checked once more just before Android's installer opens.</p>
 <p>If APK Finder is not yet allowed to install apps, tapping Install opens the system screen where
 you allow it. If the device has no shortcut to that screen, APK Finder says so; look for
 <strong>Install unknown apps</strong> in the system settings.</p>
 <h5 class="heading-element">Split-APK bundles (XAPK, APKM, APKS)</h5>
-<p>Some downloads, mostly from APKPure, are bundles of several files rather than one APK. Android's
-installer cannot open them, so they are marked with a warning. While <strong>Compatible with this
-device only</strong> is on, they are hidden unless <strong>Include uncertain compatibility</strong> is also on.</p>
-<p>To install a bundle you need SAI (Split APKs Installer), a free, open-source installer:</p>
+<p>Some downloads, mostly from APKPure, are bundles of several files rather than one APK. APK
+Finder installs them itself: tap <strong>Install</strong>, and it unpacks the bundle, checks it like any other
+app, and hands the parts to Android, which asks you to confirm. Unpacking needs free storage of
+about twice the bundle's size.</p>
+<p>Two kinds of bundle need another installer: games that come with extra data files (OBB), and
+encrypted APKM files. Some head units may also refuse installations made this way. For these, use SAI
+(Split APKs Installer), a free, open-source installer:</p>
 <ol>
 <li>Install SAI from <strong>Settings &gt; Downloads &amp; Installation &gt; Download and install SAI</strong>. It comes
 from F-Droid, even if F-Droid is switched off for searching, and it is deleted again if it
@@ -464,6 +455,20 @@ APK Finder cannot compare.</p>
 <p><strong>Inspect</strong> (standard APKs whose file is still there) inspects the file again and shows every
 finding; it checks again when you come back from Android's installer. <strong>Delete</strong> asks
 for confirmation, then removes the file and its history entry.</p>
+<h4 class="heading-element">Updates</h4>
+<p>The Updates button on the start screen compares the apps you installed yourself with the repositories
+you have enabled, and lists those with a newer version. It checks when you open the screen, never in
+the background. The first check may take a while, because F-Droid's app list is large.</p>
+<p>Tap an app to open its page, then download and install as usual.</p>
+<ul>
+<li>Only stable versions that suit this device are listed, never test versions. Versions hidden by
+<strong>Settings &gt; Search &amp; Compatibility</strong> as uncertain are not listed either.</li>
+<li>A version signed differently from the installed app is not listed, because Android would refuse it.
+APKPure does not publish signers, so its files are compared after the download.</li>
+<li>Apps that came with the device, and apps without a launcher icon, are not checked. APK Finder has
+its own check in <strong>Settings &gt; About</strong>.</li>
+<li>If a repository cannot be reached, the screen says how many apps were not checked.</li>
+</ul>
 <h4 class="heading-element">Settings</h4>
 <h5 class="heading-element">Repositories</h5>
 <table>
@@ -488,7 +493,7 @@ for confirmation, then removes the file and its history entry.</p>
 <tr>
 <td>APKPure</td>
 <td>On</td>
-<td>A third-party copy of Play Store apps, mostly proprietary. APK Finder reads its public pages the way a browser would, so while it is on your search terms are sent to apkpure.com. If APKPure blocks automated requests, it shows as unavailable; APK Finder does not try to get around that.</td>
+<td>A third-party copy of Play Store apps, mostly proprietary. APK Finder reads its public pages the way a browser would, so while it is on your search terms are sent to apkpure.com, and opening Updates sends it the package names of installed apps that the other repositories do not cover. If APKPure blocks automated requests, it shows as unavailable; APK Finder does not try to get around that.</td>
 </tr>
 </tbody>
 </table>
@@ -517,7 +522,7 @@ faster and work without a connection. Adding other repositories is not supported
 <tr>
 <td>Include uncertain compatibility</td>
 <td>Off</td>
-<td>When the setting above is on, still shows versions with unresolved or warning-level checks, including split-APK bundles.</td>
+<td>When the setting above is on, still shows versions with unresolved or warning-level checks.</td>
 </tr>
 <tr>
 <td>Show older versions</td>
@@ -536,11 +541,6 @@ faster and work without a connection. Adding other repositories is not supported
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Verify downloads</td>
-<td>On</td>
-<td>Compares each file's SHA-256 with the repository's published hash.</td>
-</tr>
 <tr>
 <td>Inspect APK after download</td>
 <td>On</td>
@@ -597,9 +597,11 @@ next search downloads them again.</li>
 <h5 class="heading-element">About</h5>
 <p>Shows the version, the licence and third-party licences.</p>
 <p><strong>Check for updates</strong> asks the download site whether a newer APK Finder is published. It checks
-only when you tap it, never on its own. If there is a newer version, <strong>Open the download page</strong>
-takes you to it; APK Finder does not download or install its own updates. If the site cannot be
-reached, the reason is shown.</p>
+only when you tap it, never on its own. If there is a newer version, tap <strong>Download</strong>,
+then <strong>Install</strong>; Android asks you to confirm, and APK Finder closes while it is replaced. A
+downloaded update is accepted only if it is newer and signed like the APK Finder you are using;
+anything else is deleted. <strong>Open the download page</strong> gets it in a browser instead. If the site
+cannot be reached, the reason is shown.</p>
 <p><strong>Export diagnostics</strong> saves the app
 version, the time of the export, the device profile and APK Finder's local log to a file you
 choose. Search terms are not logged, and nothing is sent anywhere.</p>
@@ -607,12 +609,16 @@ choose. Search terms are not logged, and nothing is sent anywhere.</p>
 <p><strong>"No repositories are enabled."</strong> Turn one on in <strong>Settings &gt; Repositories</strong>.</p>
 <p><strong>A repository shows as unavailable.</strong> It could not be reached, or, for APKPure, it is blocking
 automated requests. Try again later; the other repositories still work.</p>
+<p><strong>"App list did not pass its signature check."</strong> F-Droid and IzzyOnDroid sign their app lists, and
+APK Finder uses only a list with the right signature. A network sign-in page or a damaged download
+can cause this. If a checked copy is already on the device, that one is used instead.</p>
 <p><strong>Android will not update an installed app.</strong> The new file is signed differently. The only way
 to install it is to uninstall the existing app first, which deletes its data.</p>
 <p><strong>Android refuses to install an app.</strong> Check the compatibility results: a missing system library,
 or an app built for a very old Android version on Android 14 and later, both cause this.</p>
 <p><strong>"Download incomplete" or a network error.</strong> Check the connection and download again.</p>
-<p><strong>A bundle cannot be installed.</strong> Install SAI and use <strong>Export…</strong>, as described above.</p>
+<p><strong>A bundle cannot be installed.</strong> The message says why. If the device refuses it, or it includes extra game data,
+install SAI and use <strong>Export…</strong>, as described under <em>Split-APK bundles</em>.</p>
 <p><strong>Asking for help.</strong> Include the version from <strong>Settings &gt; About</strong> and, if you can, a diagnostic
 export. Ask at <a href="https://github.com/rcshou/bbst-software/discussions">https://github.com/rcshou/bbst-software/discussions</a> or email <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
         </div>

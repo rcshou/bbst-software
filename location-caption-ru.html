@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Location Caption Assistant for Lightroom — Места съёмки по GPS</title>
+  <meta name="description" content="Плагин Lightroom Classic, который по данным OpenStreetMap подсказывает достопримечательность, где снято фото с GPS-меткой, и ничего не записывает без вашего согласия." />
+  <link rel="canonical" href="https://dev.bbst.us/location-caption-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/location-caption.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/location-caption-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/location-caption.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="Location Caption Assistant for Lightroom — Места съёмки по GPS" />
+  <meta property="og:description" content="Плагин Lightroom Classic, который по данным OpenStreetMap подсказывает достопримечательность, где снято фото с GPS-меткой, и ничего не записывает без вашего согласия." />
+  <meta property="og:url" content="https://dev.bbst.us/location-caption-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="location-caption.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="location-caption-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="lightroom-plugins-ru.html">Плагины для Lightroom</a></p>
+        <h1>Location Caption Assistant for Lightroom</h1>
+        <p class="subtitle">Эйфелева башня, а не просто Париж</p>
+        <div class="head-meta">
+          <span class="chip is-beta">Бета</span>
+          <span class="ver">Версия 0.3.3 &middot; Плагин</span>
+        </div>
+        <p>Название города редко бывает ответом. Плагин читает GPS-координаты снимка, спрашивает у OpenStreetMap, что там находится, и предлагает конкретную достопримечательность — Эйфелеву башню, а не просто Париж. Без вашего одобрения ничего не записывается.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html" class="is-active">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>Для чего это нужно</h2>
+<p>Снимок с GPS-меткой знает свои координаты, и обратное геокодирование охотно превратит их в город. Но на снимке не «Париж», а Эйфелева башня. Полезное название почти всегда точнее административного, и именно его труднее всего вспомнить через полгода, когда вы подписываете поездку.</p>
+<p>Плагин читает координаты снимка, спрашивает у OpenStreetMap, что там находится, и предлагает конкретное место — памятник, музей, гостиницу, место раскопок, парк, — а вы его одобряете.</p>
+
+<h2>Как выбирается место</h2>
+<p>Сначала снимки объединяются по близости координат, поэтому для серии, снятой в одном месте, запрос один, а не на каждый кадр. Всё в пределах заданного радиуса — по умолчанию 500 м — рассматривается вместе и упорядочивается так, чтобы конкретная достопримечательность стояла выше комплекса, в который входит, а комплекс выше города, <em>если это подтверждают данные</em>. Последнее важно: при неоднозначных координатах вы получите честный список вариантов, а не уверенный неверный ответ.</p>
+
+<h2>Ничего не записывается без вашего одобрения</h2>
+<p>Каждое предложение проходит через окно просмотра. Примите его, выберите другой вариант, исправьте текст или исключите снимок. Только после этого что-то записывается.</p>
+<p>Записывается намеренно немного: одобренное место попадает в поле Lightroom <strong>Sublocation</strong>, и вы решаете, заменить прежнее значение или дополнить его. Подпись, город, регион, страна, код страны ISO, заголовок, ключевые слова, авторские права, время съёмки и GPS не меняются. В исходные файлы и файлы XMP ничего не записывается.</p>
+
+<h2>Что покидает ваш компьютер</h2>
+<p>Перед первым запросом плагин один раз показывает пояснение. GPS-координаты выбранных снимков отправляются в настроенный сервис геокодирования, чтобы получить названия мест, — в этом весь смысл инструмента, и иначе он работать не может. Файлы изображений, миниатюры, имена файлов, подписи и сведения о вас никогда не отправляются. Частота запросов ограничена, а ответы сохраняются, чтобы соблюдать правила общедоступных сервисов.</p>
+
+<h2>Текущее состояние</h2>
+<p>Всё, что можно проверить вне работающего Lightroom, сделано и покрыто тестами: порядок вариантов, оформление метаданных, кэш, обращения к сервисам, объединение координат, — в том числе на настоящих сохранённых ответах сервисов геокодирования. Части, которые обращаются к самому Lightroom, написаны по описанному и давно стабильному SDK Lightroom Classic, но внутри Lightroom полностью не проверены.</p>
+<p>Поэтому плагин отмечен как бета, и честный совет — сначала запустить его на пробном каталоге. Он в любом случае не трогает ничего за пределами текущего выделения, но плагин, который записывает метаданные, должен сперва заслужить доверие на каталоге, который не жалко.</p>
+
+<h2>Чего плагин не делает</h2>
+<div class="compare">
+  <p class="compare-label">Намеренно</p>
+  <p><strong>Не подписывает фототеку без присмотра.</strong> Массового режима без просмотра нет. Каждый снимок одобряется отдельно, потому что правдоподобное неверное место хуже, чем никакого.</p>
+  <p><strong>Не отправляет ваши снимки.</strong> Координаты отправляются. Изображения — никогда.</p>
+</div>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>Кратко</h2>
+          <dl>
+            <div><dt>Версия</dt><dd>0.3.3</dd></div>
+            <div><dt>Статус</dt><dd>Бета</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин</dd></div>
+            <div><dt>Категория</dt><dd><a href="lightroom-plugins-ru.html">Lightroom</a></dd></div>
+            <div><dt>Лицензия</dt><dd>MIT</dd></div>
+            <div><dt>Правообладатель</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Обновлено</dt><dd>2027-01-01</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index-ru.html#access">Запросить</a>
+            <p>Публичной загрузки пока нет; предоставляется по запросу.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Location%20Caption%20Assistant%20for%20Lightroom">Задать вопрос о Location Caption Assistant for Lightroom</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="section-label">Ещё в разделе: Плагины для Lightroom</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="num" data-label="Версия">2.0.0</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="num" data-label="Версия">2.0.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
+              <td class="num" data-label="Версия">2.1.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="num" data-label="Версия">1.23.4</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant-ru.html">Face Assistant for Lightroom</a><small>Распознавание лиц без интернета, которое проставляет ваши собственные ключевые слова с именами</small></td>
+              <td class="num" data-label="Версия">0.3.7</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="location-caption-ru.html">Location Caption Assistant for Lightroom</a><small>Подсказывает, у какой именно достопримечательности снято фото с GPS-меткой</small></td>
+              <td class="num" data-label="Версия">0.3.3</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

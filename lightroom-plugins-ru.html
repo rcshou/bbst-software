@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Плагины для Lightroom — Bluebonnet Studios</title>
+  <meta name="description" content="Плагины Lightroom Classic: поиск похожих фото, статистика файлов, проверка дат съёмки, возврат пропавших файлов, распознавание лиц без интернета и точные подписи мест." />
+  <link rel="canonical" href="https://dev.bbst.us/lightroom-plugins-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/lightroom-plugins.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/lightroom-plugins-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/lightroom-plugins.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="Плагины для Lightroom — Bluebonnet Studios" />
+  <meta property="og:description" content="Плагины Lightroom Classic: поиск похожих фото, статистика файлов, проверка дат съёмки, возврат пропавших файлов, распознавание лиц без интернета и точные подписи мест." />
+  <meta property="og:url" content="https://dev.bbst.us/lightroom-plugins-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="lightroom-plugins.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="lightroom-plugins-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow">Плагины для Lightroom</p>
+        <h1>Рутина каталога, <span class="hl">которую не хочется делать дважды.</span></h1>
+        <p>Плагины для Lightroom Classic, которые берут на себя неблагодарную работу с большой фототекой: найти снимки, которые у вас уже есть в двух экземплярах, посчитать, что на самом деле хранится, сверить даты съёмки с папками, вернуть пропавшие файлы туда, где их ждёт каталог, и подписать людей на снимке и место съёмки.</p>
+      </div>
+      <div class="stats">
+        <div><b>6</b><span>Инструменты</span></div>
+        <div><b>17</b><span>Всего в каталоге</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html" aria-current="page">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <section>
+        <h2 class="section-label">Плагины для Lightroom</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="num" data-label="Версия">2.0.0</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="num" data-label="Версия">2.0.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
+              <td class="num" data-label="Версия">2.1.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="num" data-label="Версия">1.23.4</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant-ru.html">Face Assistant for Lightroom</a><small>Распознавание лиц без интернета, которое проставляет ваши собственные ключевые слова с именами</small></td>
+              <td class="num" data-label="Версия">0.3.7</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="location-caption-ru.html">Location Caption Assistant for Lightroom</a><small>Подсказывает, у какой именно достопримечательности снято фото с GPS-меткой</small></td>
+              <td class="num" data-label="Версия">0.3.3</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section>
+        <h2 class="section-label">Подробнее</h2>
+        <div class="details">
+        <article class="detail" id="find-similar-photos">
+          <div class="detail-head">
+            <h3><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Находит снимки, которые у вас уже есть в двух экземплярах: кадры серии, повторный экспорт в другом размере, новую обработку. Сравнивает, как выглядят изображения, а не байты файлов, и собирает каждую группу в коллекцию.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>2.0.0</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин · macOS</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="find-similar-photos-ru.html">find-similar-photos-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="photo-statistics">
+          <div class="detail-head">
+            <h3><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Показывает, что на самом деле в выделении: сколько файлов RAW, сколько HEIC, сколько в форматах, которые не прочитает остальной рабочий процесс, — и может проверить, какие файлы HEIC больше не открываются как HEIC.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>2.0.1</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин · macOS</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="photo-statistics-ru.html">photo-statistics-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="capture-year-check">
+          <div class="detail-head">
+            <h3><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Если снимки лежат в папках по годам, папка — это второе мнение о том, когда сделан снимок. Плагин сравнивает одно с другим и собирает все расхождения в коллекции, не меняя ни одной даты съёмки.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>2.1.1</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин · macOS</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="capture-year-check-ru.html">capture-year-check-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="restore-missing-photos">
+          <div class="detail-head">
+            <h3><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Lightroom помечает снимок как пропавший, когда файл переместили без его ведома. Плагин ищет подходящие файлы в указанных вами папках и возвращает их по путям, которые каталог всё ещё ожидает.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>1.23.4</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="restore-missing-photos-ru.html">restore-missing-photos-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="face-assistant">
+          <div class="detail-head">
+            <h3><a href="face-assistant-ru.html">Face Assistant for Lightroom</a></h3>
+            <span class="chip is-beta">Бета</span>
+          </div>
+          <p>Находит лица на выбранных снимках, узнаёт людей только по лицам, которые вы подтвердили, и проставляет уже существующие у вас ключевые слова с именами — на вашем Mac, без облака, и ничего не записывает, пока вы не нажмёте кнопку применения.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>0.3.7</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин · macOS</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="face-assistant-ru.html">face-assistant-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="location-caption">
+          <div class="detail-head">
+            <h3><a href="location-caption-ru.html">Location Caption Assistant for Lightroom</a></h3>
+            <span class="chip is-beta">Бета</span>
+          </div>
+          <p>Название города редко бывает ответом. Плагин читает GPS-координаты снимка, спрашивает у OpenStreetMap, что там находится, и предлагает конкретную достопримечательность — Эйфелеву башню, а не просто Париж. Без вашего одобрения ничего не записывается.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>0.3.3</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин</dd></div>
+            <div><dt>Лицензия</dt><dd>MIT</dd></div>
+            <div><dt>Страница</dt><dd><a href="location-caption-ru.html">location-caption-ru.html</a></dd></div>
+          </dl>
+        </article>
+        </div>
+      </section>
+      <div class="art art-tail"><img src="assets/bluebonnet-header.png" width="1280" height="435" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

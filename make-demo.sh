@@ -66,9 +66,11 @@ PAGES="index.html about.html privacy.html downloads.html business-tools.html web
 while IFS=$'\t\r' read -r slug _rest; do
   case "$slug" in ''|\#*) continue ;; esac
   PAGES="$PAGES $slug.html"
-  if [ "$slug" = "apk-finder" ]; then PAGES="$PAGES apk-finder-install-guide.html apk-finder-ru.html apk-finder-install-guide-ru.html"; fi
+  if [ "$slug" = "apk-finder" ]; then PAGES="$PAGES apk-finder-install-guide.html"; fi
 done < CATALOG.txt
-for f in download-*.html; do [ -e "$f" ] && PAGES="$PAGES $f"; done
+for f in download-*.html; do case "$f" in *-ru.html) continue ;; esac; [ -e "$f" ] && PAGES="$PAGES $f"; done
+# The Russian page of each, where the build made one.
+for f in $PAGES; do [ -f "${f%.html}-ru.html" ] && PAGES="$PAGES ${f%.html}-ru.html"; done
 
 first=1
 for f in $PAGES; do

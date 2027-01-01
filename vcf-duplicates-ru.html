@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCF Duplicates — Объединение дублей контактов .vcf</title>
+  <meta name="description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, убирает мусор экспорта по правилам и не трогает карточки, которые вы не меняли." />
+  <link rel="canonical" href="https://dev.bbst.us/vcf-duplicates-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/vcf-duplicates.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/vcf-duplicates-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/vcf-duplicates.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="VCF Duplicates — Объединение дублей контактов .vcf" />
+  <meta property="og:description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, убирает мусор экспорта по правилам и не трогает карточки, которые вы не меняли." />
+  <meta property="og:url" content="https://dev.bbst.us/vcf-duplicates-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="vcf-duplicates.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="vcf-duplicates-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="business-tools-ru.html">Инструменты для бизнеса</a></p>
+        <h1>VCF Duplicates</h1>
+        <p class="subtitle">Один и тот же человек, сохранённый трижды</p>
+        <div class="head-meta">
+          <span class="chip is-dev">В разработке</span>
+          <span class="ver">Версия 0.6.3 &middot; Windows · macOS</span>
+        </div>
+        <p>Открывает файл контактов <code>.vcf</code>, находит карточки одного и того же человека, объединяет их поле за полем, предварительно показав результат, и убирает мусор, который остаётся после экспорта.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html" class="is-active">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>Для чего это нужно</h2>
+<p>Адресные книги, выгруженные из Outlook, iCloud и Google, содержат заметки и ссылки, которые не нужны другим программам, а если объединить две выгрузки, одни и те же люди окажутся в них дважды.</p>
+
+<h2>Что умеет программа</h2>
+<ul>
+  <li><strong>Находит дубли</strong> по адресу электронной почты, по номеру телефона, если имена не противоречат друг другу, или по совпадению имени и организации. Одно только имя никого не объединяет.</li>
+  <li><strong>Объединяет поле за полем</strong> и показывает готовую карточку, прежде чем вы её примете. Можно объединить и контакты, выбранные вручную.</li>
+  <li><strong>Чистит по правилам</strong> с готовыми наборами для Outlook, Apple Contacts и Google Contacts. До применения показывает, сколько изменится.</li>
+  <li><strong>Правит и соединяет.</strong> Карточку можно изменить по полям или как текст, контакты — удалить, второй файл — добавить к открытому.</li>
+  <li><strong>Указывает на проблемы</strong>: карточки без имени, неверные адреса, повреждённые или слишком большие фото; фото можно уменьшить или удалить.</li>
+</ul>
+<p>Читаются файлы vCard 2.1, 3.0 и 4.0.</p>
+
+<h2>Что происходит при сохранении</h2>
+<div class="compare">
+  <p class="compare-label">Намеренно</p>
+  <p><strong>Не переписывает все карточки.</strong> То, что вы не трогали, записывается как было, в прежней кодировке и с прежними окончаниями строк. Файл заменяется, только когда новая копия готова целиком, и любое изменение можно отменить.</p>
+</div>
+<p><strong>Save записывает поверх открытого файла.</strong> Работайте с копией или используйте Save As, пока результат вас не устроит.</p>
+
+<h2>Состояние — прямо</h2>
+<p>Программа ещё разрабатывается. Текущая версия запускается из исходного кода через <code>uv</code>; установщика нет. Она написана для macOS и Windows, но собиралась и проверялась только на macOS, а <strong>на Windows не запускалась</strong>. Лицензия — Apache&nbsp;2.0; используется Qt под LGPL.</p>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>Кратко</h2>
+          <dl>
+            <div><dt>Версия</dt><dd>0.6.3</dd></div>
+            <div><dt>Статус</dt><dd>В разработке</dd></div>
+            <div><dt>Платформа</dt><dd>Windows · macOS</dd></div>
+            <div><dt>Категория</dt><dd><a href="business-tools-ru.html">Бизнес</a></dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Правообладатель</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Обновлено</dt><dd>2027-01-01</dd></div>
+          </dl>
+          <div class="aside-act">
+            <span class="btn" aria-disabled="true">Не выпущено</span>
+            <p>Ещё разрабатывается. Скачивать пока нечего.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20VCF%20Duplicates">Задать вопрос о VCF Duplicates</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="section-label">Ещё в разделе: Инструменты для бизнеса</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="project2excel-ru.html">Project2Excel</a><small>Файлы Microsoft Project — в редактируемые книги Excel</small></td>
+              <td class="num" data-label="Версия">1.1.37</td>
+              <td class="num" data-label="Платформа">Windows · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="excel2project-ru.html">Excel2Project</a><small>Планы проектов из Excel, включая нарисованные диаграммы Ганта, — в файлы Microsoft Project</small></td>
+              <td class="num" data-label="Версия">0.9.53</td>
+              <td class="num" data-label="Платформа">Windows · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Сортирует PDF по качеству текстового слоя, прежде чем кто-то заплатит за OCR</small></td>
+              <td class="num" data-label="Версия">1.2.16</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с настоящими таблицами и формулами</small></td>
+              <td class="num" data-label="Версия">2.1.2</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="ocr-bench-ru.html">Scientific OCR Bench</a><small>Превращает научные PDF в проверенный структурированный текст с помощью выбранного вами движка OCR</small></td>
+              <td class="num" data-label="Версия">0.4.607</td>
+              <td class="num" data-label="Платформа">Windows · GPU</td>
+              <td data-label="Статус"><span class="chip is-dev">В разработке</span></td>
+              <td class="act" data-label="Получить"><span class="btn" aria-disabled="true">Не выпущено</span></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="vcf-duplicates-ru.html">VCF Duplicates</a><small>Находит и объединяет повторяющиеся контакты в файлах .vcf и приводит в порядок остальные</small></td>
+              <td class="num" data-label="Версия">0.6.3</td>
+              <td class="num" data-label="Платформа">Windows · macOS</td>
+              <td data-label="Статус"><span class="chip is-dev">В разработке</span></td>
+              <td class="act" data-label="Получить"><span class="btn" aria-disabled="true">Не выпущено</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

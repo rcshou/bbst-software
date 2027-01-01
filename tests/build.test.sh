@@ -8,7 +8,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-cp "$ROOT/build.sh" "$work/"
+cp "$ROOT/build.sh" "$ROOT/build-ru.sh" "$work/"
 
 {
   printf '# slug\trepo\tsubpath\tname\tcategory\tplatform\tstatus\tsummary\t[version]\n'
@@ -147,9 +147,40 @@ check_apk_languages () {
   done
 }
 check_apk_languages
-check "Unrelated page has no language alternates" no "$(has index.html 'hreflang=')"
-check "Untranslated page has no language switch" no "$(has index.html 'lang-switch')"
-check "every listed translation is generated" "" "$(for p in $(sed -n 's/^TRANSLATED_PAGES="\(.*\)"$/\1/p' "$ROOT/build.sh"); do for f in "$p.html" "$p-ru.html"; do [ -f "$work/$f" ] || printf '%s ' "$f"; done; done)"
+check "tool without Russian text has no alternates" no "$(has fetched.html 'hreflang=')"
+check "tool without Russian text has no switch" no "$(has fetched.html 'lang-switch')"
+check "tool without Russian text has no Russian page" no "$(test -e "$work/fetched-ru.html" && echo yes || echo no)"
+check "the build says so" yes "$(grep -q '\[fetched\] has no tool_prose_ru' "$work/out.txt" && echo yes || echo no)"
+check "Russian roster links an untranslated tool to its English page" yes "$(has business-tools-ru.html '<a href="fetched.html">Fetched Tool</a>')"
+# Every page with a switch has its pair, and a Russian page links to an English one
+# only through hreflang or where no Russian page exists.
+check_russian_pages () {
+  local f base links
+  for f in index about privacy downloads business-tools web-apps lightroom-plugins geoscience-tools; do
+    check "Russian $f page" yes "$(has "$f-ru.html" '<html lang="ru">')"
+    check "switch on $f" 1 "$(grep -c 'class="lang-switch"' "$work/$f.html")"
+  done
+  check "every switch has both pages" "" "$(for f in $(grep -l 'lang-switch' "$work"/*.html); do
+    base="${f%.html}"; base="${base%-ru}"; [ -f "$base.html" ] && [ -f "$base-ru.html" ] || printf '%s ' "${f##*/}"; done)"
+  check "Russian pages link to Russian pages" "" "$(for f in "$work"/*-ru.html; do
+    links="$(sed 's/href="[^"]*" hreflang=//g' "$f" | grep -o 'href="[a-z0-9-]*\.html' | sed 's/href="//; s/\.html//' | sort -u)"
+    for base in $links; do [ "$base" != "${base%-ru}" ] || [ ! -f "$work/$base-ru.html" ] || printf '%s>%s ' "${f##*/}" "$base"; done; done)"
+}
+check_russian_pages
+check "Russian policy has the same date" yes "$(has privacy-ru.html 'Действует с 31 декабря 2026 года.')"
+check "Russian policy covers the same applications" "$(grep -c '<tr><td>' "$work/privacy.html")" "$(grep -c '<tr><td>' "$work/privacy-ru.html")"
+check "Russian policy has the same sections" "$(grep -c '<h[23]' "$work/privacy.html")" "$(grep -c '<h[23]' "$work/privacy-ru.html")"
+check "Russian policy has the Updates disclosure" yes "$(has privacy-ru.html 'ему отправляются имена пакетов установленных приложений')"
+# Every catalogued tool has Russian text, with as many headings, list items and
+# paragraphs as the English, so that an edit to one language alone is noticed.
+shape () { grep -oE '<(h2|h3|li|p|tr)[ >]' | sort | uniq -c | tr -d '\n'; }
+check "Russian tool text matches the English in shape" "" "$(
+  eval "$(sed -n '/^tool_prose () {/,/^}/p' "$ROOT/build.sh")"; ru_text () { return 1; }; . "$ROOT/build-ru.sh"
+  for slug in $(grep -v '^#' "$ROOT/CATALOG.txt" | cut -f1 | tr -d '\r'); do
+    [ "$slug" = apk-finder ] && { [ -n "$(tool_prose_ru "$slug")" ] || printf '%s ' "$slug"; continue; }
+    [ "$(tool_prose "$slug" | shape)" = "$(tool_prose_ru "$slug" | shape)" ] || printf '%s ' "$slug"
+    for part in summary subtitle title_phrase meta_desc lede; do [ -n "$("tool_${part}_ru" "$slug")" ] || printf '%s:%s ' "$slug" "$part"; done
+  done)"
 check "Russian product localized title" yes "$(has apk-finder-ru.html '<title>APK Finder — Android-приложения для китайских авто без Google Play</title>')"
 check "Russian guide localized title" yes "$(has apk-finder-install-guide-ru.html '<title>Как установить приложения на магнитолу без Google Play — APK Finder</title>')"
 check "Russian Leopard 7 qualification" yes "$(has apk-finder-ru.html 'Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны')"
@@ -158,7 +189,7 @@ check "Russian guide troubleshooting anchor" yes "$(has apk-finder-install-guide
 check "Russian product guide link" yes "$(has apk-finder-ru.html 'href="apk-finder-install-guide-ru.html"')"
 check "Russian guide product compatibility link" yes "$(has apk-finder-install-guide-ru.html 'href="apk-finder-ru.html#compatibility"')"
 for f in apk-finder-ru.html apk-finder-install-guide-ru.html; do
-  check "No Russian release link without release in $f" no "$(has "$f" 'href="download-apk-finder.html')"
+  check "No Russian release link without release in $f" no "$(has "$f" 'href="download-apk-finder')"
 done
 
 # A published release must supply the CTA, software version and download page;
@@ -171,6 +202,7 @@ for kind in notes readme guide; do printf '<p>Fixture %s</p>\n' "$kind" > "$work
 check "published fixture builds" 0 "$?"
 check_seo
 check_apk_languages
+check_russian_pages
 check "orphan is not indexed in sitemap" no "$(has sitemap.xml 'orphan.html')"
 check "private repo is not exposed in sitemap" no "$(has sitemap.xml 'acme/private-app')"
 check "APK release CTA" yes "$(has apk-finder.html 'itemprop="downloadUrl" href="download-apk-finder.html#files"')"
@@ -191,10 +223,13 @@ for f in apk-finder-install-guide apk-finder-ru apk-finder-install-guide-ru; do
 done
 check "Download page links to Russian guide" yes "$(has download-apk-finder.html 'href="apk-finder-install-guide-ru.html"')"
 for f in apk-finder-ru.html apk-finder-install-guide-ru.html; do
-  check "Russian localized release CTA in $f" yes "$(has "$f" 'href="download-apk-finder.html#files">Скачать APK Finder')"
+  check "Russian localized release CTA in $f" yes "$(has "$f" 'href="download-apk-finder-ru.html#files">Скачать APK Finder')"
   check "Russian page does not claim localized app UI in $f" no "$(has "$f" 'Русский интерфейс')"
 done
-check "Russian guide links to original release guide" yes "$(has apk-finder-install-guide-ru.html 'href="download-apk-finder.html#guide"')"
+check "Russian guide links to the release guide" yes "$(has apk-finder-install-guide-ru.html 'href="download-apk-finder-ru.html#guide"')"
+check "Russian download page marks the documents as English" 3 "$(grep -c '<div class="prose doc" lang="en">' "$work/download-apk-finder-ru.html")"
+check "Russian download page offers the same file" yes "$(has download-apk-finder-ru.html 'href="https://example.com/fixture.apk">Скачать')"
+check "the build keeps the Russian download page" no "$(grep -q 'removed download-apk-finder-ru' "$work/published-out.txt" && echo yes || echo no)"
 
 for anchor in files notes readme guide; do
   check "preserved download anchor $anchor" yes "$(has download-apk-finder.html "id=\"$anchor\"")"
@@ -208,7 +243,7 @@ check "APK download remains visible when versions differ" yes "$(has apk-finder.
 
 # A new build without the catalogued app must not advertise its guide in sitemap.
 mkdir -p "$work/unlisted"
-cp "$ROOT/build.sh" "$work/catalog-cache.tsv" "$work/downloads-cache.tsv" "$work/unlisted/"
+cp "$ROOT/build.sh" "$ROOT/build-ru.sh" "$work/catalog-cache.tsv" "$work/downloads-cache.tsv" "$work/unlisted/"
 grep -v '^apk-finder[[:space:]]' "$work/CATALOG.txt" > "$work/unlisted/CATALOG.txt"
 ( cd "$work/unlisted" && bash build.sh ) > "$work/unlisted-out.txt" 2>&1
 check "unlisted APK fixture builds" 0 "$?"

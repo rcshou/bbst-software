@@ -5,6 +5,21 @@ set -euo pipefail
 
 UPDATED="2027-01-01"
 
+# The language being written: en, or ru while write_page makes the Russian copy.
+# The templates are shared; Russian text lives in build-ru.sh.
+LNG=en
+. "$(dirname "$0")/build-ru.sh"
+tl () {  # English | Russian -> the one for the current language
+  if [ "$LNG" = ru ]; then printf '%s' "$2"; else printf '%s' "$1"; fi
+}
+ru_text () {  # function | key -> its Russian text; fails when English is wanted or none exists
+  local text
+  [ "$LNG" = ru ] || return 1
+  text="$("$1" "$2")"
+  [ -n "$text" ] || return 1
+  printf '%s\n' "$text"
+}
+
 # Contact and Q&A routes. Discussions must be enabled on the repository for the
 # Q&A links to resolve; see README.
 REPO="https://github.com/rcshou/bbst-software"
@@ -137,7 +152,11 @@ count_in () {  # category
 }
 total_tools () { printf '%s\n' "$TOOLS" | wc -l | tr -d ' '; }
 cat_page () { printf '%s\n' "$CATEGORIES" | awk -F'|' -v c="$1" '$1==c{print $2; exit}'; }
-cat_label () { printf '%s\n' "$CATEGORIES" | awk -F'|' -v c="$1" '$1==c{print $3; exit}'; }
+cat_name () { ru_text cat_name_ru "$1" || printf '%s' "$1"; }
+cat_label () {
+  ru_text cat_label_ru "$1" && return
+  printf '%s\n' "$CATEGORIES" | awk -F'|' -v c="$1" '$1==c{print $3; exit}'
+}
 
 # Downloads stay tab-separated: a checksum can be empty, and read would collapse
 # the adjacent tabs and shift every field after it. Empty when nothing is published.
@@ -164,16 +183,38 @@ download_doc () {  # slug | notes|readme|guide
 page_url () {  # file
   if [ "$1" = "index.html" ]; then printf '%s/' "$SITE_URL"; else printf '%s/%s' "$SITE_URL" "$1"; fi
 }
-# Pages that exist in both languages, by English name without .html. The Russian
-# page is always <name>-ru.html. Listing a name here gives both pages the language
-# switch and the hreflang links; the drive section must also write the Russian page
-# and sitemap () must list it.
-TRANSLATED_PAGES="apk-finder apk-finder-install-guide"
+# Pages that exist in both languages, by English name without .html; filled in the
+# drive section. The Russian page is always <name>-ru.html. Both pages of a pair get
+# the language switch and the hreflang links.
+TRANSLATED_PAGES=""
 
 translated_base () {  # file -> English name, or nothing when the page has no translation
   local base="${1%.html}"
   base="${base%-ru}"
   case " $TRANSLATED_PAGES " in *" $base "*) printf '%s' "$base" ;; esac
+}
+page_file () {  # English file -> the file of that page in the current language
+  if [ "$LNG" = ru ] && [ -n "$(translated_base "$1")" ]; then printf '%s-ru.html' "${1%.html}"
+  else printf '%s' "$1"; fi
+}
+# Shared templates and Russian text both link to English file names. On a Russian
+# page every such link moves to the Russian page where one exists, except links
+# marked with hreflang, which name their language on purpose.
+localize_links () {
+  local p script='s/href="\([^"]*\)" hreflang=/HREF_AS_IS="\1" hreflang=/g'
+  for p in $TRANSLATED_PAGES; do
+    script="$script
+s/href=\"$p\\.html\\([\"#]\\)/href=\"$p-ru.html\\1/g"
+  done
+  sed "$script
+s/HREF_AS_IS=/href=/g"
+}
+write_page () {  # English file | function and its arguments
+  local file="$1"; shift
+  "$@" > "$file"
+  if [ -n "$(translated_base "$file")" ]; then
+    ( LNG=ru; "$@" ) | localize_links > "${file%.html}-ru.html"
+  fi
 }
 language_metadata () {  # file
   local base
@@ -196,10 +237,10 @@ language_switch () {  # file | current language
   printf '\n        </nav>'
 }
 
-page_open () {  # title | description | nav-current | generated HTML filename | language (en by default)
+page_open () {  # title | description | nav-current | English file name
   local title="$1" desc="$2" navcur="$3" url
-  url="$(page_url "$4")"
-  local lang="${5:-en}" skip="Skip to content" primary="Primary" catalog="Catalog"
+  url="$(page_url "$(page_file "$4")")"
+  local lang="$LNG" skip="Skip to content" primary="Primary" catalog="Catalog"
   local downloads="Downloads" about="About" access="Access" theme="Switch color theme"
   local image_alt="Bluebonnet Studios wordmark and bluebonnet flowers"
   if [ "$lang" = ru ]; then
@@ -264,9 +305,9 @@ cat <<HTML
 HTML
 }
 
-page_close () {  # language (en by default)
+page_close () {
   local updated="Catalog updated" access="Access" privacy="Privacy"
-  if [ "${1:-en}" = ru ]; then
+  if [ "$LNG" = ru ]; then
     updated="Каталог обновлён"; access="Доступ"; privacy="Конфиденциальность"
   fi
 cat <<HTML
@@ -284,13 +325,13 @@ HTML
 
 rail () {  # current-page-file | active-slug
   local cur="${1:-}" mode="${2:-current}"
-  printf '    <nav class="rail" aria-label="Categories">\n'
-  printf '      <h2>Categories</h2>\n'
-  rail_link "index.html" "All tools" "$(total_tools)" "$cur" "$mode"
+  printf '    <nav class="rail" aria-label="%s">\n' "$(tl Categories Категории)"
+  printf '      <h2>%s</h2>\n' "$(tl Categories Категории)"
+  rail_link "index.html" "$(tl "All tools" "Все инструменты")" "$(total_tools)" "$cur" "$mode"
   printf '%s\n' "$CATEGORIES" | while IFS='|' read -r c page label; do
-    rail_link "$page" "$c" "$(count_in "$c")" "$cur" "$mode"
+    rail_link "$page" "$(cat_name "$c")" "$(count_in "$c")" "$cur" "$mode"
   done
-  printf '      <p class="rail-note">Published builds are listed under Downloads. Everything else is distributed on request.</p>\n'
+  printf '      <p class="rail-note">%s</p>\n' "$(tl "Published builds are listed under Downloads. Everything else is distributed on request." "Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.")"
   printf '    </nav>\n'
 }
 
@@ -350,10 +391,10 @@ art () {  # page key | kind (crown | tail | column)
 # --- status vocabulary -------------------------------------------------------
 status_chip () {
   case "$1" in
-    released) printf '<span class="chip is-released">Released</span>' ;;
-    beta)     printf '<span class="chip is-beta">Beta</span>' ;;
-    private)  printf '<span class="chip is-private">Private release</span>' ;;
-    *)        printf '<span class="chip is-dev">In development</span>' ;;
+    released) printf '<span class="chip is-released">%s</span>' "$(tl "Released" "Выпущено")" ;;
+    beta)     printf '<span class="chip is-beta">%s</span>' "$(tl "Beta" "Бета")" ;;
+    private)  printf '<span class="chip is-private">%s</span>' "$(tl "Private release" "Закрытый выпуск")" ;;
+    *)        printf '<span class="chip is-dev">%s</span>' "$(tl "In development" "В разработке")" ;;
   esac
 }
 status_action () {  # status | access-href | slug
@@ -361,16 +402,16 @@ status_action () {  # status | access-href | slug
   # so it wins; fetch-downloads.sh warns about the mismatch. A web app is opened,
   # not downloaded. "Download" appears only where there is something to download.
   if [ -n "${3:-}" ] && has_download "$3"; then
-    printf '<a class="btn" href="download-%s.html">Download</a>' "$3"; return
+    printf '<a class="btn" href="download-%s.html">%s</a>' "$3" "$(tl Download Скачать)"; return
   fi
   local url
   url="$(tool_url "${3:-}")"
   if [ -n "$url" ]; then
-    printf '<a class="btn" href="%s">Open app</a>' "$url"; return
+    printf '<a class="btn" href="%s">%s</a>' "$url" "$(tl "Open app" "Открыть")"; return
   fi
   case "$1" in
-    released|beta|private) printf '<a class="btn" href="%s">Request</a>' "$2" ;;
-    *)                     printf '<span class="btn" aria-disabled="true">Unreleased</span>' ;;
+    released|beta|private) printf '<a class="btn" href="%s">%s</a>' "$2" "$(tl Request Запросить)" ;;
+    *)                     printf '<span class="btn" aria-disabled="true">%s</span>' "$(tl Unreleased "Не выпущено")" ;;
   esac
 }
 
@@ -384,37 +425,43 @@ tool_url () {
 }
 
 # --- roster table ------------------------------------------------------------
+tool_summary () { ru_text tool_summary_ru "$1" || tool_field "$1" 7; }
+platform () { ru_text platform_ru "$1" || printf '%s' "$1"; }
 roster () {  # access-href | category-filter (empty = all)
   local access="$1" filter="${2:-}"
-  local catth="" cattd=""
+  local catth="" cattd="" l_tool l_cat l_ver l_plat l_stat l_avail l_get
+  l_tool="$(tl Tool Инструмент)"; l_cat="$(tl Category Категория)"; l_ver="$(tl Version Версия)"
+  l_plat="$(tl Platform Платформа)"; l_stat="$(tl Status Статус)"
+  l_avail="$(tl Availability Доступность)"; l_get="$(tl Get Получить)"
   # a filtered page already names its category in the section label
-  [ -z "$filter" ] && catth='<th scope="col">Category</th>'
+  [ -z "$filter" ] && catth="<th scope=\"col\">$l_cat</th>"
   printf '      <div class="tablewrap">\n        <table class="roster">\n          <thead>\n            <tr>\n'
-  printf '              <th scope="col">Tool</th>\n'
+  printf '              <th scope="col">%s</th>\n' "$l_tool"
   [ -n "$catth" ] && printf '              %s\n' "$catth"
-  printf '              <th scope="col">Version</th>\n'
-  printf '              <th scope="col">Platform</th>\n'
-  printf '              <th scope="col">Status</th>\n'
-  printf '              <th scope="col"><span class="visually-hidden">Availability</span></th>\n'
+  printf '              <th scope="col">%s</th>\n' "$l_ver"
+  printf '              <th scope="col">%s</th>\n' "$l_plat"
+  printf '              <th scope="col">%s</th>\n' "$l_stat"
+  printf '              <th scope="col"><span class="visually-hidden">%s</span></th>\n' "$l_avail"
   printf '            </tr>\n          </thead>\n          <tbody>\n'
   printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug cat ver plat stat desc lic vsrc; do
     [ -n "$name" ] || continue
     if [ -n "$filter" ] && [ "$cat" != "$filter" ]; then continue; fi
     cattd=""
-    [ -z "$filter" ] && cattd="              <td class=\"num\" data-label=\"Category\">$cat</td>"
+    [ -z "$filter" ] && cattd="              <td class=\"num\" data-label=\"$l_cat\">$(cat_name "$cat")</td>"
     printf '            <tr>\n'
-    printf '              <td class="tool"><a href="%s.html">%s</a><small>%s</small></td>\n' "$slug" "$name" "$desc"
+    printf '              <td class="tool"><a href="%s.html">%s</a><small>%s</small></td>\n' "$slug" "$name" "$(tool_summary "$slug")"
     [ -n "$cattd" ] && printf '%s\n' "$cattd"
-    printf '              <td class="num" data-label="Version">%s</td>\n' "$ver"
-    printf '              <td class="num" data-label="Platform">%s</td>\n' "$plat"
-    printf '              <td data-label="Status">%s</td>\n' "$(status_chip "$stat")"
-    printf '              <td class="act" data-label="Get">%s</td>\n' "$(status_action "$stat" "$access" "$slug")"
+    printf '              <td class="num" data-label="%s">%s</td>\n' "$l_ver" "$ver"
+    printf '              <td class="num" data-label="%s">%s</td>\n' "$l_plat" "$(platform "$plat")"
+    printf '              <td data-label="%s">%s</td>\n' "$l_stat" "$(status_chip "$stat")"
+    printf '              <td class="act" data-label="%s">%s</td>\n' "$l_get" "$(status_action "$stat" "$access" "$slug")"
     printf '            </tr>\n'
   done
   printf '          </tbody>\n        </table>\n      </div>\n'
 }
 
 access_section () {
+  if [ "$LNG" = ru ]; then access_section_ru; return; fi
 cat <<HTML
       <section id="access">
         <h2 class="section-label">Access and releases</h2>
@@ -474,7 +521,10 @@ HTML
 # Read from catalog-cache.tsv, which records what each repository's LICENSE file
 # declares: an SPDX identifier, or "Proprietary" for a file that says so. "Not
 # stated" means no licence could be read, not that the tool is unlicensed.
-tool_license () { tool_field "$1" 8; }
+tool_license () {
+  local lic; lic="$(tool_field "$1" 8)"
+  ru_text license_ru "$lic" || printf '%s' "$lic"
+}
 tool_copyright () {
   printf 'Bluebonnet Studios'
 }
@@ -482,10 +532,14 @@ tool_copyright () {
 # --- tool page ---------------------------------------------------------------
 tool_page () {  # slug
   local slug="$1"
-  local name cat ver plat stat desc
+  local name cat ver plat stat
   name="$(tool_field "$slug" 1)"; cat="$(tool_field "$slug" 3)"
   ver="$(tool_field "$slug" 4)"; plat="$(tool_field "$slug" 5)"
-  stat="$(tool_field "$slug" 6)"; desc="$(tool_field "$slug" 7)"
+  stat="$(tool_field "$slug" 6)"; plat="$(platform "$plat")"
+  local l_ver l_ask l_email
+  l_ver="$(tl Version Версия)"
+  l_ask="$(tl "Ask about $name" "Задать вопрос о $name")"
+  l_email="$(tl "on GitHub Discussions, or email" "в GitHub Discussions или по почте:")"
   local cpage cl
   cpage="$(cat_page "$cat")"; cl="$(cat_label "$cat")"
 
@@ -497,7 +551,7 @@ tool_page () {  # slug
     name_prop=' itemprop="name"'
     desc_prop=' itemprop="description"'
     if has_download "$slug"; then
-      cta='<p class="hero-download"><a class="btn" itemprop="downloadUrl" href="download-apk-finder.html#files">Download APK Finder</a></p>'
+      cta='<p class="hero-download"><a class="btn" itemprop="downloadUrl" href="download-apk-finder.html#files">'"$(tl "Download APK Finder" "Скачать APK Finder")"'</a></p>'
     fi
   fi
   page_open "$title" "$(tool_meta_desc "$slug")" "" "$slug.html"
@@ -510,13 +564,13 @@ cat <<HTML
 $(sub="$(tool_subtitle "$slug")"; [ -n "$sub" ] && printf '        <p class="subtitle">%s</p>' "$sub")
         <div class="head-meta">
           $(status_chip "$stat")
-          <span class="ver">Version $ver &middot; $plat</span>
+          <span class="ver">$l_ver $ver &middot; $plat</span>
         </div>
         <p$desc_prop>$(tool_lede "$slug")</p>
 $(if [ "$slug" = "apk-finder" ]; then
-    printf '        <meta itemprop="operatingSystem" content="Android 8.0 or later" />\n'
+    printf '        <meta itemprop="operatingSystem" content="%s" />\n' "$(tl "Android 8.0 or later" "Android 8.0 или новее")"
     printf '        <meta itemprop="applicationCategory" content="UtilitiesApplication" />\n'
-    printf '        <link itemprop="url" href="%s" />\n' "$(page_url "$slug.html")"
+    printf '        <link itemprop="url" href="%s" />\n' "$(page_url "$(page_file "$slug.html")")"
     printf '        <span itemprop="publisher" itemscope itemtype="https://schema.org/Organization"><meta itemprop="name" content="Bluebonnet Studios" /></span>\n'
     if has_download "$slug" && [ "$ver" = "$(esc "$(download_field "$slug" 2)")" ] && [ "$ver" != "—" ]; then
       printf '        <meta itemprop="softwareVersion" content="%s" />\n' "$ver"
@@ -543,20 +597,20 @@ cat <<HTML
         <div class="aside-dock">
         <div class="aside-stack">
         <aside class="aside">
-          <h2>At a glance</h2>
+          <h2>$(tl "At a glance" "Кратко")</h2>
           <dl>
-            <div><dt>Version</dt><dd>$ver$(version_note "$slug")</dd></div>
-            <div><dt>Status</dt><dd>$(status_word "$stat")</dd></div>
-            <div><dt>Platform</dt><dd>$plat</dd></div>
-            <div><dt>Category</dt><dd><a href="$cpage">$cat</a></dd></div>
-            <div><dt>License</dt><dd>$(tool_license "$slug")</dd></div>
-            <div><dt>Copyright</dt><dd>$(tool_copyright "$slug")</dd></div>
-            <div><dt>Updated</dt><dd>$UPDATED</dd></div>
+            <div><dt>$l_ver</dt><dd>$ver$(version_note "$slug")</dd></div>
+            <div><dt>$(tl "Status" "Статус")</dt><dd>$(status_word "$stat")</dd></div>
+            <div><dt>$(tl "Platform" "Платформа")</dt><dd>$plat</dd></div>
+            <div><dt>$(tl "Category" "Категория")</dt><dd><a href="$cpage">$(cat_name "$cat")</a></dd></div>
+            <div><dt>$(tl "License" "Лицензия")</dt><dd>$(tool_license "$slug")</dd></div>
+            <div><dt>$(tl "Copyright" "Правообладатель")</dt><dd>$(tool_copyright "$slug")</dd></div>
+            <div><dt>$(tl "Updated" "Обновлено")</dt><dd>$UPDATED</dd></div>
           </dl>
           <div class="aside-act">
             $(status_action "$stat" "index.html#access" "$slug")
             <p>$(access_note "$stat" "$slug")</p>
-            <p class="aside-ask"><a href="$REPO/discussions/new?category=q-a&amp;title=$(urlenc "Question about $name")">Ask about $name</a> on GitHub Discussions, or email <a href="mailto:$CONTACT_EMAIL">$CONTACT_EMAIL</a>.</p>
+            <p class="aside-ask"><a href="$REPO/discussions/new?category=q-a&amp;title=$(urlenc "Question about $name")">$l_ask</a> $l_email <a href="mailto:$CONTACT_EMAIL">$CONTACT_EMAIL</a>.</p>
           </div>
         </aside>
 $(tool_release "$slug" "$ver")
@@ -567,7 +621,7 @@ $(art "$slug" column)
       </div>
 
       <section>
-        <h2 class="section-label">More in $cl</h2>
+        <h2 class="section-label">$(tl "More in" "Ещё в разделе:") $cl</h2>
 HTML
   roster "index.html#access" "$cat"
 cat <<HTML
@@ -583,29 +637,29 @@ HTML
 # not look like a release number.
 version_note () {  # slug
   case "$(tool_field "$1" 9)" in
-    authored|source) printf '<small class="ver-note">no published release</small>' ;;
+    authored|source) printf '<small class="ver-note">%s</small>' "$(tl "no published release" "без опубликованного выпуска")" ;;
   esac
 }
 
 status_word () {
   case "$1" in
-    released) printf 'Released' ;;
-    beta) printf 'Beta' ;;
-    private) printf 'Private release' ;;
-    *) printf 'In development' ;;
+    released) tl "Released" "Выпущено" ;;
+    beta) tl "Beta" "Бета" ;;
+    private) tl "Private release" "Закрытый выпуск" ;;
+    *) tl "In development" "В разработке" ;;
   esac
 }
 access_note () {  # status | slug
   if [ -n "${2:-}" ] && has_download "$2"; then
-    printf 'Published build. Its download page lists every file with its SHA-256 checksum, the release notes, the README and the user guide.'; return
+    tl "Published build. Its download page lists every file with its SHA-256 checksum, the release notes, the README and the user guide." "Опубликованная сборка. На странице загрузки указаны все файлы с контрольными суммами SHA-256, описание выпуска, README и руководство."; return
   fi
   if [ -n "$(tool_url "${2:-}")" ]; then
-    printf 'Runs in your browser. Nothing to download or install.'; return
+    tl "Runs in your browser. Nothing to download or install." "Работает в браузере. Скачивать и устанавливать ничего не нужно."; return
   fi
   case "$1" in
-    released|beta) printf 'No public download yet; distributed on request.' ;;
-    private) printf 'Built and versioned, distributed on request rather than published.' ;;
-    *) printf 'Still being built. Nothing to download yet.' ;;
+    released|beta) tl "No public download yet; distributed on request." "Публичной загрузки пока нет; предоставляется по запросу." ;;
+    private) tl "Built and versioned, distributed on request rather than published." "Собрано и имеет версию; предоставляется по запросу, а не публикуется." ;;
+    *) tl "Still being built. Nothing to download yet." "Ещё разрабатывается. Скачивать пока нечего." ;;
   esac
 }
 
@@ -618,6 +672,7 @@ access_note () {  # status | slug
 # A subtitle says what the tool does in plain words, for a reader who has only
 # ever seen its name. Names and slugs are pinned; this carries the explanation.
 tool_subtitle () {
+  ru_text tool_subtitle_ru "$1" && return
   case "$1" in
     project2excel)            printf 'Read a Microsoft Project schedule without Microsoft Project' ;;
     excel2project)            printf 'A spreadsheet plan, back in Microsoft Project' ;;
@@ -652,12 +707,13 @@ tool_release () {  # slug | version (unused: see the note below)
   local body; body="$(tool_release_notes "$1")"
   [ -n "$body" ] || return 0
   printf '        <aside class="release-box" aria-labelledby="rel-%s">\n' "$1"
-  printf '          <p class="release-kicker" id="rel-%s">What&rsquo;s new</p>\n' "$1"
+  printf '          <p class="release-kicker" id="rel-%s">%s</p>\n' "$1" "$(tl "What&rsquo;s new" "Что нового")"
   printf '%s\n' "$body"
   printf '        </aside>\n'
 }
 
 tool_release_notes () {
+  ru_text tool_release_notes_ru "$1" && return
   case "$1" in
     pdf-classifier) cat <<'HTML'
           <ul>
@@ -707,6 +763,7 @@ HTML
 }
 
 tool_meta_desc () {
+  ru_text tool_meta_desc_ru "$1" && return
   case "$1" in
     project2excel) printf 'Convert Microsoft Project .mpp files into editable Excel workbooks — drawn Gantt chart, task data, resources, assignments and relations — on a machine that has never had Project installed.' ;;
     pdf-classifier) printf 'Classify PDFs by the real quality of their text layer and get a per-page OCR routing decision, before spending anything on OCR.' ;;
@@ -734,6 +791,7 @@ tool_meta_desc () {
 # short, because a title past about 60 characters is cut off in results. A tool
 # without one keeps the plain "Name — Bluebonnet Studios" title.
 tool_title_phrase () {  # slug
+  ru_text tool_title_phrase_ru "$1" && return
   case "$1" in
     project2excel) printf 'Convert Microsoft Project .mpp files to Excel' ;;
     excel2project) printf 'Excel plan to Microsoft Project file' ;;
@@ -756,6 +814,7 @@ tool_title_phrase () {  # slug
 }
 
 tool_lede () {
+  ru_text tool_lede_ru "$1" && return
   case "$1" in
     project2excel) printf 'Opens a Microsoft Project <code>.mpp</code> file and writes a real Excel workbook — a drawn Gantt chart, the task data behind it, resources, assignments and relationships — on a machine that has never had Project installed.' ;;
     pdf-classifier) printf 'Looks at what is actually in a PDF&rsquo;s text layer, page by page, and tells you which pages need OCR and which do not. It performs no OCR itself, and it has no opinion about which OCR engine you use next.' ;;
@@ -778,6 +837,7 @@ tool_lede () {
 }
 
 tool_prose () {
+  ru_text tool_prose_ru "$1" && return
 case "$1" in
 project2excel) cat <<'HTML'
 <h2>What it is for</h2>
@@ -1387,6 +1447,7 @@ esac
 
 # --- category page copy ------------------------------------------------------
 cat_head () {  # category -> "h1|intro|meta"
+  ru_text cat_head_ru "$1" && return
 case "$1" in
   Business) printf '%s' 'Reporting and document work, <span class="hl">without the busywork.</span>|Applications for the repetitive middle of office work: getting a schedule out of the tool that authored it and back in again, deciding which documents need OCR, turning scientific papers into clean text, reading long technical Markdown without surprises, and merging duplicate contacts.|Project2Excel, Excel2Project, PDF Classifier, Scientific OCR Bench, Markdown Renderer and VCF Duplicates: schedule conversion, PDF routing, scientific OCR, Markdown tooling and contact cleanup from Bluebonnet Studios.' ;;
   "Web &amp; Mobile") printf '%s' 'Away from the desk, <span class="hl">and asking nothing of you.</span>|Two applications for hardware a desktop tool never reaches — a phone at a metro platform, and an Android head unit with no Google Play Services. Both work without an account and neither includes telemetry.|Bakmil Metro Schedule and APK Finder: a Baku metro shuttle web app, and a Google-independent Android app finder for car head units.' ;;
@@ -1413,8 +1474,8 @@ cat <<HTML
         <p>$intro</p>
       </div>
       <div class="stats">
-        <div><b>$(count_in "$c")</b><span>Tools</span></div>
-        <div><b>$(total_tools)</b><span>In catalog</span></div>
+        <div><b>$(count_in "$c")</b><span>$(tl Tools Инструменты)</span></div>
+        <div><b>$(total_tools)</b><span>$(tl "In catalog" "Всего в каталоге")</span></div>
       </div>
     </div>
   </div>
@@ -1432,7 +1493,7 @@ cat <<HTML
       </section>
 
       <section>
-        <h2 class="section-label">Detail</h2>
+        <h2 class="section-label">$(tl Detail Подробнее)</h2>
         <div class="details">
 HTML
   printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug tcat ver plat stat desc lic vsrc; do
@@ -1445,10 +1506,10 @@ HTML
           </div>
           <p>$(tool_lede "$slug")</p>
           <dl class="facts">
-            <div><dt>Version</dt><dd>$ver</dd></div>
-            <div><dt>Platform</dt><dd>$plat</dd></div>
-            <div><dt>License</dt><dd>$(tool_license "$slug")</dd></div>
-            <div><dt>Read more</dt><dd><a href="$slug.html">$slug.html</a></dd></div>
+            <div><dt>$(tl Version Версия)</dt><dd>$ver</dd></div>
+            <div><dt>$(tl Platform Платформа)</dt><dd>$(platform "$plat")</dd></div>
+            <div><dt>$(tl License Лицензия)</dt><dd>$(tool_license "$slug")</dd></div>
+            <div><dt>$(tl "Read more" "Страница")</dt><dd><a href="$slug.html">$(page_file "$slug.html")</a></dd></div>
           </dl>
         </article>
 HTML
@@ -1481,6 +1542,7 @@ HTML
 # names as the one outside host.
 # The per-application network table is the part that must stay true.
 privacy_page () {
+  if [ "$LNG" = ru ]; then privacy_page_ru; return; fi
   page_open "Privacy — Bluebonnet Studios" \
     "How Bluebonnet Studios software handles your data: what stays on your device, what touches a network, and what the publisher receives." \
     "" "privacy.html"
@@ -1703,6 +1765,7 @@ HTML
 }
 
 about_page () {
+  if [ "$LNG" = ru ]; then about_page_ru; return; fi
   page_open "About — Bluebonnet Studios" \
     "Bluebonnet Studios builds small, precise tools for document workflows, photo catalogs, subsurface data and devices without Google services." \
     "about" "about.html"
@@ -1791,37 +1854,41 @@ HTML
 # they reach the page.
 
 download_files () {  # slug -> the file table for that tool's release
-  printf '%s\n' "$DOWNLOADS" | awk -F'\t' -v s="$1" '
+  printf '%s\n' "$DOWNLOADS" | awk -F'\t' -v s="$1" -v ru="$([ "$LNG" = ru ] && echo 1)" '
+    function w(en, rus) { return ru ? rus : en }
     function esc(x) { gsub(/&/, "\\&amp;", x); gsub(/</, "\\&lt;", x); gsub(/>/, "\\&gt;", x); gsub(/"/, "\\&quot;", x); return x }
-    function human(b,   u, i) {
-      split("B KB MB GB", u, " "); i = 1
+    function human(b,   u, i, x) {
+      split(w("B KB MB GB", "Б КБ МБ ГБ"), u, " "); i = 1
       while (b >= 1024 && i < 4) { b /= 1024; i++ }
-      return i == 1 ? sprintf("%d %s", b, u[i]) : sprintf("%.1f %s", b, u[i])
+      x = (i == 1 ? sprintf("%d %s", b, u[i]) : sprintf("%.1f %s", b, u[i]))
+      if (ru) sub(/\./, ",", x)
+      return x
     }
     $1 != s { next }
     !open {
       open = 1
       printf "            <div class=\"tablewrap\">\n              <table class=\"roster downloads\">\n"
       printf "                <thead>\n                  <tr>\n"
-      printf "                    <th scope=\"col\">File</th>\n"
-      printf "                    <th scope=\"col\">Size</th>\n"
+      printf "                    <th scope=\"col\">%s</th>\n", w("File", "Файл")
+      printf "                    <th scope=\"col\">%s</th>\n", w("Size", "Размер")
       printf "                    <th scope=\"col\">SHA-256</th>\n"
-      printf "                    <th scope=\"col\"><span class=\"visually-hidden\">Download</span></th>\n"
+      printf "                    <th scope=\"col\"><span class=\"visually-hidden\">%s</span></th>\n", w("Download", "Скачать")
       printf "                  </tr>\n                </thead>\n                <tbody>\n"
     }
     {
-      sha = ($9 == "" ? "Not provided" : "<code>" esc($9) "</code>")
+      sha = ($9 == "" ? w("Not provided", "Не указана") : "<code>" esc($9) "</code>")
       printf "                  <tr>\n"
-      printf "                    <td class=\"file\" data-label=\"File\">%s</td>\n", esc($7)
-      printf "                    <td class=\"num\" data-label=\"Size\">%s</td>\n", human($8)
+      printf "                    <td class=\"file\" data-label=\"%s\">%s</td>\n", w("File", "Файл"), esc($7)
+      printf "                    <td class=\"num\" data-label=\"%s\">%s</td>\n", w("Size", "Размер"), human($8)
       printf "                    <td class=\"hash\" data-label=\"SHA-256\">%s</td>\n", sha
-      printf "                    <td class=\"act\" data-label=\"Get\"><a class=\"btn\" href=\"%s\">Download<span class=\"visually-hidden\"> %s</span></a></td>\n", esc($10), esc($7)
+      printf "                    <td class=\"act\" data-label=\"%s\"><a class=\"btn\" href=\"%s\">%s<span class=\"visually-hidden\"> %s</span></a></td>\n", w("Get", "Получить"), esc($10), w("Download", "Скачать"), esc($7)
       printf "                  </tr>\n"
     }
     END { if (open) printf "                </tbody>\n              </table>\n            </div>\n" }'
 }
 
 checksum_help () {
+  if [ "$LNG" = ru ]; then checksum_help_ru; return; fi
 cat <<'HTML'
       <section>
         <h2 class="section-label">Checking a download</h2>
@@ -1842,23 +1909,29 @@ downloads_page () {
   n_tools="$(printf '%s\n' "$DOWNLOADS" | awk -F'\t' 'NF>=10 && !seen[$1]++ {n++} END{print n+0}')"
   n_files="$(printf '%s\n' "$DOWNLOADS" | awk -F'\t' 'NF>=10 {n++} END{print n+0}')"
 
-  page_open "Downloads — Bluebonnet Studios" \
-    "Published builds of Bluebonnet Studios software, with the SHA-256 checksum of every file." \
+  local intro
+  if [ "$LNG" = ru ]; then
+    intro="Последний общедоступный выпуск каждого инструмента, у которого он есть. Для каждого файла указана контрольная сумма SHA-256, чтобы вы могли убедиться, что получили именно то, что опубликовано; к каждому выпуску приложены описание, README и руководство. Инструменты, которых здесь нет, предоставляются по запросу."
+  else
+    intro="The newest public release of each tool that has one. Every file is listed with its SHA-256
+           checksum, so you can confirm that what arrived is what was published, and each release
+           comes with its notes, a README and a user guide. Tools not listed here are distributed
+           on request."
+  fi
+  page_open "$(tl Downloads Загрузки) — Bluebonnet Studios" \
+    "$(tl "Published builds of Bluebonnet Studios software, with the SHA-256 checksum of every file." "Опубликованные сборки программ Bluebonnet Studios с контрольной суммой SHA-256 для каждого файла.")" \
     "downloads" "downloads.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
       <div>
-        <p class="eyebrow">Downloads</p>
-        <h1>Published builds, <span class="hl">checksums included.</span></h1>
-        <p>The newest public release of each tool that has one. Every file is listed with its SHA-256
-           checksum, so you can confirm that what arrived is what was published, and each release
-           comes with its notes, a README and a user guide. Tools not listed here are distributed
-           on request.</p>
+        <p class="eyebrow">$(tl Downloads Загрузки)</p>
+        <h1>$(tl "Published builds," "Опубликованные сборки") <span class="hl">$(tl "checksums included." "с контрольными суммами.")</span></h1>
+        <p>$intro</p>
       </div>
       <div class="stats">
-        <div><b>$n_tools</b><span>Tools</span></div>
-        <div><b>$n_files</b><span>Files</span></div>
+        <div><b>$n_tools</b><span>$(tl Tools Инструменты)</span></div>
+        <div><b>$n_files</b><span>$(tl Files Файлы)</span></div>
       </div>
     </div>
   </div>
@@ -1870,35 +1943,41 @@ cat <<HTML
     <main class="content" id="main">
 HTML
   if [ "$n_files" = "0" ]; then
+    local none
+    if [ "$LNG" = ru ]; then
+      none='          <p>Общедоступных сборок пока нет. Сейчас все инструменты каталога предоставляются по запросу; как его отправить, описано в разделе <a href="index.html#access">«Доступ и выпуски»</a>.</p>'
+    else
+      none='          <p>No builds are published for download yet. Every tool in the catalog is currently
+             distributed on request — see <a href="index.html#access">Access and releases</a> for how
+             to ask for one.</p>'
+    fi
 cat <<HTML
       <section>
-        <h2 class="section-label">Nothing published yet</h2>
+        <h2 class="section-label">$(tl "Nothing published yet" "Пока ничего не опубликовано")</h2>
         <div class="prose">
-          <p>No builds are published for download yet. Every tool in the catalog is currently
-             distributed on request — see <a href="index.html#access">Access and releases</a> for how
-             to ask for one.</p>
+$none
         </div>
       </section>
 HTML
   else
 cat <<HTML
       <section>
-        <h2 class="section-label">Published builds</h2>
+        <h2 class="section-label">$(tl "Published builds" "Опубликованные сборки")</h2>
         <div class="details">
 HTML
     printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug rest; do
       [ -n "$slug" ] && has_download "$slug" || continue
       local page="download-$slug.html" chip=""
-      [ "$(download_field "$slug" 4)" = "true" ] && chip='<span class="chip is-beta">Prerelease</span>'
+      [ "$(download_field "$slug" 4)" = "true" ] && chip='<span class="chip is-beta">'"$(tl Prerelease "Предварительный выпуск")"'</span>'
 cat <<HTML
           <article class="detail" id="$slug">
             <div class="detail-head">
               <h3><a href="$page">$name</a></h3>
               $chip
             </div>
-            <p>Version $(download_field "$slug" 2) &middot; published $(download_field "$slug" 5) &middot;
-               <a href="$page#notes">Release notes</a> &middot; <a href="$page#readme">README</a> &middot;
-               <a href="$page#guide">User guide</a></p>
+            <p>$(tl Version Версия) $(download_field "$slug" 2) &middot; $(tl published опубликовано) $(download_field "$slug" 5) &middot;
+               <a href="$page#notes">$(tl "Release notes" "Описание выпуска")</a> &middot; <a href="$page#readme">README</a> &middot;
+               <a href="$page#guide">$(tl "User guide" Руководство)</a></p>
 HTML
       download_files "$slug"
       printf '          </article>\n'
@@ -1922,7 +2001,7 @@ download_page () {  # slug
   local slug="$1" name ver pub chip=""
   name="$(tool_field "$slug" 1)"
   ver="$(download_field "$slug" 2)"; pub="$(download_field "$slug" 5)"
-  [ "$(download_field "$slug" 4)" = "true" ] && chip='<span class="chip is-beta">Prerelease</span>'
+  [ "$(download_field "$slug" 4)" = "true" ] && chip='<span class="chip is-beta">'"$(tl Prerelease "Предварительный выпуск")"'</span>'
 
   local title="Download $name $ver — Bluebonnet Studios"
   local description="Download $name $ver: files with SHA-256 checksums, release notes, README and user guide."
@@ -1932,21 +2011,36 @@ download_page () {  # slug
     description="Download APK Finder for Android car head units without Google Play Services. Find apps, check compatibility and install APKs on Android 8.0 or later."
     intro='<p>Find and check Android apps for Chinese car head units without Google Play Services. Requires Android 8.0 or later and permission to install apps from outside the app store; no root or Google account required.</p> <p><a href="apk-finder-install-guide.html">Installation and troubleshooting guide for car head units</a> &middot; <a href="apk-finder-install-guide-ru.html" hreflang="ru" lang="ru">Инструкция на русском</a></p>'
   fi
+  # The release documents are published in English only, so the Russian page shows
+  # them as they are, marked as English.
+  local doclang="" docnote="" l_notes l_guide
+  l_notes="$(tl "Release notes" "Описание выпуска")"; l_guide="$(tl "User guide" "Руководство")"
+  if [ "$LNG" = ru ]; then
+    doclang=' lang="en"'
+    docnote='<p>Описание выпуска, README и руководство опубликованы на английском языке.</p>'
+    title="Скачать $name $ver — Bluebonnet Studios"
+    description="Скачать $name $ver: файлы с контрольными суммами SHA-256, описание выпуска, README и руководство."
+    if [ "$slug" = "apk-finder" ]; then
+      title="Скачать APK Finder $ver — Android-приложения без Google Play"
+      description="Скачать APK Finder для Android-магнитол без сервисов Google: поиск приложений, проверка совместимости и установка APK на Android 8.0 или новее."
+      intro='<p>Поиск и проверка Android-приложений для головных устройств китайских автомобилей без сервисов Google. Нужен Android 8.0 или новее и разрешение на установку приложений из сторонних источников; root и аккаунт Google не нужны.</p> <p><a href="apk-finder-install-guide.html">Инструкция по установке и решению проблем</a></p>'
+    fi
+  fi
   page_open "$title" "$description" "downloads" "download-$slug.html"
 cat <<HTML
   <div class="page-head">
     <div class="page-head-inner">
       <div>
-        <p class="eyebrow"><a href="downloads.html">Downloads</a></p>
+        <p class="eyebrow"><a href="downloads.html">$(tl Downloads Загрузки)</a></p>
         <h1>$name <span class="hl">$ver</span></h1>
         <div class="head-meta">
           $chip
-          <span class="ver">Published $pub</span>
+          <span class="ver">$(tl Published Опубликовано) $pub</span>
         </div>
-        $intro
-        <p><a href="#files">Files</a> &middot; <a href="#notes">Release notes</a> &middot;
-           <a href="#readme">README</a> &middot; <a href="#guide">User guide</a> &middot;
-           <a href="$slug.html">About $name</a></p>
+        $intro$docnote
+        <p><a href="#files">$(tl Files Файлы)</a> &middot; <a href="#notes">$l_notes</a> &middot;
+           <a href="#readme">README</a> &middot; <a href="#guide">$l_guide</a> &middot;
+           <a href="$slug.html">$(tl About "О приложении") $name</a></p>
       </div>
     </div>
   </div>
@@ -1957,7 +2051,7 @@ HTML
 cat <<HTML
     <main class="content" id="main">
       <section id="files">
-        <h2 class="section-label">Files</h2>
+        <h2 class="section-label">$(tl Files Файлы)</h2>
 HTML
   download_files "$slug"
 cat <<HTML
@@ -1968,22 +2062,22 @@ HTML
 cat <<HTML
 
       <section id="notes">
-        <h2 class="section-label">Release notes</h2>
-        <div class="prose doc">
+        <h2 class="section-label">$l_notes</h2>
+        <div class="prose doc"$doclang>
 $(download_doc "$slug" notes)
         </div>
       </section>
 
       <section id="readme">
         <h2 class="section-label">README</h2>
-        <div class="prose doc">
+        <div class="prose doc"$doclang>
 $(download_doc "$slug" readme)
         </div>
       </section>
 
       <section id="guide">
-        <h2 class="section-label">User guide</h2>
-        <div class="prose doc">
+        <h2 class="section-label">$l_guide</h2>
+        <div class="prose doc"$doclang>
 $(download_doc "$slug" guide)
         </div>
       </section>
@@ -1998,6 +2092,7 @@ HTML
 
 # --- APK Finder practical installation guide ---------------------------------
 apk_install_guide () {
+  if [ "$LNG" = ru ]; then apk_install_guide_ru; return; fi
   page_open "How to Install Android Apps on a Car Without Google Play — APK Finder" \
     "A practical guide to installing APKs on Chinese car infotainment systems without Google Play: check Android requirements, find compatible apps and resolve installation errors." \
     "" "apk-finder-install-guide.html"
@@ -2093,217 +2188,13 @@ HTML
   page_close
 }
 
-# --- APK Finder Russian pages ------------------------------------------------
-# Equivalent content, not separate releases: official file and release documents
-# stay on the existing download page. Keep compatibility evidence in step with
-# the English pages when updating either language.
-apk_rail_ru () {  # current page
-  local product="" guide=""
-  if [ "$1" = product ]; then product=' aria-current="page"'; else guide=' aria-current="page"'; fi
-  cat <<HTML
-    <nav class="rail" aria-label="APK Finder">
-      <h2>APK Finder</h2>
-      <a href="apk-finder-ru.html"$product>О приложении</a>
-      <a href="apk-finder-install-guide-ru.html"$guide>Инструкция по установке</a>
-      <a href="apk-finder-ru.html#compatibility">Совместимость</a>
-      <a href="apk-finder-ru.html#faq">Вопросы и ответы</a>
-    </nav>
-HTML
-}
-
-apk_download_ru () {
-  if has_download apk-finder; then
-    printf '        <p class="hero-download"><a class="btn" href="download-apk-finder.html#files">Скачать APK Finder</a></p>\n'
-  else
-    printf '        <p>Публичная версия пока недоступна для скачивания.</p>\n'
-  fi
-}
-
-apk_product_ru () {
-  page_open "APK Finder — Android-приложения для китайских авто без Google Play" \
-    "APK Finder ищет APK для Android-магнитол китайских автомобилей без сервисов Google, проверяет совместимость и помогает устанавливать приложения." \
-    "" "apk-finder-ru.html" ru
-  cat <<'HTML'
-  <div class="page-head">
-    <div class="page-head-inner">
-      <div>
-        <p class="eyebrow"><a href="web-apps.html">Мобильные и веб-приложения</a></p>
-        <h1>APK Finder — приложения для китайских автомобилей без Google Play</h1>
-        <p>Поиск APK, проверка совместимости с Android-магнитолой и анализ зависимостей от сервисов Google перед установкой.</p>
-HTML
-  apk_download_ru
-  cat <<'HTML'
-      </div>
-    </div>
-  </div>
-  <div class="layout">
-HTML
-  apk_rail_ru product
-  cat <<'HTML'
-    <main class="content" id="main">
-      <div class="prose">
-        <h2>Для чего нужен APK Finder</h2>
-        <p>Во многих автомобилях для китайского рынка установлена мультимедийная система на базе Android без Google Play Store и Google Play Services (GMS). Даже если найти нужный APK, приложение может не работать из-за отсутствия сервисов Google, несовместимой версии Android или аппаратных ограничений.</p>
-        <p>APK Finder предназначен для таких устройств, а также для смартфонов без сервисов Google и альтернативных прошивок Android. Требуется Android 8.0 или новее. Не нужны root-права и аккаунт Google, но устройство должно разрешать установку сторонних APK. Программа не снимает ограничения производителя.</p>
-
-        <h2 id="quick-start">Как начать</h2>
-        <ol>
-          <li>На стоянке проверьте версию Android и возможность установки сторонних приложений на головном устройстве.</li>
-          <li>Скачайте APK Finder с официальной страницы, если доступна публичная версия, и установите его через системный установщик Android.</li>
-          <li>Найдите нужное приложение и ознакомьтесь с предварительной оценкой совместимости.</li>
-          <li>Скачайте подходящую версию, изучите результаты проверки APK и подтвердите установку, если вас устраивают результаты.</li>
-        </ol>
-        <p><a href="apk-finder-install-guide-ru.html">Подробная инструкция по установке приложений на Android-магнитолу</a>.</p>
-
-        <h2>Проверка устройства и поиск приложений</h2>
-        <p>Когда это впервые требуется, APK Finder определяет версию Android, архитектуру процессора, экран, аппаратные возможности и наличие Google Play Services, Play Store, microG или Huawei Mobile Services. Профиль хранится на устройстве; его можно обновить или экспортировать для диагностики. На поддерживаемых головных устройствах программа также пытается определить модель автомобиля и версию мультимедийной системы.</p>
-        <p>Поиск одновременно охватывает F-Droid, IzzyOnDroid и APKPure. Результаты для одного приложения объединяются. После установки включены все три источника; каждый можно отключить в настройках отдельно.</p>
-        <p>Экран <span lang="en">Updates</span> показывает установленные вами приложения, для которых в активных источниках есть более новая совместимая версия. Проверка выполняется только при открытии этого экрана. APK Finder также может скачать и установить собственное обновление.</p>
-
-        <h2>Совместимость APK и зависимости от Google</h2>
-        <p>Предварительная оценка использует сведения из каталогов. После загрузки обычного APK выполняется более подробная проверка файла: версия Android, архитектура процессора, необходимые функции и системные библиотеки. Пакеты из нескольких APK проходят такую же проверку при нажатии <span lang="en">Install</span>.</p>
-        <p>Отдельный отчёт показывает найденные в манифесте ссылки на Google Play Services и Firebase, например Google Maps, вход в аккаунт Google, Play Integrity, платежи, уведомления и геолокацию. Он помогает оценить возможные ограничения, но не гарантирует работоспособность всех функций.</p>
-        <p>Если источник публикует контрольную сумму SHA-256, APK Finder всегда сравнивает её с загруженным файлом. APKPure её не публикует, поэтому перед новой установкой из этого источника программа предупреждает, что подлинность файла ничем не подтверждена. Пакеты XAPK, APKS и незашифрованные APKM устанавливаются напрямую, кроме игр с отдельными файлами данных. Установка выполняется штатным установщиком Android с подтверждением пользователя, без root и скрытой установки.</p>
-        <p>Интерфейс рассчитан на широкие экраны автомобильных мультимедийных систем и крупные сенсорные элементы. Используйте его только на стоянке.</p>
-
-        <h2 id="compatibility">Проверенные устройства и совместимость</h2>
-        <p>Данные взяты из описания версии 0.25.0 и информации владельца о тестировании на автомобиле. Совместимость зависит от конкретного устройства и прошивки.</p>
-        <div class="tablewrap">
-          <table class="roster">
-            <thead><tr><th scope="col">Устройство или среда</th><th scope="col">Статус тестирования</th></tr></thead>
-            <tbody>
-              <tr><td data-label="Устройство">Leopard 7</td><td data-label="Статус">Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны</td></tr>
-              <tr><td data-label="Устройство">Android 13 без сервисов Google</td><td data-label="Статус">Проверено согласно описанию версии 0.25.0; версия 0.24.1 проверялась в эмуляторе, не на автомобиле</td></tr>
-              <tr><td data-label="Устройство">Android 14</td><td data-label="Статус">Не проверено для этой версии</td></tr>
-              <tr><td data-label="Устройство">Другие головные устройства BYD DiLink</td><td data-label="Статус">Не проверены согласно описанию версии 0.25.0</td></tr>
-              <tr><td data-label="Устройство">Другие китайские автомобили</td><td data-label="Статус">Результаты по конкретным моделям отсутствуют</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>Автоматическое распознавание модели не означает, что приложение было проверено на этой машине. Сообщая о результатах, указывайте модель, год выпуска, рынок, версию Android и прошивку, а также результат поиска, загрузки и установки. Не передавайте VIN или личные данные.</p>
-
-        <h2 id="faq">Часто задаваемые вопросы</h2>
-        <h3>Заменяет ли APK Finder сервисы Google?</h3>
-        <p>Нет. Он ищет приложения в альтернативных каталогах и проверяет их совместимость, но не устанавливает и не эмулирует сервисы Google.</p>
-        <h3>Можно ли установить APK на заблокированную магнитолу?</h3>
-        <p>Только если производитель разрешает установку сторонних приложений. APK Finder не снимает блокировки и не получает root-права.</p>
-        <h3>Гарантирует ли проверка работу приложения?</h3>
-        <p>Нет. Программа проверяет известные технические требования, но не может протестировать все функции стороннего приложения.</p>
-        <h3>Нужны ли интернет и аккаунт Google?</h3>
-        <p>Для поиска и загрузки нужен интернет. Сам APK Finder не требует аккаунта Google; выбранные вами приложения могут иметь собственные требования.</p>
-        <h3>Что делать, если приложение не найдено или не устанавливается?</h3>
-        <p>Проверьте включённые источники, доступные версии и результаты анализа. См. <a href="apk-finder-install-guide-ru.html#troubleshooting">раздел решения проблем</a>.</p>
-
-        <h2>Конфиденциальность</h2>
-        <p>Анализ совместимости и проверка APK выполняются на устройстве, без рекламы и аналитики. При включённом APKPure на apkpure.com передаются поисковые запросы, а при открытии экрана <span lang="en">Updates</span> — имена пакетов установленных приложений, которых нет в двух других источниках. Проверка обновлений самого APK Finder обращается к GitHub только по вашему нажатию. Подробности — в <a href="privacy.html#apk-finder" hreflang="en">политике конфиденциальности (на английском)</a>.</p>
-        <p>Вопросы и сообщения об ошибках: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
-      </div>
-    </main>
-  </div>
-HTML
-  page_close ru
-}
-
-apk_install_guide_ru () {
-  page_open "Как установить приложения на магнитолу без Google Play — APK Finder" \
-    "Инструкция для китайских автомобилей: как скачать и установить APK без Google Play, проверить совместимость с Android и устранить ошибки установки." \
-    "" "apk-finder-install-guide-ru.html" ru
-  cat <<'HTML'
-  <div class="page-head">
-    <div class="page-head-inner">
-      <div>
-        <p class="eyebrow"><a href="apk-finder-ru.html">APK Finder</a></p>
-        <h1>Как установить приложения на Android-магнитолу без Google Play</h1>
-        <p>Пошаговая инструкция для мультимедийных систем китайских автомобилей без сервисов Google.</p>
-HTML
-  apk_download_ru
-  cat <<'HTML'
-      </div>
-    </div>
-  </div>
-  <div class="layout">
-HTML
-  apk_rail_ru guide
-  cat <<'HTML'
-    <main class="content" id="main">
-      <div class="prose">
-        <h2 id="requirements">Перед началом</h2>
-        <p>Речь идёт о встроенной системе автомобиля на базе Android, а не об Android Auto или Apple CarPlay. Отсутствие Google Play Store не означает, что любой APK будет совместим.</p>
-        <ul>
-          <li>Припаркуйте автомобиль в безопасном месте.</li>
-          <li>Проверьте, что головное устройство работает на Android 8.0 или новее и разрешает установку APK из сторонних источников.</li>
-          <li>Проверьте интернет-соединение и свободное место.</li>
-          <li>Используйте разрешённый производителем способ установки; не обходите ограничения и не изменяйте системы, отвечающие за безопасность автомобиля.</li>
-        </ul>
-        <p>APK Finder не требует root или аккаунта Google. Ознакомьтесь с <a href="apk-finder-ru.html#compatibility">данными о тестировании и совместимости</a>.</p>
-
-        <h2 id="install">1. Установите APK Finder</h2>
-HTML
-  if has_download apk-finder; then
-    cat <<'HTML'
-        <ol>
-          <li>Откройте <a href="download-apk-finder.html#files">официальную страницу загрузки</a> в браузере автомобиля или скачайте файл на другом устройстве и перенесите разрешённым способом.</li>
-          <li>Скачайте APK из раздела <span lang="en">Files</span>. По возможности сравните SHA-256 файла с опубликованной контрольной суммой. При несовпадении не устанавливайте файл.</li>
-          <li>Откройте APK в браузере или файловом менеджере. Если Android запросит разрешение на установку из этого источника, предоставьте его только если доверяете источнику и производитель разрешает установку.</li>
-          <li>Подтвердите установку в системном установщике Android и откройте APK Finder.</li>
-        </ol>
-HTML
-  else
-    printf '        <p>Публичная версия пока недоступна. Следите за обновлениями на <a href="apk-finder-ru.html">странице приложения</a>, не используйте непроверенные копии.</p>\n'
-  fi
-  cat <<'HTML'
-        <p>Если производитель запрещает установку сторонних приложений, APK Finder не может снять это ограничение. Обратитесь к производителю или в авторизованный сервис.</p>
-
-        <h2 id="search">2. Найдите приложение</h2>
-        <p>Откройте APK Finder, введите название приложения в поле <strong lang="en">Search apps…</strong> и нажмите <strong lang="en">Search</strong>. Поиск выполняется в активных источниках F-Droid, IzzyOnDroid и APKPure. Сравните издателя, имя пакета и версию. Доступность источников и их содержимое могут меняться.</p>
-        <p>Откройте сведения о приложении. Предварительная оценка учитывает доступные сведения о версии Android и архитектуре процессора, но данные каталогов не всегда полны.</p>
-
-        <h2 id="inspect">3. Скачайте и проверьте APK</h2>
-        <p>Выберите подходящую версию и нажмите <strong lang="en">Download</strong>. Для обычного APK программа может проверить сам файл: версию Android, архитектуру процессора, системные библиотеки, обязательные аппаратные возможности и возможные зависимости от Google. Если автоматическая проверка выключена, она выполняется при нажатии <strong lang="en">Install</strong> или <strong lang="en">Inspect</strong>. Если источник публикует контрольную сумму, APK Finder всегда сравнивает с ней SHA-256 файла. APKPure её не публикует, поэтому перед новой установкой программа предупреждает, что подлинность файла ничем не подтверждена: проверьте имя пакета и разработчика.</p>
-        <p>Изучите подробный отчёт. Совпадение контрольной суммы не является сертификатом безопасности, а совместимость не гарантирует работу приложения. Устанавливайте ПО только от издателей, которым доверяете.</p>
-        <h3>Почему приложения могут не работать без Google</h3>
-        <ul>
-          <li>Вход через Google может быть недоступен.</li>
-          <li>Карты, уведомления и отдельные функции геолокации могут не работать.</li>
-          <li>Приложения, требующие Play Integrity или данных, доставляемых через Google Play, могут не запускаться.</li>
-        </ul>
-        <p>Оценка по манифесту помогает обнаружить такие зависимости, но не заменяет реальное тестирование приложения.</p>
-
-        <h2 id="confirm">4. Подтвердите установку</h2>
-        <p>Нажмите <strong lang="en">Install</strong> после ознакомления с результатами. Не игнорируйте предупреждения. При необходимости разрешите установку из APK Finder, если это допустимо; затем подтвердите действие в системном установщике Android.</p>
-        <p>Пакеты из нескольких APK (XAPK, APKS и незашифрованные APKM) APK Finder тоже устанавливает через Android и проверяет при нажатии <strong lang="en">Install</strong>. Для игр с отдельными файлами данных и зашифрованных APKM нужен другой установщик, а некоторые магнитолы могут отклонять такие пакеты; порядок действий описан в руководстве к версии.</p>
-
-        <h2 id="troubleshooting">Решение проблем</h2>
-        <h3>Нет результатов поиска</h3>
-        <p>Проверьте интернет и включённые источники. Первая загрузка каталога F-Droid может занять время. Попробуйте точное название или имя пакета.</p>
-        <h3>Android сообщает, что приложение не установлено</h3>
-        <p>Проверьте версию Android, архитектуру процессора, наличие системных библиотек, свободное место и ограничения установщика. Если машина блокирует сторонние APK, обратитесь к производителю.</p>
-        <h3>Не удаётся обновить приложение</h3>
-        <p>Android может отклонить более старую версию или файл, подписанный другим ключом. Получите обновление из исходного доверенного источника. Не удаляйте установленную программу только ради обхода предупреждения: это может удалить её данные.</p>
-        <h3>Приложение установлено, но не работает</h3>
-        <p>Изучите отчёт о зависимостях от Google и обязательных возможностях устройства. Попробуйте найти альтернативное приложение без отсутствующих сервисов. APK Finder не предоставляет сервисы Google и не гарантирует работу программы на конкретном автомобиле.</p>
-        <h3>Куда обратиться за помощью</h3>
-        <p>См. <a href="apk-finder-ru.html">страницу APK Finder</a> и <a href="apk-finder-ru.html#compatibility">статус тестирования</a>. Сообщите модель, год выпуска и рынок автомобиля, версии Android и прошивки, а также этап, на котором возникла ошибка. Не передавайте VIN, данные аккаунта и другую личную информацию.</p>
-HTML
-  if has_download apk-finder; then
-    printf '        <p><a href="download-apk-finder.html#guide" hreflang="en">Полное руководство к версии (на английском)</a>.</p>\n'
-  fi
-  cat <<'HTML'
-        <h2 id="privacy">Конфиденциальность</h2>
-        <p>Анализ APK выполняется локально, без рекламы и аналитики. Для поиска и загрузки нужны обращения к репозиториям; после установки включены все три источника, и каждый можно отключить. При включённом APKPure этому сервису передаются поисковые запросы, а при открытии экрана <span lang="en">Updates</span> — имена пакетов установленных приложений, которых нет в двух других источниках. Проверка обновлений самого APK Finder обращается к GitHub только по вашему нажатию. См. <a href="privacy.html#apk-finder" hreflang="en">политику конфиденциальности (на английском)</a>.</p>
-      </div>
-    </main>
-  </div>
-HTML
-  page_close ru
-}
-
 # --- index page --------------------------------------------------------------
 # --- home page category panels ----------------------------------------------
 # The home page names the four categories and what each is for; the roster
 # itself lives on the category pages. One short line per category — the longer
 # pitch is cat_head, which the category page uses.
 cat_pitch () {
+  ru_text cat_pitch_ru "$1" && return
   case "$1" in
     Business)   printf 'The repetitive middle of office work: moving a schedule between the tool that authored it and a spreadsheet, deciding what needs expensive processing, reading long technical documents without surprises, and tidying exported contacts.' ;;
     "Web &amp; Mobile") printf 'Hardware a desktop tool never reaches: a phone on a metro platform, and an Android head unit in a car that has no Play Store. Neither asks who you are.' ;;
@@ -2329,37 +2220,46 @@ count_status () {  # status
 category_panels () {
   printf '      <div class="cat-grid">\n'
   printf '%s\n' "$CATEGORIES" | while IFS='|' read -r c page label; do
-    local n; n="$(count_in "$c")"
+    local n; n="$(count_in "$c")"; label="$(cat_label "$c")"
     printf '        <a class="cat-panel" href="%s">\n' "$page"
     printf '          <span class="cat-panel-head"><span class="cat-panel-name">%s</span><span class="cat-panel-n">%s</span></span>\n' "$label" "$n"
     printf '          <span class="cat-panel-pitch">%s</span>\n' "$(cat_pitch "$c")"
     printf '          <span class="cat-panel-tools">%s</span>\n' "$(cat_tool_names "$c" | tr -d '\n')"
-    printf '          <span class="cat-panel-go">View %s<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n' "$label"
+    printf '          <span class="cat-panel-go">%s<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>\n' "$(tl "View $label" "Открыть раздел")"
     printf '        </a>\n'
   done
   printf '      </div>\n'
 }
 
 index_page () {
-  page_open "Bluebonnet Studios — Software Catalog" \
-    "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." \
+  local intro lead
+  if [ "$LNG" = ru ]; then
+    intro="Приложений в каталоге: $(total_tools) — для Windows, macOS, Lightroom, браузера и Android. Работа с документами, отбор страниц для OCR, фотокаталоги и данные о недрах. Для каждого указаны версия, платформа и доступность: видно, что существует, что закончено и что действительно можно получить."
+    lead="У каждой категории своя страница с полным списком, версиями, платформами и статусами. Начните с той, где ваша задача."
+  else
+    intro="$(total_tools) applications across Windows, macOS, Lightroom, the browser and Android
+           — document workflows, OCR routing, photo catalogs and subsurface data. Each is listed
+           with its version, platform and availability, so you can see what exists, what is
+           finished, and what you can actually get hold of."
+    lead="Each category has its own page, with the full roster and every
+           version, platform and status. Start wherever your problem lives."
+  fi
+  page_open "$(tl "Bluebonnet Studios — Software Catalog" "Bluebonnet Studios — каталог программ")" \
+    "$(tl "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." "Инструменты для документов, отбора страниц для OCR, каталогов Lightroom, данных о недрах и Android-устройств без Google — с версией, платформой и доступностью каждого.")" \
     "catalog" "index.html"
 cat <<HTML
   <div class="page-head">
 $(art index crown)
     <div class="page-head-inner">
       <div>
-        <p class="eyebrow">Software catalog</p>
-        <h1>One job each, <span class="hl">wherever the work happens.</span></h1>
-        <p>$(total_tools) applications across Windows, macOS, Lightroom, the browser and Android
-           — document workflows, OCR routing, photo catalogs and subsurface data. Each is listed
-           with its version, platform and availability, so you can see what exists, what is
-           finished, and what you can actually get hold of.</p>
+        <p class="eyebrow">$(tl "Software catalog" "Каталог программ")</p>
+        <h1>$(tl "One job each," "Одна программа — одна задача,") <span class="hl">$(tl "wherever the work happens." "где бы ни шла работа.")</span></h1>
+        <p>$intro</p>
       </div>
       <div class="stats">
-        <div><b>$(total_tools)</b><span>Tools</span></div>
-        <div><b>$(printf '%s\n' "$CATEGORIES" | wc -l | tr -d ' ')</b><span>Categories</span></div>
-        <div><b>$(count_status private)</b><span>Private releases</span></div>
+        <div><b>$(total_tools)</b><span>$(tl Tools Инструменты)</span></div>
+        <div><b>$(printf '%s\n' "$CATEGORIES" | wc -l | tr -d ' ')</b><span>$(tl Categories Категории)</span></div>
+        <div><b>$(count_status private)</b><span>$(tl "Private releases" "Закрытые выпуски")</span></div>
       </div>
     </div>
   </div>
@@ -2370,9 +2270,8 @@ HTML
 cat <<HTML
     <main class="content" id="main">
       <section>
-        <h2 class="section-label">Four kinds of tool</h2>
-        <p class="section-intro">Each category has its own page, with the full roster and every
-           version, platform and status. Start wherever your problem lives.</p>
+        <h2 class="section-label">$(tl "Four kinds of tool" "Четыре вида инструментов")</h2>
+        <p class="section-intro">$lead</p>
 HTML
   category_panels
 cat <<HTML
@@ -2412,6 +2311,9 @@ check_copy () {
     if [ -z "$(tool_meta_desc "$slug")" ]; then
       echo "build: warning: [$slug] has no tool_meta_desc in build.sh" >&2
     fi
+    if [ -z "$(tool_prose_ru "$slug")" ]; then
+      echo "build: warning: [$slug] has no tool_prose_ru in build-ru.sh — it gets no Russian page" >&2
+    fi
   done
 }
 
@@ -2429,10 +2331,13 @@ sitemap () {
     done
     for slug in $DOWNLOAD_SLUGS; do printf 'download-%s.html\n' "$slug"; done
     if [ -n "$(tool_field apk-finder 1)" ]; then
-      printf '%s\n' apk-finder-install-guide.html apk-finder-ru.html apk-finder-install-guide-ru.html
+      printf '%s\n' apk-finder-install-guide.html
     fi
   } | while IFS= read -r page; do
     printf '  <url><loc>%s</loc></url>\n' "$(page_url "$page")"
+    if [ -n "$(translated_base "$page")" ]; then
+      printf '  <url><loc>%s</loc></url>\n' "$(page_url "${page%.html}-ru.html")"
+    fi
   done
   printf '%s\n' '</urlset>'
 }
@@ -2454,30 +2359,36 @@ for slug in $DOWNLOAD_SLUGS; do
   done
 done
 
-index_page > index.html
-about_page > about.html
-privacy_page > privacy.html
-downloads_page > downloads.html
+# Every page is translated, except a tool whose Russian text is not written yet.
+TRANSLATED_PAGES="index about privacy downloads $(printf '%s\n' "$CATEGORIES" | cut -d'|' -f2 | sed 's/\.html$//' | tr '\n' ' ')"
+for slug in $(printf '%s\n' "$TOOLS" | cut -f2); do
+  if [ -n "$(tool_prose_ru "$slug")" ]; then TRANSLATED_PAGES="$TRANSLATED_PAGES $slug"; fi
+done
+for slug in $DOWNLOAD_SLUGS; do TRANSLATED_PAGES="$TRANSLATED_PAGES download-$slug"; done
+if [ -n "$(tool_field apk-finder 1)" ]; then TRANSLATED_PAGES="$TRANSLATED_PAGES apk-finder-install-guide"; fi
+
+write_page index.html index_page
+write_page about.html about_page
+write_page privacy.html privacy_page
+write_page downloads.html downloads_page
 printf '%s\n' "$CATEGORIES" | while IFS='|' read -r c page label; do
-  category_page "$c" > "$page"
+  write_page "$page" category_page "$c"
 done
 printf '%s\n' "$TOOLS" | while IFS=$'\t' read -r name slug rest; do
   [ -n "$slug" ] || continue
-  tool_page "$slug" > "$slug.html"
+  write_page "$slug.html" tool_page "$slug"
 done
 for slug in $DOWNLOAD_SLUGS; do
-  download_page "$slug" > "download-$slug.html"
+  write_page "download-$slug.html" download_page "$slug"
 done
 if [ -n "$(tool_field apk-finder 1)" ]; then
-  apk_install_guide > apk-finder-install-guide.html
-  apk_product_ru > apk-finder-ru.html
-  apk_install_guide_ru > apk-finder-install-guide-ru.html
+  write_page apk-finder-install-guide.html apk_install_guide
 fi
 # A download page whose tool no longer has a download would keep offering a
 # withdrawn release, so it goes. Only pages this build generates are touched.
 for f in download-*.html; do
   [ -e "$f" ] || continue
-  s="${f#download-}"; s="${s%.html}"
+  s="${f#download-}"; s="${s%.html}"; s="${s%-ru}"
   case " $(printf '%s ' $DOWNLOAD_SLUGS)" in
     *" $s "*) ;;
     *) rm -f -- "$f"; echo "build: removed $f — $s no longer has a download" ;;

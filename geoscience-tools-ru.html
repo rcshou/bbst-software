@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Инструменты для геонаук — Bluebonnet Studios</title>
+  <meta name="description" content="Geocrawler, SEG-Y Coordinate Security и Cassandra Risking: аудит данных о недрах, подготовка сейсмики к передаче и оценка рисков перспективных объектов." />
+  <link rel="canonical" href="https://dev.bbst.us/geoscience-tools-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/geoscience-tools.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/geoscience-tools-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/geoscience-tools.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="Инструменты для геонаук — Bluebonnet Studios" />
+  <meta property="og:description" content="Geocrawler, SEG-Y Coordinate Security и Cassandra Risking: аудит данных о недрах, подготовка сейсмики к передаче и оценка рисков перспективных объектов." />
+  <meta property="og:url" content="https://dev.bbst.us/geoscience-tools-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="geoscience-tools.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="geoscience-tools-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow">Инструменты для геонаук</p>
+        <h1>Данные о недрах: <span class="hl">проверено и честно.</span></h1>
+        <p>Три инструмента для геологоразведки с общей привычкой: говорить, что известно, отмечать, что выведено косвенно, и не выдавать догадку за факт.</p>
+      </div>
+      <div class="stats">
+        <div><b>3</b><span>Инструменты</span></div>
+        <div><b>17</b><span>Всего в каталоге</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html" aria-current="page">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <section>
+        <h2 class="section-label">Инструменты для геонаук</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="geocrawler-ru.html">Geocrawler</a><small>Проверяет хранилище данных о недрах и сообщает, что в нём есть</small></td>
+              <td class="num" data-label="Версия">2.20.39</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="segy-coordinate-security-ru.html">SEG-Y Coordinate Security</a><small>Передавайте сейсмические данные, не раскрывая, где они получены</small></td>
+              <td class="num" data-label="Версия">0.16.1</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="cassandra-risking-ru.html">Cassandra Risking</a><small>Оценка геологических рисков</small></td>
+              <td class="num" data-label="Версия">0.8.23</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+
+      <section>
+        <h2 class="section-label">Подробнее</h2>
+        <div class="details">
+        <article class="detail" id="geocrawler">
+          <div class="detail-head">
+            <h3><a href="geocrawler-ru.html">Geocrawler</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Обходит дерево папок с данными о недрах и сообщает, что в нём: какие файлы — сейсмика, какие — каротаж, что заявлено в их заголовках, какие повторяются и каким заявлениям не стоит верить.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>2.20.39</dd></div>
+            <div><dt>Платформа</dt><dd>Windows</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="geocrawler-ru.html">geocrawler-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="segy-coordinate-security">
+          <div class="detail-head">
+            <h3><a href="segy-coordinate-security-ru.html">SEG-Y Coordinate Security</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Готовит данные SEG-Y для подрядчика или комнаты данных: убирает прямую географическую привязку, сохраняя геометрию профилей, затем независимо проверяет результат — и аккуратно говорит, что обещает, а чего нет.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>0.16.1</dd></div>
+            <div><dt>Платформа</dt><dd>Windows</dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Страница</dt><dd><a href="segy-coordinate-security-ru.html">segy-coordinate-security-ru.html</a></dd></div>
+          </dl>
+        </article>
+        <article class="detail" id="cassandra-risking">
+          <div class="detail-head">
+            <h3><a href="cassandra-risking-ru.html">Cassandra Risking</a></h3>
+            <span class="chip is-private">Закрытый выпуск</span>
+          </div>
+          <p>Рассчитывает вероятность геологического успеха и сохраняет снимок данных, на которых основано каждое число, чтобы решение можно было объяснить — и отстоять — спустя месяцы.</p>
+          <dl class="facts">
+            <div><dt>Версия</dt><dd>0.8.23</dd></div>
+            <div><dt>Платформа</dt><dd>Windows</dd></div>
+            <div><dt>Лицензия</dt><dd>Проприетарная</dd></div>
+            <div><dt>Страница</dt><dd><a href="cassandra-risking-ru.html">cassandra-risking-ru.html</a></dd></div>
+          </dl>
+        </article>
+        </div>
+      </section>
+      <div class="art art-tail"><img src="assets/bluebonnet-footer.png" width="860" height="391" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

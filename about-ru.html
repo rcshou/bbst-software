@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О студии — Bluebonnet Studios</title>
+  <meta name="description" content="Bluebonnet Studios создаёт небольшие точные инструменты для работы с документами, фотокаталогами, данными о недрах и устройствами без сервисов Google." />
+  <link rel="canonical" href="https://dev.bbst.us/about-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/about.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/about-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="О студии — Bluebonnet Studios" />
+  <meta property="og:description" content="Bluebonnet Studios создаёт небольшие точные инструменты для работы с документами, фотокаталогами, данными о недрах и устройствами без сервисов Google." />
+  <meta property="og:url" content="https://dev.bbst.us/about-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html" aria-current="page">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="about.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="about-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow">О студии</p>
+        <h1>Небольшая студия, которая делает <span class="hl">конкретные инструменты.</span></h1>
+        <p>Bluebonnet Studios пишет программы для людей, чья работа застряла между приложениями:
+           график, запертый в программе, где его составили; папка PDF, которые то ли читаются, то
+           ли нет; фотокаталог с двадцатилетними залежами; сейсмические данные, которые нужно
+           передать, не раскрывая, откуда они; автомобиль с экраном на Android, на который
+           ничего нельзя установить.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="prose">
+        <h2>Как сделаны инструменты</h2>
+        <p>Большая часть каталога — настольные программы: восемь приложений на PySide6 для Windows
+           и macOS и одно на Tauri. Остальное работает там, где настольной программе не место:
+           шесть плагинов Lightroom Classic, веб-приложение, которое не нужно устанавливать, и
+           приложение для Android на головных устройствах без Play Store. На любой платформе они
+           быстро открываются и хранят данные на вашем устройстве.</p>
+        <ul>
+          <li><strong>Никакой слежки.</strong> Ни телеметрии, ни учётных записей, ни сервера
+              лицензий. Если инструмент обращается к сети, он говорит, куда и зачем, а
+              <a href="privacy-ru.html">политика конфиденциальности</a> перечисляет все такие случаи.</li>
+          <li><strong>Один номер версии на приложение.</strong> Он хранится в одном месте и
+              считывается при работе, поэтому номер в окне About — это номер собранной версии.</li>
+          <li><strong>О неопределённости сообщается, её не прячут.</strong> Некоторые инструменты
+              работают с данными, где уверенный неверный ответ хуже отмеченного сомнения, и
+              написаны так намеренно.</li>
+          <li><strong>Долгие операции показывают ход работы, и их можно отменить</strong>, а пакетная
+              обработка заканчивается настоящими итогами, а не бодрым сообщением.</li>
+        </ul>
+
+        <h2>Выпуски и обновления</h2>
+        <p>Настольные приложения, которые проверяют обновления, используют общий механизм: сначала
+           локальная сетевая папка, затем публичный канал выпусков. Пакет никогда не запускается до
+           проверки контрольной суммы, и ничто не устанавливается без явного подтверждения. Ни в
+           одно приложение не встроены учётные данные.</p>
+        <p>Этот сайт — публичный учёт того, что существует. Общедоступные сборки находятся на
+           <a href="downloads-ru.html">странице загрузок</a>, у каждого файла указана контрольная
+           сумма SHA-256; остальные распространяются закрыто. Что означает каждый статус и как
+           запросить сборку, описано в разделе <a href="index-ru.html#access">«Доступ и выпуски»</a>.</p>
+
+        <h2>Лицензии</h2>
+        <p>Большая часть каталога выпускается под лицензией Apache License 2.0, правообладатель —
+           Bluebonnet Studios. На странице каждого инструмента указана его лицензия, а также
+           встроенные компоненты и отдельно скачиваемые модели, чьи собственные лицензии
+           ограничивают использование или распространение. Если лицензия ещё не объявлена, на
+           странице стоит «Не указана», а не подразумевается какая-либо.</p>
+
+        <h2>Откуда название</h2>
+        <p>Lupinus texensis, техасский люпин, по-английски bluebonnet: лепестки цвета королевского
+           кобальта, бледное пятно на парусе, которое становится пурпурным после опыления,
+           жёлто-зелёные нераскрывшиеся бутоны на верхушке соцветия и яркая трава внизу. Из этого и
+           состоит вся палитра сайта, и поэтому его знак — цветок на стебле, а не надпись.</p>
+        <p>Цвета статусов взяты оттуда же и означают то же, что у цветка: трава — то, что доступно,
+           жёлтый бутон — то, что ещё не раскрылось, пурпур опылённого цветка — то, что выдаётся по
+           запросу, а без цвета — то, что ещё не началось.</p>
+      </div>
+      <div class="art art-tail"><img src="assets/bluebonnet-footer.png" width="860" height="391" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

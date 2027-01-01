@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEG-Y Coordinate Security — Замена координат SEG-Y</title>
+  <meta name="description" content="Проверка, обработка и независимая верификация файлов SEG-Y перед передачей: координаты заменяются единой локальной сеткой, геометрия профилей сохраняется." />
+  <link rel="canonical" href="https://dev.bbst.us/segy-coordinate-security-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/segy-coordinate-security.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/segy-coordinate-security-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/segy-coordinate-security.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="SEG-Y Coordinate Security — Замена координат SEG-Y" />
+  <meta property="og:description" content="Проверка, обработка и независимая верификация файлов SEG-Y перед передачей: координаты заменяются единой локальной сеткой, геометрия профилей сохраняется." />
+  <meta property="og:url" content="https://dev.bbst.us/segy-coordinate-security-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="segy-coordinate-security.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="segy-coordinate-security-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="geoscience-tools-ru.html">Инструменты для геонаук</a></p>
+        <h1>SEG-Y Coordinate Security</h1>
+        <p class="subtitle">Передавайте сейсмику, не раскрывая, где она снята</p>
+        <div class="head-meta">
+          <span class="chip is-private">Закрытый выпуск</span>
+          <span class="ver">Версия 0.16.1 &middot; Windows</span>
+        </div>
+        <p>Готовит данные SEG-Y для подрядчика или комнаты данных: убирает прямую географическую привязку, сохраняя геометрию профилей, затем независимо проверяет результат — и аккуратно говорит, что обещает, а чего нет.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html" class="is-active">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>Для чего это нужно</h2>
+<p>Сейсмическими данными приходится делиться: с компанией, которая их обрабатывает, с партнёром по проекту, с комнатой данных, — и координаты в них часто самое ценное. Место съёмки может выдать интерес компании задолго до того, как она захочет о нём объявить. Но просто стереть координаты — значит испортить данные: геометрия профилей, взаимное положение и схема бинов должны сохраниться, иначе переданное уже не пригодная к работе сейсмика.</p>
+<p>Программа убирает прямую географическую привязку, сохраняя геометрию: ко всему набору поставки применяется одно преобразование в локальную сетку, а затем результат независимо проверяется до передачи.</p>
+
+<h2>Три шага, именно в таком порядке</h2>
+<p><strong>Audit</strong> по умолчанию читает каждую трассу и изучает все три стандартные пары координат, масштабные множители, единицы, основной и расширенные текстовые заголовки. Есть быстрый режим для ознакомления, но построить по нему план нельзя намеренно: решение об обработке не должно опираться на выборку.</p>
+<p><strong>Plan</strong> создаёт одно преобразование для всего набора, которое можно проверить: поворот, масштаб, отражение и новое начало координат. Каждое заполненное поле, выбранное или исключённое, сверяется с масштабным множителем до записи плана, поэтому величина, которую нельзя закодировать заново, отклоняется сразу, а не вызывает переполнение посреди обработки. Чтобы исключить поле, которое аудит признал действительно привязанным к карте, это нужно явно подтвердить.</p>
+<p><strong>Sanitize</strong> записывает копии. Исходные файлы никогда не меняются, существующие результаты не перезаписываются. Весь набор создаётся в промежуточной папке, каждый файл открывается заново и проверяется, и результат переносится на место одной операцией, только когда успешны все. Прерванный запуск не оставит наполовину обработанную поставку, похожую на готовую.</p>
+<p><strong>Verify</strong> затем независимо проверяет результат; этот шаг можно применить и к поставке, которую подготовил кто-то другой.</p>
+
+<h2>Что сохраняется и что заменяется</h2>
+<p>Заменяются прямые координаты карты в стандартных полях заголовков для CDP, источника и приёмника. Двоичные заголовки, сейсмические отсчёты, порядок трасс, значения inline и crossline и схема бинов не меняются, поэтому результат загружается как обычная сейсмика. Текстовые заголовки заменяются служебным заголовком, в котором указаны сохранённые байты inline и crossline, преобразованные байты X и Y, масштабный множитель, единицы и формат отсчётов и прямо сказано, что у локальной сетки нет внешней привязки.</p>
+<p>Координаты в нестандартных байтах заголовка, добавленные производителем или повторные, автоматически не переписываются. О них сообщается, и проверенное соответствие можно указать в плане, чтобы они преобразовывались вместе со стандартными полями; допустим только заданный набор безопасных смещений.</p>
+
+<h2>Честная граница защиты</h2>
+<p>Это стоит прочитать, прежде чем полагаться на программу. Сохранённая геометрия остаётся узнаваемым отпечатком. Если у кого-то уже есть другая копия той же съёмки, её форму можно сопоставить. Поэтому программа сообщает <strong>no direct georeferencing detected</strong> (прямая географическая привязка не обнаружена) и никогда не утверждает, что опознать съёмку невозможно: подтвердить такое она не может.</p>
+<p>Аудит, план и внутренний манифест раскрывают исходные пути, данные о координатах и само преобразование. Это рабочие файлы, и они не должны попасть во внешнюю поставку.</p>
+
+<h2>Настольное приложение</h2>
+<p>Экраны Audit, Transformation Plan, Sanitize, Verify, Verify Existing, Geometry QA, 3D Survey QA и Settings; Verify Existing стоит отдельно от остальной цепочки, чтобы можно было независимо проверить чужой файл. Geometry QA показывает один профиль или все проверенные и подгоняет карту под загруженную геометрию. Как фон доступен встроенный контур Азербайджана и Каспийского моря, которому не нужна сеть, а общедоступные карты выключены, пока вы их явно не разрешите: чтобы посмотреть на геометрию съёмки, не нужно отправлять её на сервер карт. Сохранённый план можно загрузить снова, чтобы использовать те же поворот, масштаб и множитель при добавлении профилей или 3D-куба к существующему набору.</p>
+
+<h2>Чего программа не делает</h2>
+<div class="compare">
+  <p class="compare-label">Намеренно</p>
+  <p><strong>Не обещает анонимности.</strong> Она убирает прямую географическую привязку и точно это формулирует. Она не утверждает, что результат не сможет сопоставить со съёмкой тот, у кого эта съёмка уже есть.</p>
+  <p><strong>Не трогает ваши оригиналы.</strong> Sanitize читает исходные файлы и записывает копии. Исходный файл никогда не меняется, а существующий результат не перезаписывается.</p>
+</div>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>Кратко</h2>
+          <dl>
+            <div><dt>Версия</dt><dd>0.16.1</dd></div>
+            <div><dt>Статус</dt><dd>Закрытый выпуск</dd></div>
+            <div><dt>Платформа</dt><dd>Windows</dd></div>
+            <div><dt>Категория</dt><dd><a href="geoscience-tools-ru.html">Геонауки</a></dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Правообладатель</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Обновлено</dt><dd>2027-01-01</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index-ru.html#access">Запросить</a>
+            <p>Собрано и имеет версию; предоставляется по запросу, а не публикуется.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20SEG-Y%20Coordinate%20Security">Задать вопрос о SEG-Y Coordinate Security</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-right.png" width="380" height="950" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="section-label">Ещё в разделе: Инструменты для геонаук</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="geocrawler-ru.html">Geocrawler</a><small>Проверяет хранилище данных о недрах и сообщает, что в нём есть</small></td>
+              <td class="num" data-label="Версия">2.20.39</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="segy-coordinate-security-ru.html">SEG-Y Coordinate Security</a><small>Передавайте сейсмические данные, не раскрывая, где они получены</small></td>
+              <td class="num" data-label="Версия">0.16.1</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="cassandra-risking-ru.html">Cassandra Risking</a><small>Оценка геологических рисков</small></td>
+              <td class="num" data-label="Версия">0.8.23</td>
+              <td class="num" data-label="Платформа">Windows</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

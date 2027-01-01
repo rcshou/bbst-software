@@ -11,6 +11,12 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Added
+- **The whole site in Russian:** the home, category, tool, download, About and privacy pages
+  join the APK Finder pages, each with the EN | RU switch. Russian text is in the new
+  `build-ru.sh`; the page templates are shared, so versions and tables cannot differ. The
+  Russian privacy policy translates the English one and keeps its effective date. The Russian
+  APK Finder product page now uses the standard tool layout with its approved text. English
+  text is unchanged. No version of this site changes (none exists).
 - **Bing Webmaster Tools:** the ownership file Bing issued, `BingSiteAuth.xml`, is at the site
   root. No version of this site changes (none exists).
 - **Yandex Webmaster:** the ownership file Yandex issued, `yandex_d1e2dc3f44ebd5b4.html`, is at

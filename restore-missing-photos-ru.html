@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restore Missing Photos for Lightroom — Возврат пропавших файлов</title>
+  <meta name="description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их туда, где каталог их ждёт." />
+  <link rel="canonical" href="https://dev.bbst.us/restore-missing-photos-ru.html" />
+  <link rel="alternate" hreflang="en" href="https://dev.bbst.us/restore-missing-photos.html" />
+  <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/restore-missing-photos-ru.html" />
+  <link rel="alternate" hreflang="x-default" href="https://dev.bbst.us/restore-missing-photos.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Bluebonnet Studios" />
+  <meta property="og:title" content="Restore Missing Photos for Lightroom — Возврат пропавших файлов" />
+  <meta property="og:description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их туда, где каталог их ждёт." />
+  <meta property="og:url" content="https://dev.bbst.us/restore-missing-photos-ru.html" />
+  <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
+  <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme-init.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index-ru.html">
+        <svg class="mark" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+          <rect class="stem" x="6.3" y="7" width="1.4" height="9" rx="0.7" />
+          <circle class="petal" cx="7" cy="3.6" r="3.6" />
+          <circle class="spot" cx="7" cy="2.6" r="1.15" />
+        </svg>
+        Bluebonnet Studios
+      </a>
+      <div class="topbar-right">
+        <nav class="mainnav" aria-label="Основная навигация">
+          <a href="index-ru.html">Каталог</a>
+          <a href="downloads-ru.html">Загрузки</a>
+          <a href="about-ru.html">О студии</a>
+          <a href="index-ru.html#access">Доступ</a>
+        </nav>
+        <nav class="lang-switch" aria-label="Язык">
+          <a href="restore-missing-photos.html" hreflang="en" lang="en" aria-label="EN, English" title="English">EN</a>
+          <a href="restore-missing-photos-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский" aria-current="true">RU</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="Переключить цветовую тему">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+            <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="page-head">
+    <div class="page-head-inner">
+      <div>
+        <p class="eyebrow"><a href="lightroom-plugins-ru.html">Плагины для Lightroom</a></p>
+        <h1>Restore Missing Photos for Lightroom</h1>
+        <p class="subtitle">Верните потерянные файлы туда, где их ждёт каталог Lightroom</p>
+        <div class="head-meta">
+          <span class="chip is-private">Закрытый выпуск</span>
+          <span class="ver">Версия 1.23.4 &middot; Плагин</span>
+        </div>
+        <p>Lightroom помечает снимок как пропавший, когда файл переместили без его ведома. Плагин ищет подходящие файлы в указанных вами папках и возвращает их по путям, которые каталог всё ещё ожидает.</p>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Категории">
+      <h2>Категории</h2>
+      <a href="index-ru.html">Все инструменты <em>17</em></a>
+      <a href="business-tools-ru.html">Бизнес <em>6</em></a>
+      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="lightroom-plugins-ru.html" class="is-active">Lightroom <em>6</em></a>
+      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
+    </nav>
+    <main class="content" id="main">
+      <div class="tool-body">
+        <div class="prose">
+<h2>Для чего это нужно</h2>
+<p>Lightroom помнит, где лежит каждый снимок. Переместите файлы в Finder, восстановите их из резервной копии по другому пути или смените букву диска — и каталог указывает туда, где ничего нет: снимки отмечены пропавшими, правки и метаданные целы, но оторваны от самих изображений.</p>
+<p>Файлы обычно существуют: на резервном диске, на NAS, на старом диске в ящике стола. Не хватает соответствия между путём, который ждёт каталог, и местом, где файл лежит сейчас. Плагин восстанавливает это соответствие и, если хотите, копирует файлы по путям, которые каталог уже ждёт, — поэтому заново связывать ничего не нужно.</p>
+
+<h2>Порядок работы</h2>
+<p>Запустите в Lightroom <strong>Find All Missing Photos</strong>, выберите то, что хотите вернуть, и запустите плагин. Он покажет пути, которые ждёт каталог, и при желании сохранит их в текстовый файл. Затем укажите папку, где могут быть замены, — резервный диск, папку NAS, старый экспорт, — и плагин её проверит.</p>
+<p>Выделение запоминается в начале и действует до конца работы, поэтому во время проверки можно спокойно пользоваться Lightroom. После завершения оно забывается.</p>
+
+<h2>Индексирование: счёт, а не оценка</h2>
+<p>Выбранная папка обходится один раз. Предварительного подсчёта намеренно нет: он занимает почти столько же времени, сколько само индексирование, и почти удвоил бы ожидание ради полосы выполнения. Поэтому окно показывает текущий счёт — <em>Indexing files… (1,250 indexed)</em>, — а не процент, который пришлось бы выдумать. Индексирование можно отменить, и тогда индекс отбрасывается, а не используется наполовину.</p>
+<p>Индекс каждой папки хранится в памяти до конца сеанса Lightroom. При повторной проверке той же папки, в том числе через <em>Search Another Folder</em>, он используется снова, и обходить дерево второй раз не нужно. На диск ничего не записывается, а перезагрузка плагина или Lightroom всегда начинает проверку заново.</p>
+<p>Сохранённый индекс описывает папку такой, какой она была раньше, поэтому прямо перед принятием каждого совпадения проверяется, что файл на месте. Если он перемещён, то удаляется из индекса и больше не предлагается, а в результатах указано, сколько таких случаев было.</p>
+
+<h2>Если что-то пошло не так</h2>
+<p>Если исходный диск или папка NAS отключится посреди работы, вы увидите явную ошибку <strong>Indexing Failed</strong> с путём к журналу, а не общий сбой задачи Lightroom и не список «не найдено», похожий на завершённую проверку. Неполный индекс никогда не считается готовым. От этого зависит, повторите вы проверку или ошибочно решите, что в резервной копии файлов нет.</p>
+
+<h2>Дубли</h2>
+<p>Если одному пропавшему снимку подходят несколько файлов, поведение выбираете вы: <strong>manual review</strong> — вы решаете каждый случай, или <strong>first match</strong> — берётся первый и работа идёт дальше. Текущий режим показан в заголовке окна выбора папки перед каждой проверкой. Сменить его можно из меню плагина или в Plug-in Manager: настройка одна и та же.</p>
+
+<h2>Чего плагин не делает</h2>
+<div class="compare">
+  <p class="compare-label">Намеренно</p>
+  <p><strong>Не трогает каталог.</strong> Плагин копирует файлы на место. Он не меняет пути в каталоге, не правит метаданные и не изменяет найденные оригиналы.</p>
+  <p><strong>Не ищет там, куда вы не указали.</strong> Он читает выбранные вами папки и снимки, и больше ничего.</p>
+</div>
+        </div>
+
+        <div class="tool-side">
+        <div class="aside-dock">
+        <div class="aside-stack">
+        <aside class="aside">
+          <h2>Кратко</h2>
+          <dl>
+            <div><dt>Версия</dt><dd>1.23.4</dd></div>
+            <div><dt>Статус</dt><dd>Закрытый выпуск</dd></div>
+            <div><dt>Платформа</dt><dd>Плагин</dd></div>
+            <div><dt>Категория</dt><dd><a href="lightroom-plugins-ru.html">Lightroom</a></dd></div>
+            <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
+            <div><dt>Правообладатель</dt><dd>Bluebonnet Studios</dd></div>
+            <div><dt>Обновлено</dt><dd>2027-01-01</dd></div>
+          </dl>
+          <div class="aside-act">
+            <a class="btn" href="index-ru.html#access">Запросить</a>
+            <p>Собрано и имеет версию; предоставляется по запросу, а не публикуется.</p>
+            <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Restore%20Missing%20Photos%20for%20Lightroom">Задать вопрос о Restore Missing Photos for Lightroom</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
+          </div>
+        </aside>
+        <aside class="release-box" aria-labelledby="rel-restore-missing-photos">
+          <p class="release-kicker" id="rel-restore-missing-photos">Что нового</p>
+          <ul>
+            <li><b>Виртуальные копии обрабатываются один раз.</b> Выбранные виртуальные копии одного файла обрабатываются вместе, поэтому ничего не восстанавливается дважды, а итоги верны.</li>
+            <li><b>Сетевые пути Windows распознаются единообразно</b>, в том числе записанные с прямой косой чертой.</li>
+            <li><b>При неудачном копировании названы все затронутые файлы</b>, а если повтору мешает неполный файл в папке назначения, указан понятный следующий шаг.</li>
+            <li><b>Отчёты никогда не заменяют существующий файл молча</b>, а папки, пропущенные из-за ограничения глубины, перечислены.</li>
+          </ul>
+        </aside>
+        </div>
+        </div>
+      <div class="art art-column"><img src="assets/bluebonnet-side-left.png" width="380" height="824" alt="" aria-hidden="true" decoding="async" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="section-label">Ещё в разделе: Плагины для Lightroom</h2>
+      <div class="tablewrap">
+        <table class="roster">
+          <thead>
+            <tr>
+              <th scope="col">Инструмент</th>
+              <th scope="col">Версия</th>
+              <th scope="col">Платформа</th>
+              <th scope="col">Статус</th>
+              <th scope="col"><span class="visually-hidden">Доступность</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="num" data-label="Версия">2.0.0</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="num" data-label="Версия">2.0.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
+              <td class="num" data-label="Версия">2.1.1</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="num" data-label="Версия">1.23.4</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="face-assistant-ru.html">Face Assistant for Lightroom</a><small>Распознавание лиц без интернета, которое проставляет ваши собственные ключевые слова с именами</small></td>
+              <td class="num" data-label="Версия">0.3.7</td>
+              <td class="num" data-label="Платформа">Плагин · macOS</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+            <tr>
+              <td class="tool"><a href="location-caption-ru.html">Location Caption Assistant for Lightroom</a><small>Подсказывает, у какой именно достопримечательности снято фото с GPS-меткой</small></td>
+              <td class="num" data-label="Версия">0.3.3</td>
+              <td class="num" data-label="Платформа">Плагин</td>
+              <td data-label="Статус"><span class="chip is-beta">Бета</span></td>
+              <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      </section>
+    </main>
+  </div>
+  <footer class="site-foot">
+    <div class="site-foot-inner">
+      <span>Bluebonnet Studios</span>
+      <span>Каталог обновлён 2027-01-01 &middot; <a href="index-ru.html#access">Доступ</a> &middot; <a href="privacy-ru.html">Конфиденциальность</a> &middot; <a href="mailto:dev@bbst.us">dev@bbst.us</a></span>
+    </div>
+  </footer>
+  <script src="theme.js"></script>
+</body>
+</html>

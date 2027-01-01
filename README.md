@@ -33,6 +33,8 @@ a separate public repository, `rcshou/bbst-downloads`, and listed on `downloads.
 | `downloads-cache.tsv` | Fetched download files, generated |
 | `downloads-docs/` | Each listed release's notes, README and user guide, rendered to HTML, generated |
 | `build.sh` | Generates every page from the catalog, the cache and the downloads cache |
+| `build-ru.sh` | Russian text, read by `build.sh` |
+| `<name>-ru.html` | The Russian copy of each page |
 | `tests/` | Offline tests for both fetch scripts and the build |
 | `CNAME` | Custom domain for GitHub Pages |
 | `google12f7084edf7d5a95.html` | Proves ownership to Google Search Console. Keep it, unchanged: removing it ends the verification |
@@ -174,18 +176,25 @@ when a public build is available. Test records explicitly distinguish published
 release evidence from untested devices. Update those records against genuine
 test evidence rather than inferring brand or model compatibility.
 
-Russian equivalents are generated at `apk-finder-ru.html` and
-`apk-finder-install-guide-ru.html` only while APK Finder is catalogued.
-Both English/Russian pairs use their own canonical, reciprocal `hreflang`
-links (en, ru and x-default pointing to English), and an EN | RU switch in the top bar.
-To translate another page, write it as `<name>-ru.html`, add its English name to
-`TRANSLATED_PAGES` in `build.sh`, generate the Russian page in the drive section and add
-it to `sitemap ()` and the page list in `make-demo.sh`. Pages without a translation show no switch.
-The sitemap and single-file preview include both translations. Maintain the
-Russian product and guide copy alongside their English equivalents in
-`build.sh`; match test status and limitations, and do not imply the app itself
-has a Russian interface. All languages use the same cache-derived official
-download page and original release documents, with no automatic redirect.
+### Russian pages
+
+Every page has a Russian copy at `<name>-ru.html`, with its own canonical link, reciprocal
+`hreflang` links (en, ru and x-default pointing to English) and an EN | RU switch in the top
+bar. There is no automatic redirect. The templates in `build.sh` are shared by both
+languages; `tl "English" "Русский"` holds short labels, and the longer Russian text is in
+`build-ru.sh`, in functions named after the English ones with `_ru` added.
+
+- **Changing text:** change both languages in the same commit. A test compares the number of
+  headings, paragraphs and list items in each tool's two texts.
+- **Adding a tool:** it gets a Russian page once `tool_prose_ru` has its text; the build warns
+  until then, and its page has no switch. Also fill in `tool_summary_ru`, `tool_subtitle_ru`,
+  `tool_title_phrase_ru`, `tool_meta_desc_ru` and `tool_lede_ru`.
+- **Links:** write English file names everywhere. The build points them at Russian pages where
+  those exist, except links marked with `hreflang`.
+- **Names:** applications, menus and buttons stay in English, as the applications show them.
+  Do not imply that an application has a Russian interface.
+- Release notes, READMEs and user guides come from the releases in English, and the Russian
+  download page shows them as they are and says so.
 
 After approved deployment, the sitemap can be submitted through Google Search
 Console, Bing Webmaster Tools and Yandex Webmaster. Never add private repository

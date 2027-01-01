@@ -168,6 +168,8 @@ check_russian_pages () {
 }
 check_russian_pages
 check "Russian policy has the same date" yes "$(has privacy-ru.html 'Действует с 31 декабря 2026 года.')"
+check "Russian policy says the English text prevails" yes "$(has privacy-ru.html 'При расхождениях между версиями действует')"
+check "Russian policy links to the English text" yes "$(has privacy-ru.html '<a href="privacy.html" hreflang="en">английский текст</a>')"
 check "Russian policy covers the same applications" "$(grep -c '<tr><td>' "$work/privacy.html")" "$(grep -c '<tr><td>' "$work/privacy-ru.html")"
 check "Russian policy has the same sections" "$(grep -c '<h[23]' "$work/privacy.html")" "$(grep -c '<h[23]' "$work/privacy-ru.html")"
 check "Russian policy has the Updates disclosure" yes "$(has privacy-ru.html 'ему отправляются имена пакетов установленных приложений')"

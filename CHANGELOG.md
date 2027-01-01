@@ -14,7 +14,8 @@ All notable changes to the public catalog site are recorded here.
 - **The whole site in Russian:** the home, category, tool, download, About and privacy pages
   join the APK Finder pages, each with the EN | RU switch. Russian text is in the new
   `build-ru.sh`; the page templates are shared, so versions and tables cannot differ. The
-  Russian privacy policy translates the English one and keeps its effective date. The Russian
+  Russian privacy policy translates the English one, keeps its effective date and says that
+  the English text applies if the two differ. The Russian
   APK Finder product page now uses the standard tool layout with its approved text. English
   text is unchanged. No version of this site changes (none exists).
 - **Bing Webmaster Tools:** the ownership file Bing issued, `BingSiteAuth.xml`, is at the site

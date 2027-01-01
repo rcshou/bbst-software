@@ -11,6 +11,9 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Added
+- **Google Search Console:** the ownership file Google issued, `google12f7084edf7d5a95.html`, is
+  at the site root so the sitemap can be submitted. It is not a page of the site, so the
+  sitemap does not list it. No version of this site changes (none exists).
 - **Search discoverability:** every page now names its own address with a canonical link and
   Open Graph tags, and the build writes `sitemap.xml` (every page, no per-page dates) and
   `robots.txt` (allows everything, names the sitemap) from one `SITE_URL`, which a test

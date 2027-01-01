@@ -75,9 +75,9 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html" class="is-active">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
@@ -85,20 +85,20 @@
         <div class="prose">
 <h2>Как это работает</h2>
 <p>Один пункт меню, <strong>Library &gt; Plug-in Extras &gt; Face Assistant…</strong>, открывает окно,
-   которое остаётся рядом с Library и следует за вашим выделением. В нём можно найти лица на
+   которое остаётся рядом с Library и обновляется при изменении выбранных снимков. В нём можно найти лица на
    выбранных снимках, импортировать уже имеющиеся в каталоге ключевые слова с именами как отправную
    точку, просмотреть лица без имён — по одному известному человеку, в порядке сходства, или
    группами похожих, которым можно дать имя сразу, — и применить подтверждённые имена.</p>
 <ul>
-  <li><strong>Нет выделения — нет проверки.</strong> Фонового прохода по всему каталогу не бывает.</li>
+  <li><strong>Без выбранных снимков проверка не выполняется.</strong> Фонового прохода по всему каталогу не бывает.</li>
   <li><strong>Плагин учится только на подтверждённых вами лицах.</strong> Групповое действие касается ровно тех лиц, которые отмечены в момент нажатия, а последнее действие можно отменить.</li>
-  <li><strong>Имена сравниваются разумно.</strong> Для латиницы регистр и диакритика не учитываются, поэтому <em>Zoe</em> и <em>Zoë</em> — один человек. Для кириллицы это не так: там значок отличает одну букву от другой.</li>
+  <li><strong>Имена сравниваются разумно.</strong> Для латиницы регистр и диакритика не учитываются, поэтому <em>Zoe</em> и <em>Zoë</em> — один человек. Для кириллицы это не так: в кириллице диакритические знаки могут различать буквы.</li>
   <li><strong>Проверка ключевых слов без изменений</strong> сообщает об именах, которые похожи на дубли друг друга.</li>
 </ul>
 
 <h2>Ваши ключевые слова остаются вашими</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не придумывает собственные имена и иерархию.</strong> Плагин работает с ключевыми словами, которые уже есть в Keyword List, и никогда не создаёт, не переименовывает и не удаляет их. Имена попадают на снимки, только когда вы нажимаете <strong>Apply confirmed names</strong>, и только в виде выбранных вами ключевых слов. Снять со снимка ошибочно импортированное имя — отдельное действие, которое сначала спрашивает.</p>
 </div>
 
@@ -109,7 +109,7 @@
    находятся векторные представления лиц — биометрические данные людей на ваших снимках, — поэтому
    обращайтесь с её экспортом так же осторожно, как с самими снимками.</p>
 
-<h2>Состояние — прямо</h2>
+<h2>Текущее состояние и ограничения</h2>
 <p>Версия 0.3 — ранний выпуск для Lightroom Classic 15 и новее, <strong>только для Mac с Apple
    Silicon</strong>, работает на центральном процессоре и проверен в Lightroom Classic на Mac. Пороги
    сходства не измерялись на эталонном наборе, поэтому считайте каждое совпадение предложением,
@@ -137,7 +137,7 @@
           </dl>
           <div class="aside-act">
             <a class="btn" href="index-ru.html#access">Запросить</a>
-            <p>Публичной загрузки пока нет; предоставляется по запросу.</p>
+            <p>Публичная версия для загрузки пока недоступна; программу можно запросить.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Face%20Assistant%20for%20Lightroom">Задать вопрос о Face Assistant for Lightroom</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -163,31 +163,31 @@
           </thead>
           <tbody>
             <tr>
-              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Группирует визуально похожие фотографии среди выбранных снимков коллекции</small></td>
               <td class="num" data-label="Версия">2.0.0</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Подсчитывает файлы разных форматов среди выбранных снимков и отмечает повреждённые файлы HEIC</small></td>
               <td class="num" data-label="Версия">2.0.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
               <td class="num" data-label="Версия">2.1.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, по путям, сохранённым в каталоге Lightroom</small></td>
               <td class="num" data-label="Версия">1.23.4</td>
               <td class="num" data-label="Платформа">Плагин</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

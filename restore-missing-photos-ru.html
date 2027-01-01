@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Restore Missing Photos for Lightroom — Возврат пропавших файлов</title>
-  <meta name="description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их туда, где каталог их ждёт." />
+  <meta name="description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их по путям, сохранённым в каталоге Lightroom." />
   <link rel="canonical" href="https://dev.bbst.us/restore-missing-photos-ru.html" />
   <link rel="alternate" hreflang="en" href="https://dev.bbst.us/restore-missing-photos.html" />
   <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/restore-missing-photos-ru.html" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
   <meta property="og:title" content="Restore Missing Photos for Lightroom — Возврат пропавших файлов" />
-  <meta property="og:description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их туда, где каталог их ждёт." />
+  <meta property="og:description" content="Плагин Lightroom Classic, который находит файлы для снимков, пропавших по данным каталога, и возвращает их по путям, сохранённым в каталоге Lightroom." />
   <meta property="og:url" content="https://dev.bbst.us/restore-missing-photos-ru.html" />
   <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
   <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
@@ -59,12 +59,12 @@
       <div>
         <p class="eyebrow"><a href="lightroom-plugins-ru.html">Плагины для Lightroom</a></p>
         <h1>Restore Missing Photos for Lightroom</h1>
-        <p class="subtitle">Верните потерянные файлы туда, где их ждёт каталог Lightroom</p>
+        <p class="subtitle">Верните потерянные файлы по путям, сохранённым в каталоге Lightroom</p>
         <div class="head-meta">
-          <span class="chip is-private">Закрытый выпуск</span>
+          <span class="chip is-private">По запросу</span>
           <span class="ver">Версия 1.23.4 &middot; Плагин</span>
         </div>
-        <p>Lightroom помечает снимок как пропавший, когда файл переместили без его ведома. Плагин ищет подходящие файлы в указанных вами папках и возвращает их по путям, которые каталог всё ещё ожидает.</p>
+        <p>Lightroom помечает снимок как пропавший, когда файл переместили без его ведома. Плагин ищет подходящие файлы в указанных вами папках и восстанавливает их по путям, сохранённым в каталоге.</p>
 
       </div>
     </div>
@@ -75,9 +75,9 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html" class="is-active">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
@@ -104,7 +104,7 @@
 
 <h2>Чего плагин не делает</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не трогает каталог.</strong> Плагин копирует файлы на место. Он не меняет пути в каталоге, не правит метаданные и не изменяет найденные оригиналы.</p>
   <p><strong>Не ищет там, куда вы не указали.</strong> Он читает выбранные вами папки и снимки, и больше ничего.</p>
 </div>
@@ -117,7 +117,7 @@
           <h2>Кратко</h2>
           <dl>
             <div><dt>Версия</dt><dd>1.23.4</dd></div>
-            <div><dt>Статус</dt><dd>Закрытый выпуск</dd></div>
+            <div><dt>Статус</dt><dd>По запросу</dd></div>
             <div><dt>Платформа</dt><dd>Плагин</dd></div>
             <div><dt>Категория</dt><dd><a href="lightroom-plugins-ru.html">Lightroom</a></dd></div>
             <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
@@ -126,7 +126,7 @@
           </dl>
           <div class="aside-act">
             <a class="btn" href="index-ru.html#access">Запросить</a>
-            <p>Собрано и имеет версию; предоставляется по запросу, а не публикуется.</p>
+            <p>Доступна рабочая версия, которая предоставляется по запросу.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Restore%20Missing%20Photos%20for%20Lightroom">Задать вопрос о Restore Missing Photos for Lightroom</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -160,31 +160,31 @@
           </thead>
           <tbody>
             <tr>
-              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Группирует визуально похожие фотографии среди выбранных снимков коллекции</small></td>
               <td class="num" data-label="Версия">2.0.0</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Подсчитывает файлы разных форматов среди выбранных снимков и отмечает повреждённые файлы HEIC</small></td>
               <td class="num" data-label="Версия">2.0.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
               <td class="num" data-label="Версия">2.1.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, по путям, сохранённым в каталоге Lightroom</small></td>
               <td class="num" data-label="Версия">1.23.4</td>
               <td class="num" data-label="Платформа">Плагин</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

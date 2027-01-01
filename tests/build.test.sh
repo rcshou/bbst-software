@@ -167,8 +167,10 @@ check_russian_pages () {
     for base in $links; do [ "$base" != "${base%-ru}" ] || [ ! -f "$work/$base-ru.html" ] || printf '%s>%s ' "${f##*/}" "$base"; done; done)"
 }
 check_russian_pages
+check "Russian geoscience category wording" yes "$(has index-ru.html 'Геологоразведка')"
+check "Russian private availability wording" yes "$(has index-ru.html 'По запросу')"
 check "Russian policy has the same date" yes "$(has privacy-ru.html 'Действует с 31 декабря 2026 года.')"
-check "Russian policy says the English text prevails" yes "$(has privacy-ru.html 'При расхождениях между версиями действует')"
+check "Russian policy says the English text prevails" yes "$(has privacy-ru.html 'В случае расхождений преимущественную силу имеет')"
 check "Russian policy links to the English text" yes "$(has privacy-ru.html '<a href="privacy.html" hreflang="en">английский текст</a>')"
 check "Russian policy covers the same applications" "$(grep -c '<tr><td>' "$work/privacy.html")" "$(grep -c '<tr><td>' "$work/privacy-ru.html")"
 check "Russian policy has the same sections" "$(grep -c '<h[23]' "$work/privacy.html")" "$(grep -c '<h[23]' "$work/privacy-ru.html")"
@@ -185,7 +187,7 @@ check "Russian tool text matches the English in shape" "" "$(
   done)"
 check "Russian product localized title" yes "$(has apk-finder-ru.html '<title>APK Finder — Android-приложения для китайских авто без Google Play</title>')"
 check "Russian guide localized title" yes "$(has apk-finder-install-guide-ru.html '<title>Как установить приложения на магнитолу без Google Play — APK Finder</title>')"
-check "Russian Leopard 7 qualification" yes "$(has apk-finder-ru.html 'Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны')"
+check "Russian Leopard 7 qualification" yes "$(has apk-finder-ru.html 'По сообщению разработчика, приложение тестировалось на Leopard 7. Версия Android, версия прошивки и подробные результаты не указаны.')"
 check "Russian emulator qualification" yes "$(has apk-finder-ru.html 'версия 0.24.1 проверялась в эмуляторе, не на автомобиле')"
 check "Russian guide troubleshooting anchor" yes "$(has apk-finder-install-guide-ru.html 'id="troubleshooting"')"
 check "Russian product guide link" yes "$(has apk-finder-ru.html 'href="apk-finder-install-guide-ru.html"')"
@@ -229,6 +231,8 @@ for f in apk-finder-ru.html apk-finder-install-guide-ru.html; do
   check "Russian page does not claim localized app UI in $f" no "$(has "$f" 'Русский интерфейс')"
 done
 check "Russian guide links to the release guide" yes "$(has apk-finder-install-guide-ru.html 'href="download-apk-finder-ru.html#guide"')"
+check "Russian installation guide names the actual Files section" yes "$(has apk-finder-install-guide-ru.html 'из раздела «Файлы»')"
+check "Russian download Files section heading" yes "$(has download-apk-finder-ru.html '<h2 class="section-label">Файлы</h2>')"
 check "Russian download page marks the documents as English" 3 "$(grep -c '<div class="prose doc" lang="en">' "$work/download-apk-finder-ru.html")"
 check "Russian download page offers the same file" yes "$(has download-apk-finder-ru.html 'href="https://example.com/fixture.apk">Скачать')"
 check "the build keeps the Russian download page" no "$(grep -q 'removed download-apk-finder-ru' "$work/published-out.txt" && echo yes || echo no)"

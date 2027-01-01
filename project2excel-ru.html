@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project2Excel — Файлы Microsoft Project (.mpp) в Excel</title>
-  <meta name="description" content="Конвертация файлов Microsoft Project .mpp в редактируемые книги Excel: нарисованная диаграмма Ганта, задачи, ресурсы, назначения и связи — на компьютере, где Project никогда не стоял." />
+  <meta name="description" content="Конвертация файлов Microsoft Project .mpp в редактируемые книги Excel: диаграмма Ганта, нарисованная средствами Excel, задачи, ресурсы, назначения и связи — на компьютере, где Project никогда не стоял." />
   <link rel="canonical" href="https://dev.bbst.us/project2excel-ru.html" />
   <link rel="alternate" hreflang="en" href="https://dev.bbst.us/project2excel.html" />
   <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/project2excel-ru.html" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
   <meta property="og:title" content="Project2Excel — Файлы Microsoft Project (.mpp) в Excel" />
-  <meta property="og:description" content="Конвертация файлов Microsoft Project .mpp в редактируемые книги Excel: нарисованная диаграмма Ганта, задачи, ресурсы, назначения и связи — на компьютере, где Project никогда не стоял." />
+  <meta property="og:description" content="Конвертация файлов Microsoft Project .mpp в редактируемые книги Excel: диаграмма Ганта, нарисованная средствами Excel, задачи, ресурсы, назначения и связи — на компьютере, где Project никогда не стоял." />
   <meta property="og:url" content="https://dev.bbst.us/project2excel-ru.html" />
   <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
   <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
@@ -61,10 +61,10 @@
         <h1>Project2Excel</h1>
         <p class="subtitle">График Microsoft Project — без Microsoft Project</p>
         <div class="head-meta">
-          <span class="chip is-private">Закрытый выпуск</span>
+          <span class="chip is-private">По запросу</span>
           <span class="ver">Версия 1.1.37 &middot; Windows · macOS</span>
         </div>
-        <p>Открывает файл Microsoft Project <code>.mpp</code> и создаёт настоящую книгу Excel: нарисованная диаграмма Ганта, данные задач, ресурсы, назначения и связи — на компьютере, где Project никогда не устанавливали.</p>
+        <p>Открывает файл Microsoft Project <code>.mpp</code> и создаёт редактируемую книгу Excel: диаграмма Ганта, нарисованная средствами Excel, данные задач, ресурсы, назначения и связи — на компьютере, где Project никогда не устанавливали.</p>
 
       </div>
     </div>
@@ -75,9 +75,9 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html" class="is-active">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
@@ -85,31 +85,31 @@
         <div class="prose">
 <h2>Для чего это нужно</h2>
 <p>График Microsoft Project обычно читает гораздо больше людей, чем составляет. У планировщика есть Project; у инженеров, коммерческого отдела, заказчика и подрядчиков его чаще всего нет, и покупать каждому лицензию ради просмотра диаграммы Ганта никто всерьёз не станет. Этим читателям нужен график в программе, которой они и так пользуются весь день.</p>
-<p>Project2Excel открывает файл <code>.mpp</code> и создаёт настоящую книгу Excel — не снимок экрана с диаграммой и не плоскую выгрузку CSV, в которой теряется иерархия. Результат можно фильтровать, сортировать, комментировать и вставлять в отчёт на компьютере, где Project никогда не было.</p>
+<p>Project2Excel открывает файл <code>.mpp</code> и создаёт редактируемую книгу Excel — не снимок экрана с диаграммой и не выгрузку в CSV, в которой теряется иерархия. Результат можно фильтровать, сортировать, комментировать и вставлять в отчёт на компьютере, где Project никогда не было.</p>
 
 <h2>Что получается</h2>
 <p>Одна книга, где график разложен по листам, которые иначе пришлось бы делать вручную:</p>
 <ul>
   <li><strong>Gantt View</strong> — иерархия задач, длительности, даты, выполнение и ресурсы; нерабочие дни закрашены по календарю, отмечены вехи и критические задачи, за полосами проведены тонкие линии связей FS/SS/FF/SF.</li>
-  <li><strong>Task Data</strong> — исходные данные с фильтрами: настоящие идентификаторы задач, понятная запись связей, базовые и фактические значения, ограничения и календари.</li>
+  <li><strong>Task Data</strong> — исходные данные с фильтрами: исходные идентификаторы задач, понятная запись связей, базовые и фактические значения, ограничения и календари.</li>
   <li><strong>Resources</strong> — ресурсы проекта в том же виде, что и лист ресурсов Microsoft Project: единицы, ставки и базовые календари.</li>
   <li><strong>Assignments</strong> — назначения ресурсов на задачи с именами, единицами, трудозатратами и стоимостью.</li>
-  <li><strong>Relations</strong> — по строке на связь: идентификаторы и названия обеих задач, тип, запаздывание и его единицы.</li>
+  <li><strong>Relations</strong> — по строке на связь: идентификаторы и названия обеих задач, тип зависимости, задержка и единицы её измерения.</li>
 </ul>
 <p>Диаграмма нарисована средствами самого Excel, а не вставлена картинкой, поэтому остаётся читаемой, если расширить столбец или изменить шкалу времени.</p>
 
 <h2>Как читается файл</h2>
-<p>Формат <code>.mpp</code> не описан для внешнего использования, поэтому преобразование выполняет MPXJ — зрелая библиотека Java с открытым исходным кодом, которая читает файлы Project напрямую. Ей нужна среда Java, но урезанная версия уже находится внутри приложения вместе с самой библиотекой. Не нужно устанавливать Java в систему и задавать <code>JAVA_HOME</code>, и конфликтов версий с другими программами не будет.</p>
+<p>Формат <code>.mpp</code> не описан для внешнего использования, поэтому преобразование выполняет MPXJ — зрелая библиотека Java с открытым исходным кодом, которая читает файлы Project напрямую. Ей нужна среда Java, но компактная среда выполнения уже находится внутри приложения вместе с самой библиотекой. Не нужно устанавливать Java в систему и задавать <code>JAVA_HOME</code>, и конфликтов версий с другими программами не будет.</p>
 
 <h2>Два способа запуска</h2>
 <p>Настольное приложение для Windows и macOS подходит для обычного случая: выбрать файл, задать шкалу времени, записать книгу. Командная строка — для остального: пакетная конвертация, задания по расписанию, шаг конвейера; есть ключи для пути результата, шкалы времени и перезаписи.</p>
 
 <h2>Установка</h2>
-<p>Установщик Windows спрашивает, ставить ли программу только для вас, — права администратора тогда не нужны, что важно на корпоративном компьютере с ограничениями, — или для всех пользователей. На macOS приложение перетаскивается из образа диска как обычно; нужен Mac с Apple Silicon и macOS 15 или новее. Сборки не подписаны коммерческим сертификатом и не заверены Apple, поэтому при первом запуске Windows или macOS попросит подтверждения. При упаковке сборка для macOS проверяется: ничто в ней не ссылается за пределы пакета и системных библиотек.</p>
+<p>Установщик Windows спрашивает, ставить ли программу только для вас, — права администратора тогда не нужны, что важно на корпоративном компьютере с ограничениями, — или для всех пользователей. На macOS приложение перетаскивается из образа диска как обычно; нужен Mac с Apple Silicon и macOS 15 или новее. Сборки не имеют коммерческой цифровой подписи и не заверены Apple, поэтому при первом запуске Windows или macOS попросит подтверждения. При упаковке сборка для macOS проверяется: ничто в ней не ссылается за пределы пакета и системных библиотек.</p>
 
 <h2>Чего программа не делает</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не редактирует проект.</strong> Преобразование идёт в одну сторону. Правки в книге не возвращаются в <code>.mpp</code>, а прочитанный файл программа никогда не меняет. Превратить книгу в новый файл Project — задача отдельного инструмента, <a href="excel2project-ru.html">Excel2Project</a>.</p>
   <p><strong>Не отправляет ваш график на сервер.</strong> Всё происходит на вашем компьютере. В планах проектов есть бюджеты, люди и сроки; чтобы стать таблицей, им не нужно его покидать.</p>
 </div>
@@ -122,7 +122,7 @@
           <h2>Кратко</h2>
           <dl>
             <div><dt>Версия</dt><dd>1.1.37</dd></div>
-            <div><dt>Статус</dt><dd>Закрытый выпуск</dd></div>
+            <div><dt>Статус</dt><dd>По запросу</dd></div>
             <div><dt>Платформа</dt><dd>Windows · macOS</dd></div>
             <div><dt>Категория</dt><dd><a href="business-tools-ru.html">Бизнес</a></dd></div>
             <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
@@ -131,7 +131,7 @@
           </dl>
           <div class="aside-act">
             <a class="btn" href="index-ru.html#access">Запросить</a>
-            <p>Собрано и имеет версию; предоставляется по запросу, а не публикуется.</p>
+            <p>Доступна рабочая версия, которая предоставляется по запросу.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Project2Excel">Задать вопрос о Project2Excel</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -160,28 +160,28 @@
               <td class="tool"><a href="project2excel-ru.html">Project2Excel</a><small>Файлы Microsoft Project — в редактируемые книги Excel</small></td>
               <td class="num" data-label="Версия">1.1.37</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="excel2project-ru.html">Excel2Project</a><small>Планы проектов из Excel, включая нарисованные диаграммы Ганта, — в файлы Microsoft Project</small></td>
               <td class="num" data-label="Версия">0.9.53</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Сортирует PDF по качеству текстового слоя, прежде чем кто-то заплатит за OCR</small></td>
+              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Определяет, какие PDF и отдельные страницы требуют оптического распознавания текста (OCR)</small></td>
               <td class="num" data-label="Версия">1.2.16</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с настоящими таблицами и формулами</small></td>
+              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с корректным отображением таблиц и формул</small></td>
               <td class="num" data-label="Версия">2.1.2</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Excel2Project — План из Excel в Microsoft Project</title>
-  <meta name="description" content="Переносит планы из Excel — выгрузки Project2Excel, нарисованные и закрашенные диаграммы Ганта, размеченные сетки — в файлы, которые открывает Microsoft Project." />
+  <meta name="description" content="Переносит планы из Excel — выгрузки Project2Excel, диаграммы Ганта, нарисованные фигурами или закрашенными ячейками, размеченные сетки — в файлы, которые открывает Microsoft Project." />
   <link rel="canonical" href="https://dev.bbst.us/excel2project-ru.html" />
   <link rel="alternate" hreflang="en" href="https://dev.bbst.us/excel2project.html" />
   <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/excel2project-ru.html" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
   <meta property="og:title" content="Excel2Project — План из Excel в Microsoft Project" />
-  <meta property="og:description" content="Переносит планы из Excel — выгрузки Project2Excel, нарисованные и закрашенные диаграммы Ганта, размеченные сетки — в файлы, которые открывает Microsoft Project." />
+  <meta property="og:description" content="Переносит планы из Excel — выгрузки Project2Excel, диаграммы Ганта, нарисованные фигурами или закрашенными ячейками, размеченные сетки — в файлы, которые открывает Microsoft Project." />
   <meta property="og:url" content="https://dev.bbst.us/excel2project-ru.html" />
   <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
   <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
@@ -61,10 +61,10 @@
         <h1>Excel2Project</h1>
         <p class="subtitle">План из таблицы — снова в Microsoft Project</p>
         <div class="head-meta">
-          <span class="chip is-private">Закрытый выпуск</span>
+          <span class="chip is-private">По запросу</span>
           <span class="ver">Версия 0.9.53 &middot; Windows · macOS</span>
         </div>
-        <p>Читает план проекта из Excel — выгрузку Project2Excel, нарисованную или закрашенную диаграмму Ганта либо сетку с отметками X — и создаёт файл, который открывает Microsoft Project. Ни Project, ни Excel для этого не нужны.</p>
+        <p>Читает план проекта из Excel — выгрузку Project2Excel, диаграмму Ганта, нарисованную фигурами или закрашенными ячейками, либо сетку с отметками X — и создаёт файл, который открывает Microsoft Project. Ни Project, ни Excel для этого не нужны.</p>
 
       </div>
     </div>
@@ -75,23 +75,23 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html" class="is-active">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
       <div class="tool-body">
         <div class="prose">
 <h2>Для чего это нужно</h2>
-<p>Множество графиков живёт в Excel: выгрузка, которую кто-то правил, диаграмма Ганта из фигур, сетка закрашенных ячеек. Рано или поздно план должен попасть в Microsoft Project, а перепечатывать его долго и чревато ошибками.</p>
+<p>Множество графиков живёт в Excel: выгрузка, которую кто-то правил, диаграмма Ганта, нарисованная фигурами, сетка закрашенных ячеек. Рано или поздно план должен попасть в Microsoft Project, а перепечатывать его долго и чревато ошибками.</p>
 <p>Excel2Project читает книгу и создаёт файл Project XML, который Project открывает напрямую. Ни Excel, ни Project на компьютере для этого не нужны.</p>
 
 <h2>Пять способов прочитать план</h2>
 <ul>
   <li><strong>Выгрузка <a href="project2excel-ru.html">Project2Excel</a></strong> — читается с листов данных; это единственный вид, в котором есть связи между задачами.</li>
   <li><strong>Нарисованная диаграмма Ганта</strong> — полосы из прямоугольников или стрелок на сетке месяцев, кварталов или недель, ромбы как вехи.</li>
-  <li><strong>Закрашенная диаграмма</strong> — вы указываете, какой цвет означает «запланировано», из цветов, найденных на листе.</li>
+  <li><strong>Закрашенная диаграмма</strong> — вы указываете, какой цвет означает «запланировано», из числа цветов, найденных на листе.</li>
   <li><strong>Сетка с отметками</strong> — <code>X</code> в каждой ячейке, где задача активна, под настоящими датами; читается с точностью до дня.</li>
   <li><strong>Ручная разметка</strong> — для любого другого вида: укажите столбцы задач, ресурсов и дат на предварительном просмотре листа и сохраните разметку как шаблон.</li>
 </ul>
@@ -103,10 +103,10 @@
 <h2>Чего таблица не может сообщить</h2>
 <ul>
   <li><strong>Нет рабочего календаря.</strong> Задачи поступают с ручным планированием, чтобы Project сохранил восстановленные даты, а не пересчитал их.</li>
-  <li><strong>Нет связей из нарисованной диаграммы.</strong> На сетке негде записать, что одна задача следует за другой.</li>
+  <li><strong>Зависимости между задачами не переносятся из нарисованной диаграммы.</strong> Соединительные линии между задачами просто нарисованы в Excel для наглядности.</li>
   <li><strong>Точность не выше точности сетки.</strong> Диаграмма по месяцам, кварталам или неделям не даст дат с точностью до дня.</li>
 </ul>
-<p>После преобразования показаны строки, которые не удалось датировать, и исправленные значения. Прочитайте этот список, прежде чем доверять результату.</p>
+<p>После преобразования показаны строки, для которых не удалось определить даты, и исправленные значения. Прочитайте этот список, прежде чем доверять результату.</p>
 
 <h2>Установка</h2>
 <p>Для Windows это zip-архив: распакуйте и запустите программу, устанавливать ничего не нужно. У неё нет цифровой подписи, поэтому при первом запуске Windows SmartScreen покажет предупреждение.</p>
@@ -114,7 +114,7 @@
 
 <h2>Чего программа не делает</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не угадывает молча.</strong> Столбцы и вид листа определяются эвристически. Если лист прочитан неверно, перейдите к ручной разметке и укажите, что означает каждый столбец.</p>
   <p><strong>Не отправляет ваш план.</strong> Всё происходит на вашем компьютере, без сетевых запросов.</p>
 </div>
@@ -127,7 +127,7 @@
           <h2>Кратко</h2>
           <dl>
             <div><dt>Версия</dt><dd>0.9.53</dd></div>
-            <div><dt>Статус</dt><dd>Закрытый выпуск</dd></div>
+            <div><dt>Статус</dt><dd>По запросу</dd></div>
             <div><dt>Платформа</dt><dd>Windows · macOS</dd></div>
             <div><dt>Категория</dt><dd><a href="business-tools-ru.html">Бизнес</a></dd></div>
             <div><dt>Лицензия</dt><dd>Apache-2.0</dd></div>
@@ -136,16 +136,16 @@
           </dl>
           <div class="aside-act">
             <a class="btn" href="index-ru.html#access">Запросить</a>
-            <p>Собрано и имеет версию; предоставляется по запросу, а не публикуется.</p>
+            <p>Доступна рабочая версия, которая предоставляется по запросу.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Excel2Project">Задать вопрос о Excel2Project</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
         <aside class="release-box" aria-labelledby="rel-excel2project">
           <p class="release-kicker" id="rel-excel2project">Что нового</p>
           <ul>
-            <li><b>Запаздывания связей переносятся верно.</b> Раньше каждое запаздывание попадало в Project в десять раз короче, а процентные, например <code>2SS+50%</code>, читались неправильно. Ставки ресурсов и стоимость за использование теперь тоже записываются верно.</li>
+            <li><b>Задержки в зависимостях между задачами переносятся корректно.</b> Раньше каждая задержка при переносе в Project уменьшалась в десять раз, а процентные, например <code>2SS+50%</code>, читались неправильно. Ставки ресурсов и стоимость за использование теперь тоже записываются верно.</li>
             <li><b>О проблемах сообщается, они не передаются дальше.</b> Значения, которые Project отклонил бы, исправляются и попадают в список, как и циклы связей, текст в ячейке даты и формулы без сохранённого результата.</li>
-            <li><b>Файлы в большей безопасности.</b> Программа спрашивает, прежде чем заменить готовый файл, а прерванная конвертация больше не оставляет половину файла.</li>
+            <li><b>Защита файлов при сохранении.</b> Программа спрашивает, прежде чем заменить готовый файл, а прерванная конвертация больше не оставляет половину файла.</li>
             <li><b>Размеченные диаграммы заканчиваются в нужный день.</b> Задача, отмеченная строчной «x», раньше заканчивалась на день раньше.</li>
           </ul>
         </aside>
@@ -173,28 +173,28 @@
               <td class="tool"><a href="project2excel-ru.html">Project2Excel</a><small>Файлы Microsoft Project — в редактируемые книги Excel</small></td>
               <td class="num" data-label="Версия">1.1.37</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="excel2project-ru.html">Excel2Project</a><small>Планы проектов из Excel, включая нарисованные диаграммы Ганта, — в файлы Microsoft Project</small></td>
               <td class="num" data-label="Версия">0.9.53</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Сортирует PDF по качеству текстового слоя, прежде чем кто-то заплатит за OCR</small></td>
+              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Определяет, какие PDF и отдельные страницы требуют оптического распознавания текста (OCR)</small></td>
               <td class="num" data-label="Версия">1.2.16</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с настоящими таблицами и формулами</small></td>
+              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с корректным отображением таблиц и формул</small></td>
               <td class="num" data-label="Версия">2.1.2</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

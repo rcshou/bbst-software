@@ -75,36 +75,36 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html" class="is-active">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
       <div class="tool-body">
         <div class="prose">
 <h2>Для чего это нужно</h2>
-<p>Научные статьи редко отдают текст без потерь. Колонки перемешиваются, таблицы разваливаются, формулы превращаются в шум, а у сканов текста нет вовсе. Поисковая база, построенная на таком тексте, наследует все ошибки.</p>
-<p>Scientific OCR Bench читает каждый PDF выбранным вами движком, проверяет результат, даёт исправить его, сверяясь со страницей, и экспортирует готовое.</p>
+<p>Извлечение текста из научных статей часто сопровождается ошибками. Колонки перемешиваются, таблицы разваливаются, формулы превращаются в шум, а у сканов текста нет вовсе. Поисковая база, построенная на таком тексте, наследует все ошибки.</p>
+<p>Scientific OCR Bench читает каждый PDF выбранным вами движком, проверяет результат, даёт исправить его, сверяясь со страницей, и экспортирует проверенный структурированный результат.</p>
 
 <h2>Что умеет программа</h2>
 <ul>
-  <li><strong>Четыре способа чтения.</strong> Собственный текстовый слой PDF, MinerU, Surya 2 или Chandra 2. Движок вы выбираете для каждого запуска; сам он не назначается.</li>
+  <li><strong>Четыре способа извлечения текста.</strong> Собственный текстовый слой PDF, MinerU, Surya 2 или Chandra 2. Для каждого запуска пользователь самостоятельно выбирает способ извлечения текста.</li>
   <li><strong>План до запуска.</strong> Страницы каждого документа, какие из них сканы, дубли по запросу и куда попадут результаты.</li>
-  <li><strong>Структурированный результат.</strong> Канонический JSON, Markdown, вырезанные рисунки и таблицы и отчёт о качестве для каждого документа; для прошедших проверку — записи, готовые для построения векторов.</li>
+  <li><strong>Структурированный результат.</strong> Канонический JSON, Markdown, извлечённые изображения и таблицы и отчёт о качестве для каждого документа; для прошедших проверку — записи, готовые для построения векторов.</li>
   <li><strong>Сверка со страницей.</strong> Каждый блок текста обведён рамкой, проблемы качества перечислены, блокирующие — первыми. Текст, рамки и подписи можно исправить.</li>
-  <li><strong>Осторожный экспорт.</strong> Копируются только документы, отмеченные готовыми, если вы не решили иначе, и каждый сначала проверяется ещё раз.</li>
+  <li><strong>Экспорт с проверкой.</strong> Копируются только документы, отмеченные готовыми, если вы не решили иначе, и каждый сначала проверяется ещё раз.</li>
   <li><strong>Есть и командная строка.</strong> То, что запускает приложение, можно повторить командой.</li>
 </ul>
 
 <h2>Что записывается</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не правит прошлый результат.</strong> Каждый запуск, обновление и исправление создают новую версию, а прежние не меняются. Хранятся три последние, если вы не зададите другое число.</p>
 </div>
 <p><strong>По умолчанию запуск записывает данные в ваши исходные PDF</strong>: внутри каждого файла сохраняется проверка страниц. Отключите это для папок только для чтения и общих папок.</p>
 
-<h2>Состояние — прямо</h2>
+<h2>Текущее состояние и ограничения</h2>
 <p>Программа активно разрабатывается и запускается из исходного кода; установщика нет. Движки OCR настраиваются для Windows. MinerU и Surya 2 могут работать без подходящей видеокарты, но очень медленно. Chandra 2 требует видеокарту NVIDIA примерно с 12&nbsp;ГиБ свободной памяти и Docker Desktop. Поддержка macOS экспериментальная: остальные движки там не проверены, а ошибка в Qt может привести к сбою приложения, когда программа экранного доступа читает одну из его таблиц.</p>
 <p>Проверяйте важные таблицы. Surya 2 может слить два значения из одной ячейки в число, которого нет в документе. Страницы с несколькими колонками, прочитанные из текстового слоя PDF, могут выйти в неверном порядке, и проверка качества этого не заметит.</p>
 
@@ -133,7 +133,7 @@
           </dl>
           <div class="aside-act">
             <span class="btn" aria-disabled="true">Не выпущено</span>
-            <p>Ещё разрабатывается. Скачивать пока нечего.</p>
+            <p>В разработке. Версия для загрузки пока недоступна.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Scientific%20OCR%20Bench">Задать вопрос о Scientific OCR Bench</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -162,28 +162,28 @@
               <td class="tool"><a href="project2excel-ru.html">Project2Excel</a><small>Файлы Microsoft Project — в редактируемые книги Excel</small></td>
               <td class="num" data-label="Версия">1.1.37</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="excel2project-ru.html">Excel2Project</a><small>Планы проектов из Excel, включая нарисованные диаграммы Ганта, — в файлы Microsoft Project</small></td>
               <td class="num" data-label="Версия">0.9.53</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Сортирует PDF по качеству текстового слоя, прежде чем кто-то заплатит за OCR</small></td>
+              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Определяет, какие PDF и отдельные страницы требуют оптического распознавания текста (OCR)</small></td>
               <td class="num" data-label="Версия">1.2.16</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с настоящими таблицами и формулами</small></td>
+              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с корректным отображением таблиц и формул</small></td>
               <td class="num" data-label="Версия">2.1.2</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

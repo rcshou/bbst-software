@@ -393,7 +393,7 @@ status_chip () {
   case "$1" in
     released) printf '<span class="chip is-released">%s</span>' "$(tl "Released" "Выпущено")" ;;
     beta)     printf '<span class="chip is-beta">%s</span>' "$(tl "Beta" "Бета")" ;;
-    private)  printf '<span class="chip is-private">%s</span>' "$(tl "Private release" "Закрытый выпуск")" ;;
+    private)  printf '<span class="chip is-private">%s</span>' "$(tl "Private release" "По запросу")" ;;
     *)        printf '<span class="chip is-dev">%s</span>' "$(tl "In development" "В разработке")" ;;
   esac
 }
@@ -645,21 +645,21 @@ status_word () {
   case "$1" in
     released) tl "Released" "Выпущено" ;;
     beta) tl "Beta" "Бета" ;;
-    private) tl "Private release" "Закрытый выпуск" ;;
+    private) tl "Private release" "По запросу" ;;
     *) tl "In development" "В разработке" ;;
   esac
 }
 access_note () {  # status | slug
   if [ -n "${2:-}" ] && has_download "$2"; then
-    tl "Published build. Its download page lists every file with its SHA-256 checksum, the release notes, the README and the user guide." "Опубликованная сборка. На странице загрузки указаны все файлы с контрольными суммами SHA-256, описание выпуска, README и руководство."; return
+    tl "Published build. Its download page lists every file with its SHA-256 checksum, the release notes, the README and the user guide." "Опубликованная сборка. На странице загрузки указаны все файлы с контрольными суммами SHA-256, изменения в версии, README и руководство пользователя."; return
   fi
   if [ -n "$(tool_url "${2:-}")" ]; then
     tl "Runs in your browser. Nothing to download or install." "Работает в браузере. Скачивать и устанавливать ничего не нужно."; return
   fi
   case "$1" in
-    released|beta) tl "No public download yet; distributed on request." "Публичной загрузки пока нет; предоставляется по запросу." ;;
-    private) tl "Built and versioned, distributed on request rather than published." "Собрано и имеет версию; предоставляется по запросу, а не публикуется." ;;
-    *) tl "Still being built. Nothing to download yet." "Ещё разрабатывается. Скачивать пока нечего." ;;
+    released|beta) tl "No public download yet; distributed on request." "Публичная версия для загрузки пока недоступна; программу можно запросить." ;;
+    private) tl "Built and versioned, distributed on request rather than published." "Доступна рабочая версия, которая предоставляется по запросу." ;;
+    *) tl "Still being built. Nothing to download yet." "В разработке. Версия для загрузки пока недоступна." ;;
   esac
 }
 
@@ -1945,7 +1945,7 @@ HTML
   if [ "$n_files" = "0" ]; then
     local none
     if [ "$LNG" = ru ]; then
-      none='          <p>Общедоступных сборок пока нет. Сейчас все инструменты каталога предоставляются по запросу; как его отправить, описано в разделе <a href="index.html#access">«Доступ и выпуски»</a>.</p>'
+      none='          <p>Общедоступных сборок пока нет. Сейчас все инструменты каталога предоставляются по запросу; как его отправить, описано в разделе <a href="index.html#access">«Получение программ и обновления»</a>.</p>'
     else
       none='          <p>No builds are published for download yet. Every tool in the catalog is currently
              distributed on request — see <a href="index.html#access">Access and releases</a> for how
@@ -1976,8 +1976,8 @@ cat <<HTML
               $chip
             </div>
             <p>$(tl Version Версия) $(download_field "$slug" 2) &middot; $(tl published опубликовано) $(download_field "$slug" 5) &middot;
-               <a href="$page#notes">$(tl "Release notes" "Описание выпуска")</a> &middot; <a href="$page#readme">README</a> &middot;
-               <a href="$page#guide">$(tl "User guide" Руководство)</a></p>
+               <a href="$page#notes">$(tl "Release notes" "Изменения в версии")</a> &middot; <a href="$page#readme">README</a> &middot;
+               <a href="$page#guide">$(tl "User guide" "Руководство пользователя")</a></p>
 HTML
       download_files "$slug"
       printf '          </article>\n'
@@ -2014,12 +2014,12 @@ download_page () {  # slug
   # The release documents are published in English only, so the Russian page shows
   # them as they are, marked as English.
   local doclang="" docnote="" l_notes l_guide
-  l_notes="$(tl "Release notes" "Описание выпуска")"; l_guide="$(tl "User guide" "Руководство")"
+  l_notes="$(tl "Release notes" "Изменения в версии")"; l_guide="$(tl "User guide" "Руководство пользователя")"
   if [ "$LNG" = ru ]; then
     doclang=' lang="en"'
-    docnote='<p>Описание выпуска, README и руководство опубликованы на английском языке.</p>'
+    docnote='<p>Изменения в версии, README и руководство опубликованы на английском языке.</p>'
     title="Скачать $name $ver — Bluebonnet Studios"
-    description="Скачать $name $ver: файлы с контрольными суммами SHA-256, описание выпуска, README и руководство."
+    description="Скачать $name $ver: файлы с контрольными суммами SHA-256, изменения в версии, README и руководство пользователя."
     if [ "$slug" = "apk-finder" ]; then
       title="Скачать APK Finder $ver — Android-приложения без Google Play"
       description="Скачать APK Finder для Android-магнитол без сервисов Google: поиск приложений, проверка совместимости и установка APK на Android 8.0 или новее."
@@ -2234,8 +2234,8 @@ category_panels () {
 index_page () {
   local intro lead
   if [ "$LNG" = ru ]; then
-    intro="Приложений в каталоге: $(total_tools) — для Windows, macOS, Lightroom, браузера и Android. Работа с документами, отбор страниц для OCR, фотокаталоги и данные о недрах. Для каждого указаны версия, платформа и доступность: видно, что существует, что закончено и что действительно можно получить."
-    lead="У каждой категории своя страница с полным списком, версиями, платформами и статусами. Начните с той, где ваша задача."
+    intro="В каталоге $(total_tools) приложений для Windows, macOS, Lightroom, браузера и Android: работа с документами, подготовка страниц к распознаванию текста (OCR), организация фотокаталогов и обработка геолого-геофизических данных. Для каждого приложения указаны версия, платформа и условия получения."
+    lead="У каждой категории своя страница с полным списком, версиями, платформами и статусами. Выберите раздел, соответствующий вашей задаче."
   else
     intro="$(total_tools) applications across Windows, macOS, Lightroom, the browser and Android
            — document workflows, OCR routing, photo catalogs and subsurface data. Each is listed
@@ -2245,7 +2245,7 @@ index_page () {
            version, platform and status. Start wherever your problem lives."
   fi
   page_open "$(tl "Bluebonnet Studios — Software Catalog" "Bluebonnet Studios — каталог программ")" \
-    "$(tl "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." "Инструменты для документов, отбора страниц для OCR, каталогов Lightroom, данных о недрах и Android-устройств без Google — с версией, платформой и доступностью каждого.")" \
+    "$(tl "Tools for document workflows, OCR routing, Lightroom catalogs, subsurface data and Android devices without Google — each listed with its version, platform and availability." "Инструменты для документов, подготовки страниц к OCR, каталогов Lightroom, геолого-геофизических данных и Android-устройств без Google — с версией, платформой и доступностью каждого.")" \
     "catalog" "index.html"
 cat <<HTML
   <div class="page-head">
@@ -2253,13 +2253,13 @@ $(art index crown)
     <div class="page-head-inner">
       <div>
         <p class="eyebrow">$(tl "Software catalog" "Каталог программ")</p>
-        <h1>$(tl "One job each," "Одна программа — одна задача,") <span class="hl">$(tl "wherever the work happens." "где бы ни шла работа.")</span></h1>
+        <h1>$(tl "One job each," "Для каждой задачи —") <span class="hl">$(tl "wherever the work happens." "свой инструмент.")</span></h1>
         <p>$intro</p>
       </div>
       <div class="stats">
         <div><b>$(total_tools)</b><span>$(tl Tools Инструменты)</span></div>
         <div><b>$(printf '%s\n' "$CATEGORIES" | wc -l | tr -d ' ')</b><span>$(tl Categories Категории)</span></div>
-        <div><b>$(count_status private)</b><span>$(tl "Private releases" "Закрытые выпуски")</span></div>
+        <div><b>$(count_status private)</b><span>$(tl "Private releases" "По запросу")</span></div>
       </div>
     </div>
   </div>
@@ -2270,7 +2270,7 @@ HTML
 cat <<HTML
     <main class="content" id="main">
       <section>
-        <h2 class="section-label">$(tl "Four kinds of tool" "Четыре вида инструментов")</h2>
+        <h2 class="section-label">$(tl "Four kinds of tool" "Категории приложений")</h2>
         <p class="section-intro">$lead</p>
 HTML
   category_panels

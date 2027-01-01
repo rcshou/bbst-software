@@ -38,6 +38,11 @@ All notable changes to the public catalog site are recorded here.
   left out: it needs an inline script block, which the site's policy forbids. No version of this site changes (none exists).
 
 ### Changed
+- **Russian wording:** edited the Russian home, category, product, download, About and privacy pages
+  for natural and consistent terminology, including geology, OCR, APK installation and availability
+  labels. The Russian privacy text retains the English policy as authoritative and its existing
+  effective date. English content and release data are unchanged. No version of this site changes
+  (none exists).
 - **Language switch:** translated pages have an EN | RU switch in the top bar, in place of a
   text link in the page heading. It follows one list, `TRANSLATED_PAGES` in `build.sh`, so
   other pages gain it as they are translated. No version of this site changes (none exists).

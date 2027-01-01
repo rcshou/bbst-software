@@ -64,7 +64,7 @@
           <span class="chip is-beta">Бета</span>
           <span class="ver">Версия 0.3.3 &middot; Плагин</span>
         </div>
-        <p>Название города редко бывает ответом. Плагин читает GPS-координаты снимка, спрашивает у OpenStreetMap, что там находится, и предлагает конкретную достопримечательность — Эйфелеву башню, а не просто Париж. Без вашего одобрения ничего не записывается.</p>
+        <p>Название города редко бывает ответом. Плагин читает GPS-координаты снимка, запрашивает у сервисов OpenStreetMap сведения о ближайших объектах и предлагает конкретную достопримечательность — Эйфелеву башню, а не просто Париж. Без вашего одобрения ничего не записывается.</p>
 
       </div>
     </div>
@@ -75,17 +75,17 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html" class="is-active">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
       <div class="tool-body">
         <div class="prose">
 <h2>Для чего это нужно</h2>
-<p>Снимок с GPS-меткой знает свои координаты, и обратное геокодирование охотно превратит их в город. Но на снимке не «Париж», а Эйфелева башня. Полезное название почти всегда точнее административного, и именно его труднее всего вспомнить через полгода, когда вы подписываете поездку.</p>
-<p>Плагин читает координаты снимка, спрашивает у OpenStreetMap, что там находится, и предлагает конкретное место — памятник, музей, гостиницу, место раскопок, парк, — а вы его одобряете.</p>
+<p>Снимок с GPS-меткой содержит координаты места съёмки, и обратное геокодирование охотно превратит их в город. Но на снимке не «Париж», а Эйфелева башня. Полезное название почти всегда точнее административного, и именно его труднее всего вспомнить через полгода, когда вы подписываете поездку.</p>
+<p>Плагин читает координаты снимка, запрашивает у сервисов OpenStreetMap сведения о ближайших объектах и предлагает конкретное место — памятник, музей, гостиницу, место раскопок, парк, — а вы его одобряете.</p>
 
 <h2>Как выбирается место</h2>
 <p>Сначала снимки объединяются по близости координат, поэтому для серии, снятой в одном месте, запрос один, а не на каждый кадр. Всё в пределах заданного радиуса — по умолчанию 500 м — рассматривается вместе и упорядочивается так, чтобы конкретная достопримечательность стояла выше комплекса, в который входит, а комплекс выше города, <em>если это подтверждают данные</em>. Последнее важно: при неоднозначных координатах вы получите честный список вариантов, а не уверенный неверный ответ.</p>
@@ -99,12 +99,12 @@
 
 <h2>Текущее состояние</h2>
 <p>Всё, что можно проверить вне работающего Lightroom, сделано и покрыто тестами: порядок вариантов, оформление метаданных, кэш, обращения к сервисам, объединение координат, — в том числе на настоящих сохранённых ответах сервисов геокодирования. Части, которые обращаются к самому Lightroom, написаны по описанному и давно стабильному SDK Lightroom Classic, но внутри Lightroom полностью не проверены.</p>
-<p>Поэтому плагин отмечен как бета, и честный совет — сначала запустить его на пробном каталоге. Он в любом случае не трогает ничего за пределами текущего выделения, но плагин, который записывает метаданные, должен сперва заслужить доверие на каталоге, который не жалко.</p>
+<p>Поэтому плагин отмечен как бета, и честный совет — сначала запустить его на пробном каталоге. Он в любом случае не трогает ничего за пределами текущего выделения, но плагин, который записывает метаданные, должен сперва заслужить доверие на тестовом каталоге, не содержащем ценных данных.</p>
 
 <h2>Чего плагин не делает</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
-  <p><strong>Не подписывает фототеку без присмотра.</strong> Массового режима без просмотра нет. Каждый снимок одобряется отдельно, потому что правдоподобное неверное место хуже, чем никакого.</p>
+  <p class="compare-label">Принципы работы</p>
+  <p><strong>Не записывает сведения о местах съёмки без подтверждения.</strong> Массового режима без просмотра нет. Каждый снимок одобряется отдельно, потому что ошибочная подпись места хуже отсутствующей.</p>
   <p><strong>Не отправляет ваши снимки.</strong> Координаты отправляются. Изображения — никогда.</p>
 </div>
         </div>
@@ -125,7 +125,7 @@
           </dl>
           <div class="aside-act">
             <a class="btn" href="index-ru.html#access">Запросить</a>
-            <p>Публичной загрузки пока нет; предоставляется по запросу.</p>
+            <p>Публичная версия для загрузки пока недоступна; программу можно запросить.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20Location%20Caption%20Assistant%20for%20Lightroom">Задать вопрос о Location Caption Assistant for Lightroom</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -151,31 +151,31 @@
           </thead>
           <tbody>
             <tr>
-              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Собирает визуально похожие снимки из выделения в коллекции</small></td>
+              <td class="tool"><a href="find-similar-photos-ru.html">Find Similar Photos for Lightroom</a><small>Группирует визуально похожие фотографии среди выбранных снимков коллекции</small></td>
               <td class="num" data-label="Версия">2.0.0</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Считает типы файлов в выделении и отмечает повреждённые файлы HEIC</small></td>
+              <td class="tool"><a href="photo-statistics-ru.html">Photo Statistics for Lightroom</a><small>Подсчитывает файлы разных форматов среди выбранных снимков и отмечает повреждённые файлы HEIC</small></td>
               <td class="num" data-label="Версия">2.0.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="capture-year-check-ru.html">Check Capture Year vs Folder for Lightroom</a><small>Отмечает снимки, у которых год съёмки не совпадает с папкой года</small></td>
               <td class="num" data-label="Версия">2.1.1</td>
               <td class="num" data-label="Платформа">Плагин · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, туда, где их ждёт каталог</small></td>
+              <td class="tool"><a href="restore-missing-photos-ru.html">Restore Missing Photos for Lightroom</a><small>Возвращает файлы, которые Lightroom считает пропавшими, по путям, сохранённым в каталоге Lightroom</small></td>
               <td class="num" data-label="Версия">1.23.4</td>
               <td class="num" data-label="Платформа">Плагин</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

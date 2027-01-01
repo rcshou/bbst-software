@@ -5,7 +5,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VCF Duplicates — Объединение дублей контактов .vcf</title>
-  <meta name="description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, убирает мусор экспорта по правилам и не трогает карточки, которые вы не меняли." />
+  <meta name="description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, удаляет ненужные данные после экспорта по правилам и не трогает карточки, которые вы не меняли." />
   <link rel="canonical" href="https://dev.bbst.us/vcf-duplicates-ru.html" />
   <link rel="alternate" hreflang="en" href="https://dev.bbst.us/vcf-duplicates.html" />
   <link rel="alternate" hreflang="ru" href="https://dev.bbst.us/vcf-duplicates-ru.html" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
   <meta property="og:title" content="VCF Duplicates — Объединение дублей контактов .vcf" />
-  <meta property="og:description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, убирает мусор экспорта по правилам и не трогает карточки, которые вы не меняли." />
+  <meta property="og:description" content="Находит и объединяет повторяющиеся контакты в файлах .vcf, удаляет ненужные данные после экспорта по правилам и не трогает карточки, которые вы не меняли." />
   <meta property="og:url" content="https://dev.bbst.us/vcf-duplicates-ru.html" />
   <meta property="og:image" content="https://dev.bbst.us/assets/bluebonnet-header-wordmark-light.png" />
   <meta property="og:image:alt" content="Логотип Bluebonnet Studios и цветы люпина" />
@@ -59,12 +59,12 @@
       <div>
         <p class="eyebrow"><a href="business-tools-ru.html">Инструменты для бизнеса</a></p>
         <h1>VCF Duplicates</h1>
-        <p class="subtitle">Один и тот же человек, сохранённый трижды</p>
+        <p class="subtitle">Поиск и объединение дублирующихся контактов</p>
         <div class="head-meta">
           <span class="chip is-dev">В разработке</span>
           <span class="ver">Версия 0.6.3 &middot; Windows · macOS</span>
         </div>
-        <p>Открывает файл контактов <code>.vcf</code>, находит карточки одного и того же человека, объединяет их поле за полем, предварительно показав результат, и убирает мусор, который остаётся после экспорта.</p>
+        <p>Открывает файл контактов <code>.vcf</code>, находит карточки одного и того же человека, объединяет их поле за полем, предварительно показав результат, и удаляет ненужные данные, оставшиеся после экспорта, по заданным правилам.</p>
 
       </div>
     </div>
@@ -75,9 +75,9 @@
       <h2>Категории</h2>
       <a href="index-ru.html">Все инструменты <em>17</em></a>
       <a href="business-tools-ru.html" class="is-active">Бизнес <em>6</em></a>
-      <a href="web-apps-ru.html">Веб и мобильные <em>2</em></a>
+      <a href="web-apps-ru.html">Веб / мобильные <em>2</em></a>
       <a href="lightroom-plugins-ru.html">Lightroom <em>6</em></a>
-      <a href="geoscience-tools-ru.html">Геонауки <em>3</em></a>
+      <a href="geoscience-tools-ru.html">Геологоразведка <em>3</em></a>
       <p class="rail-note">Опубликованные сборки находятся в разделе «Загрузки». Остальное предоставляется по запросу.</p>
     </nav>
     <main class="content" id="main">
@@ -98,12 +98,12 @@
 
 <h2>Что происходит при сохранении</h2>
 <div class="compare">
-  <p class="compare-label">Намеренно</p>
+  <p class="compare-label">Принципы работы</p>
   <p><strong>Не переписывает все карточки.</strong> То, что вы не трогали, записывается как было, в прежней кодировке и с прежними окончаниями строк. Файл заменяется, только когда новая копия готова целиком, и любое изменение можно отменить.</p>
 </div>
 <p><strong>Save записывает поверх открытого файла.</strong> Работайте с копией или используйте Save As, пока результат вас не устроит.</p>
 
-<h2>Состояние — прямо</h2>
+<h2>Текущее состояние и ограничения</h2>
 <p>Программа ещё разрабатывается. Текущая версия запускается из исходного кода через <code>uv</code>; установщика нет. Она написана для macOS и Windows, но собиралась и проверялась только на macOS, а <strong>на Windows не запускалась</strong>. Лицензия — Apache&nbsp;2.0; используется Qt под LGPL.</p>
         </div>
 
@@ -123,7 +123,7 @@
           </dl>
           <div class="aside-act">
             <span class="btn" aria-disabled="true">Не выпущено</span>
-            <p>Ещё разрабатывается. Скачивать пока нечего.</p>
+            <p>В разработке. Версия для загрузки пока недоступна.</p>
             <p class="aside-ask"><a href="https://github.com/rcshou/bbst-software/discussions/new?category=q-a&amp;title=Question%20about%20VCF%20Duplicates">Задать вопрос о VCF Duplicates</a> в GitHub Discussions или по почте: <a href="mailto:dev@bbst.us">dev@bbst.us</a>.</p>
           </div>
         </aside>
@@ -152,28 +152,28 @@
               <td class="tool"><a href="project2excel-ru.html">Project2Excel</a><small>Файлы Microsoft Project — в редактируемые книги Excel</small></td>
               <td class="num" data-label="Версия">1.1.37</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
               <td class="tool"><a href="excel2project-ru.html">Excel2Project</a><small>Планы проектов из Excel, включая нарисованные диаграммы Ганта, — в файлы Microsoft Project</small></td>
               <td class="num" data-label="Версия">0.9.53</td>
               <td class="num" data-label="Платформа">Windows · macOS</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Сортирует PDF по качеству текстового слоя, прежде чем кто-то заплатит за OCR</small></td>
+              <td class="tool"><a href="pdf-classifier-ru.html">PDF Classifier</a><small>Определяет, какие PDF и отдельные страницы требуют оптического распознавания текста (OCR)</small></td>
               <td class="num" data-label="Версия">1.2.16</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>
-              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с настоящими таблицами и формулами</small></td>
+              <td class="tool"><a href="markdown-renderer-ru.html">Markdown Renderer</a><small>Просмотр, проверка и экспорт Markdown с корректным отображением таблиц и формул</small></td>
               <td class="num" data-label="Версия">2.1.2</td>
               <td class="num" data-label="Платформа">Windows</td>
-              <td data-label="Статус"><span class="chip is-private">Закрытый выпуск</span></td>
+              <td data-label="Статус"><span class="chip is-private">По запросу</span></td>
               <td class="act" data-label="Получить"><a class="btn" href="index-ru.html#access">Запросить</a></td>
             </tr>
             <tr>

@@ -11,6 +11,8 @@ All notable changes to the public catalog site are recorded here.
   with the same phrase. No version changes (none exists).
 
 ### Added
+- **Bing Webmaster Tools:** the ownership file Bing issued, `BingSiteAuth.xml`, is at the site
+  root. No version of this site changes (none exists).
 - **Yandex Webmaster:** the ownership file Yandex issued, `yandex_d1e2dc3f44ebd5b4.html`, is at
   the site root, and like Google's is not in the sitemap. No version of this site changes
   (none exists).

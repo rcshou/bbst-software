@@ -4,6 +4,11 @@ All notable changes to the public catalog site are recorded here.
 
 ## [Unreleased]
 
+### Removed
+- **Handoff documents** are no longer in this public repository or its history. They are
+  internal work records and now stay on the owner's machine, ignored by Git. No version of
+  this site changes (none exists).
+
 ### Fixed
 - **Russian pages on narrow phones:** at 360px and below, the top menu stays on one row and the
   home page's "Закрытые выпуски" label is no longer cut off. English pages are unchanged. No

@@ -45,7 +45,6 @@ a separate public repository, `rcshou/bbst-downloads`, and listed on `downloads.
 | `.github/DISCUSSION_TEMPLATE/` | Q&A discussion form |
 | `assets/` | Page ornaments, one per page, and the self-hosted fonts in `assets/fonts/` |
 | `make-demo.sh` | Packs the site into one navigable preview file |
-| `docs/handoff/` | Work-state records: what is open, unverified, or waiting on a decision |
 
 ## The catalog: what gets listed
 

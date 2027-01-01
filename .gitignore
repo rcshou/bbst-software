@@ -1,5 +1,9 @@
 # Private catalog notes: names unreleased projects, must not be published.
 CATALOG-private.txt
 
+# Handoffs are internal work records. They stay on the owner's machine: this repository
+# is public, and GitHub Pages serves every tracked file.
+docs/handoff/
+
 # Local virtual environment for the image tooling (Pillow).
 .venv/

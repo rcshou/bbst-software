@@ -52,7 +52,9 @@ This file records only what is specific to this repository.
 - **External components:** `gh`, signed in, for the two fetch scripts only.
 - **License:** no `LICENSE` file. The copyright holder the site names is `Bluebonnet
   Studios`. The fonts in `assets/fonts/` are under the SIL Open Font License 1.1.
-- **Handoffs:** `docs/handoff/`; read before planning a change (C-7.8).
+- **Handoffs:** `docs/handoff/`, kept only on the owner's machine and ignored by Git, because
+  this repository is public. Read them before planning a change (C-7.8). Never commit one, and
+  never name a client or a private repository's contents in a tracked file.
 - **Standards checked against:** not yet audited for conformance. The facts in this file were
   verified on 2026-11-30 with CODING_STANDARDS 3.8.0.
 - **Branching:** history is linear, with commits made directly on `main`.

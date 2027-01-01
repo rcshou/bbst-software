@@ -133,12 +133,20 @@ check_apk_languages () {
       check "Default alternate for $f" yes "$(has "$f" "<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://dev.bbst.us/$en.html\"")"
       check "Three language alternates for $f" 3 "$(grep -c 'rel="alternate" hreflang=' "$work/$f")"
     done
-    check "Russian switch on $en" yes "$(has "$en.html" "<a href=\"$ru.html\" hreflang=\"ru\" lang=\"ru\">Русский</a>")"
-    check "English switch on $ru" yes "$(has "$ru.html" "<a href=\"$en.html\" hreflang=\"en\" lang=\"en\">English</a>")"
+    for f in "$en.html" "$ru.html"; do
+      check "one language switch on $f" 1 "$(grep -c 'class="lang-switch"' "$work/$f")"
+      check "switch on $f links both languages" 2 "$(grep -c "<a href=\"\($en\|$ru\).html\" hreflang=\"[a-z]*\" lang=\"[a-z]*\" aria-label=" "$work/$f")"
+    done
+    check "English is current on $en" yes "$(has "$en.html" 'title="English" aria-current="true">EN</a>')"
+    check "Russian is not current on $en" yes "$(has "$en.html" 'title="Русский">RU</a>')"
+    check "Russian is current on $ru" yes "$(has "$ru.html" 'title="Русский" aria-current="true">RU</a>')"
+    check "English is not current on $ru" yes "$(has "$ru.html" 'title="English">EN</a>')"
   done
 }
 check_apk_languages
 check "Unrelated page has no language alternates" no "$(has index.html 'hreflang=')"
+check "Untranslated page has no language switch" no "$(has index.html 'lang-switch')"
+check "every listed translation is generated" "" "$(for p in $(sed -n 's/^TRANSLATED_PAGES="\(.*\)"$/\1/p' "$ROOT/build.sh"); do for f in "$p.html" "$p-ru.html"; do [ -f "$work/$f" ] || printf '%s ' "$f"; done; done)"
 check "Russian product localized title" yes "$(has apk-finder-ru.html '<title>APK Finder — Android-приложения для китайских авто без Google Play</title>')"
 check "Russian guide localized title" yes "$(has apk-finder-install-guide-ru.html '<title>Как установить приложения на магнитолу без Google Play — APK Finder</title>')"
 check "Russian Leopard 7 qualification" yes "$(has apk-finder-ru.html 'Тестирование подтверждено владельцем; версия Android, прошивка и подробные результаты не указаны')"

@@ -174,7 +174,10 @@ test evidence rather than inferring brand or model compatibility.
 Russian equivalents are generated at `apk-finder-ru.html` and
 `apk-finder-install-guide-ru.html` only while APK Finder is catalogued.
 Both English/Russian pairs use their own canonical, reciprocal `hreflang`
-links (en, ru and x-default pointing to English), and visible language links.
+links (en, ru and x-default pointing to English), and an EN | RU switch in the top bar.
+To translate another page, write it as `<name>-ru.html`, add its English name to
+`TRANSLATED_PAGES` in `build.sh`, generate the Russian page in the drive section and add
+it to `sitemap ()` and the page list in `make-demo.sh`. Pages without a translation show no switch.
 The sitemap and single-file preview include both translations. Maintain the
 Russian product and guide copy alongside their English equivalents in
 `build.sh`; match test status and limitations, and do not imply the app itself

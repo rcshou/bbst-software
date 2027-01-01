@@ -277,6 +277,19 @@ a{ color:var(--blue); }
 }
 .theme-toggle:hover{ color:var(--ink); border-color:var(--line-strong); background:var(--panel-hover); }
 .theme-toggle svg{ width:15px; height:15px; display:block; }
+/* EN | RU, shown only on pages that exist in both languages */
+.lang-switch{
+  flex:none; display:flex; height:30px; overflow:hidden;
+  border:1px solid var(--line); border-radius:999px;
+}
+.lang-switch a{
+  display:inline-flex; align-items:center; padding:0 10px;
+  font-family:var(--ui); font-size:12px; color:var(--dim); text-decoration:none;
+  transition:color .22s ease, background .22s ease;
+}
+.lang-switch a:hover{ color:var(--ink); background:var(--panel-hover); }
+.lang-switch a[aria-current]{ color:var(--blue); background:var(--blue-wash); font-weight:600; }
+.lang-switch a:focus-visible{ outline-offset:-2px; border-radius:999px; }
 /* the toggle is a fixed-size target; it must never be squeezed by the nav */
 .theme-toggle{ flex:none; }
 
@@ -284,15 +297,20 @@ a{ color:var(--blue); }
    toggle keep the first row; the links take a full-width row of their own, so
    nothing is pushed past the edge of the screen (WCAG 1.4.10, reflow). */
 @media (max-width:640px){
-  .topbar-inner{ flex-wrap:wrap; row-gap:2px; padding-top:9px; padding-bottom:5px; }
+  .topbar-inner{ flex-wrap:wrap; gap:2px 8px; padding-top:9px; padding-bottom:5px; }
   .topbar-right{ display:contents; }
   .brand{ order:1; }
   .theme-toggle{ order:2; margin-left:auto; }
+  .lang-switch{ order:2; margin-left:auto; }
+  .lang-switch + .theme-toggle{ margin-left:0; }
   .mainnav{ order:3; flex:1 0 100%; flex-wrap:nowrap; margin-left:-10px; }
   .mainnav a{ padding:6px 10px; }
 }
 @media (max-width:360px){
   .mainnav a{ padding:6px 8px; }
+  /* brand, language switch and theme toggle must still share the first row */
+  .brand{ font-size:15px; gap:8px; }
+  .lang-switch a{ padding:0 7px; }
 }
 
 /* ---------- page head -------------------------------------- */

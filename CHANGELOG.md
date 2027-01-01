@@ -20,6 +20,9 @@ All notable changes to the public catalog site are recorded here.
   left out: it needs an inline script block, which the site's policy forbids. No version of this site changes (none exists).
 
 ### Changed
+- **Language switch:** translated pages have an EN | RU switch in the top bar, in place of a
+  text link in the page heading. It follows one list, `TRANSLATED_PAGES` in `build.sh`, so
+  other pages gain it as they are translated. No version of this site changes (none exists).
 - **Russian APK Finder pages:** localized the product overview and installation
   guide with reciprocal language links, self-referencing canonicals and sitemap
   entries. The official download and release documents retain their existing URLs.

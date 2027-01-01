@@ -76,7 +76,7 @@ for f in $PAGES; do
   slug="${f%.html}"
   if [ "$first" = 1 ]; then hid=""; first=0; else hid=" hidden"; fi
   lang=en
-  case "$slug" in apk-finder-ru|apk-finder-install-guide-ru) lang=ru ;; esac
+  case "$slug" in *-ru) lang=ru ;; esac
   printf '<div class="demo-page" data-slug="%s" lang="%s"%s>\n' "$slug" "$lang" "$hid" >> "$OUT"
   sed -n '/^<body>/,/^<\/body>/p' "$f" \
     | sed '1d;$d' \

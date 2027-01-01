@@ -164,19 +164,38 @@ download_doc () {  # slug | notes|readme|guide
 page_url () {  # file
   if [ "$1" = "index.html" ]; then printf '%s/' "$SITE_URL"; else printf '%s/%s' "$SITE_URL" "$1"; fi
 }
-apk_language_metadata () {  # generated HTML filename; only equivalent page pairs
-  local en ru
-  case "$1" in
-    apk-finder.html|apk-finder-ru.html)
-      en=apk-finder.html; ru=apk-finder-ru.html ;;
-    apk-finder-install-guide.html|apk-finder-install-guide-ru.html)
-      en=apk-finder-install-guide.html; ru=apk-finder-install-guide-ru.html ;;
-    *) return ;;
-  esac
-  printf '\n  <link rel="alternate" hreflang="en" href="%s" />' "$(page_url "$en")"
-  printf '\n  <link rel="alternate" hreflang="ru" href="%s" />' "$(page_url "$ru")"
-  printf '\n  <link rel="alternate" hreflang="x-default" href="%s" />' "$(page_url "$en")"
+# Pages that exist in both languages, by English name without .html. The Russian
+# page is always <name>-ru.html. Listing a name here gives both pages the language
+# switch and the hreflang links; the drive section must also write the Russian page
+# and sitemap () must list it.
+TRANSLATED_PAGES="apk-finder apk-finder-install-guide"
+
+translated_base () {  # file -> English name, or nothing when the page has no translation
+  local base="${1%.html}"
+  base="${base%-ru}"
+  case " $TRANSLATED_PAGES " in *" $base "*) printf '%s' "$base" ;; esac
 }
+language_metadata () {  # file
+  local base
+  base="$(translated_base "$1")"
+  [ -n "$base" ] || return 0
+  printf '\n  <link rel="alternate" hreflang="en" href="%s" />' "$(page_url "$base.html")"
+  printf '\n  <link rel="alternate" hreflang="ru" href="%s" />' "$(page_url "$base-ru.html")"
+  printf '\n  <link rel="alternate" hreflang="x-default" href="%s" />' "$(page_url "$base.html")"
+}
+# Plain links, so the switch works without scripts. A page with no translation gets
+# none, rather than a switch that leads to some other page.
+language_switch () {  # file | current language
+  local base label="Language" en="" ru=""
+  base="$(translated_base "$1")"
+  [ -n "$base" ] || return 0
+  if [ "$2" = ru ]; then label="Язык"; ru=' aria-current="true"'; else en=' aria-current="true"'; fi
+  printf '\n        <nav class="lang-switch" aria-label="%s">' "$label"
+  printf '\n          <a href="%s.html" hreflang="en" lang="en" aria-label="EN, English" title="English"%s>EN</a>' "$base" "$en"
+  printf '\n          <a href="%s-ru.html" hreflang="ru" lang="ru" aria-label="RU, Русский" title="Русский"%s>RU</a>' "$base" "$ru"
+  printf '\n        </nav>'
+}
+
 page_open () {  # title | description | nav-current | generated HTML filename | language (en by default)
   local title="$1" desc="$2" navcur="$3" url
   url="$(page_url "$4")"
@@ -201,7 +220,7 @@ cat <<HTML
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>$title</title>
   <meta name="description" content="$desc" />
-  <link rel="canonical" href="$url" />$(apk_language_metadata "$4")
+  <link rel="canonical" href="$url" />$(language_metadata "$4")
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bluebonnet Studios" />
   <meta property="og:title" content="$title" />
@@ -232,7 +251,7 @@ cat <<HTML
           <a href="downloads.html"$dlmark>$downloads</a>
           <a href="about.html"$aboutmark>$about</a>
           <a href="index.html#access">$access</a>
-        </nav>
+        </nav>$(language_switch "$4" "$lang")
         <button class="theme-toggle" type="button" aria-label="$theme">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4" />
@@ -503,7 +522,6 @@ $(if [ "$slug" = "apk-finder" ]; then
       printf '        <meta itemprop="softwareVersion" content="%s" />\n' "$ver"
     fi
     if [ -n "$cta" ]; then printf '        %s\n' "$cta"; fi
-    printf '        <p><a href="apk-finder-ru.html" hreflang="ru" lang="ru">Русский</a></p>\n'
   fi)
       </div>
     </div>
@@ -1990,7 +2008,6 @@ cat <<'HTML'
         <p class="eyebrow"><a href="apk-finder.html">APK Finder</a></p>
         <h1>How to install Android apps on a car without Google Play</h1>
         <p>Find apps for Android-based infotainment systems, recognise Google service dependencies, and use APK Finder to check a downloaded package before installing it.</p>
-        <p><a href="apk-finder-install-guide-ru.html" hreflang="ru" lang="ru">Русский</a></p>
 HTML
   if has_download apk-finder; then
     printf '        <p class="hero-download"><a class="btn" href="download-apk-finder.html#files">Download APK Finder</a></p>\n'
@@ -2113,7 +2130,6 @@ apk_product_ru () {
         <p class="eyebrow"><a href="web-apps.html">Мобильные и веб-приложения</a></p>
         <h1>APK Finder — приложения для китайских автомобилей без Google Play</h1>
         <p>Поиск APK, проверка совместимости с Android-магнитолой и анализ зависимостей от сервисов Google перед установкой.</p>
-        <p><a href="apk-finder.html" hreflang="en" lang="en">English</a></p>
 HTML
   apk_download_ru
   cat <<'HTML'
@@ -2199,7 +2215,6 @@ apk_install_guide_ru () {
         <p class="eyebrow"><a href="apk-finder-ru.html">APK Finder</a></p>
         <h1>Как установить приложения на Android-магнитолу без Google Play</h1>
         <p>Пошаговая инструкция для мультимедийных систем китайских автомобилей без сервисов Google.</p>
-        <p><a href="apk-finder-install-guide.html" hreflang="en" lang="en">English</a></p>
 HTML
   apk_download_ru
   cat <<'HTML'
